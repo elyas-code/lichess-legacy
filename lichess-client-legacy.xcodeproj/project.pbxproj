@@ -1,0 +1,453 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		241D34D72FF9D00F002E1482 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D62FF9D00F002E1482 /* UIKit.framework */; };
+		241D34D92FF9D00F002E1482 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D82FF9D00F002E1482 /* Foundation.framework */; };
+		241D34DB2FF9D00F002E1482 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34DA2FF9D00F002E1482 /* CoreGraphics.framework */; };
+		241D34E12FF9D00F002E1482 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 241D34DF2FF9D00F002E1482 /* InfoPlist.strings */; };
+		241D34E32FF9D00F002E1482 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 241D34E22FF9D00F002E1482 /* main.m */; };
+		241D34E72FF9D00F002E1482 /* LCSAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 241D34E62FF9D00F002E1482 /* LCSAppDelegate.m */; };
+		241D34E92FF9D00F002E1482 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = 241D34E82FF9D00F002E1482 /* Default.png */; };
+		241D34EB2FF9D00F002E1482 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 241D34EA2FF9D00F002E1482 /* Default@2x.png */; };
+		241D34ED2FF9D00F002E1482 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 241D34EC2FF9D00F002E1482 /* Default-568h@2x.png */; };
+		241D34F52FF9D00F002E1482 /* SenTestingKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34F42FF9D00F002E1482 /* SenTestingKit.framework */; };
+		241D34F62FF9D00F002E1482 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D62FF9D00F002E1482 /* UIKit.framework */; };
+		241D34F72FF9D00F002E1482 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D82FF9D00F002E1482 /* Foundation.framework */; };
+		241D34FF2FF9D00F002E1482 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 241D34FD2FF9D00F002E1482 /* InfoPlist.strings */; };
+		241D35022FF9D00F002E1482 /* lichess_client_legacyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		241D34F82FF9D00F002E1482 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 241D34CB2FF9D00F002E1482 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 241D34D22FF9D00F002E1482;
+			remoteInfo = "lichess-client-legacy";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		241D34D32FF9D00F002E1482 /* lichess-client-legacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "lichess-client-legacy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		241D34D62FF9D00F002E1482 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		241D34D82FF9D00F002E1482 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		241D34DA2FF9D00F002E1482 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		241D34DE2FF9D00F002E1482 /* lichess-client-legacy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "lichess-client-legacy-Info.plist"; sourceTree = "<group>"; };
+		241D34E02FF9D00F002E1482 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		241D34E22FF9D00F002E1482 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		241D34E42FF9D00F002E1482 /* lichess-client-legacy-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "lichess-client-legacy-Prefix.pch"; sourceTree = "<group>"; };
+		241D34E52FF9D00F002E1482 /* LCSAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LCSAppDelegate.h; sourceTree = "<group>"; };
+		241D34E62FF9D00F002E1482 /* LCSAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LCSAppDelegate.m; sourceTree = "<group>"; };
+		241D34E82FF9D00F002E1482 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		241D34EA2FF9D00F002E1482 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		241D34EC2FF9D00F002E1482 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		241D34F32FF9D00F002E1482 /* lichess-client-legacyTests.octest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "lichess-client-legacyTests.octest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		241D34F42FF9D00F002E1482 /* SenTestingKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SenTestingKit.framework; path = Library/Frameworks/SenTestingKit.framework; sourceTree = DEVELOPER_DIR; };
+		241D34FC2FF9D00F002E1482 /* lichess-client-legacyTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "lichess-client-legacyTests-Info.plist"; sourceTree = "<group>"; };
+		241D34FE2FF9D00F002E1482 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		241D35002FF9D00F002E1482 /* lichess_client_legacyTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lichess_client_legacyTests.h; sourceTree = "<group>"; };
+		241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = lichess_client_legacyTests.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		241D34D02FF9D00F002E1482 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				241D34D72FF9D00F002E1482 /* UIKit.framework in Frameworks */,
+				241D34D92FF9D00F002E1482 /* Foundation.framework in Frameworks */,
+				241D34DB2FF9D00F002E1482 /* CoreGraphics.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		241D34EF2FF9D00F002E1482 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				241D34F52FF9D00F002E1482 /* SenTestingKit.framework in Frameworks */,
+				241D34F62FF9D00F002E1482 /* UIKit.framework in Frameworks */,
+				241D34F72FF9D00F002E1482 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		241D34CA2FF9D00F002E1482 = {
+			isa = PBXGroup;
+			children = (
+				241D34DC2FF9D00F002E1482 /* lichess-client-legacy */,
+				241D34FA2FF9D00F002E1482 /* lichess-client-legacyTests */,
+				241D34D52FF9D00F002E1482 /* Frameworks */,
+				241D34D42FF9D00F002E1482 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		241D34D42FF9D00F002E1482 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				241D34D32FF9D00F002E1482 /* lichess-client-legacy.app */,
+				241D34F32FF9D00F002E1482 /* lichess-client-legacyTests.octest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		241D34D52FF9D00F002E1482 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				241D34D62FF9D00F002E1482 /* UIKit.framework */,
+				241D34D82FF9D00F002E1482 /* Foundation.framework */,
+				241D34DA2FF9D00F002E1482 /* CoreGraphics.framework */,
+				241D34F42FF9D00F002E1482 /* SenTestingKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		241D34DC2FF9D00F002E1482 /* lichess-client-legacy */ = {
+			isa = PBXGroup;
+			children = (
+				241D34E52FF9D00F002E1482 /* LCSAppDelegate.h */,
+				241D34E62FF9D00F002E1482 /* LCSAppDelegate.m */,
+				241D34DD2FF9D00F002E1482 /* Supporting Files */,
+			);
+			path = "lichess-client-legacy";
+			sourceTree = "<group>";
+		};
+		241D34DD2FF9D00F002E1482 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				241D34DE2FF9D00F002E1482 /* lichess-client-legacy-Info.plist */,
+				241D34DF2FF9D00F002E1482 /* InfoPlist.strings */,
+				241D34E22FF9D00F002E1482 /* main.m */,
+				241D34E42FF9D00F002E1482 /* lichess-client-legacy-Prefix.pch */,
+				241D34E82FF9D00F002E1482 /* Default.png */,
+				241D34EA2FF9D00F002E1482 /* Default@2x.png */,
+				241D34EC2FF9D00F002E1482 /* Default-568h@2x.png */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		241D34FA2FF9D00F002E1482 /* lichess-client-legacyTests */ = {
+			isa = PBXGroup;
+			children = (
+				241D35002FF9D00F002E1482 /* lichess_client_legacyTests.h */,
+				241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */,
+				241D34FB2FF9D00F002E1482 /* Supporting Files */,
+			);
+			path = "lichess-client-legacyTests";
+			sourceTree = "<group>";
+		};
+		241D34FB2FF9D00F002E1482 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				241D34FC2FF9D00F002E1482 /* lichess-client-legacyTests-Info.plist */,
+				241D34FD2FF9D00F002E1482 /* InfoPlist.strings */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		241D34D22FF9D00F002E1482 /* lichess-client-legacy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 241D35052FF9D00F002E1482 /* Build configuration list for PBXNativeTarget "lichess-client-legacy" */;
+			buildPhases = (
+				241D34CF2FF9D00F002E1482 /* Sources */,
+				241D34D02FF9D00F002E1482 /* Frameworks */,
+				241D34D12FF9D00F002E1482 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "lichess-client-legacy";
+			productName = "lichess-client-legacy";
+			productReference = 241D34D32FF9D00F002E1482 /* lichess-client-legacy.app */;
+			productType = "com.apple.product-type.application";
+		};
+		241D34F22FF9D00F002E1482 /* lichess-client-legacyTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 241D35082FF9D00F002E1482 /* Build configuration list for PBXNativeTarget "lichess-client-legacyTests" */;
+			buildPhases = (
+				241D34EE2FF9D00F002E1482 /* Sources */,
+				241D34EF2FF9D00F002E1482 /* Frameworks */,
+				241D34F02FF9D00F002E1482 /* Resources */,
+				241D34F12FF9D00F002E1482 /* ShellScript */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				241D34F92FF9D00F002E1482 /* PBXTargetDependency */,
+			);
+			name = "lichess-client-legacyTests";
+			productName = "lichess-client-legacyTests";
+			productReference = 241D34F32FF9D00F002E1482 /* lichess-client-legacyTests.octest */;
+			productType = "com.apple.product-type.bundle";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		241D34CB2FF9D00F002E1482 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				CLASSPREFIX = LCS;
+				LastUpgradeCheck = 0460;
+				ORGANIZATIONNAME = "Elyas Rahimi";
+			};
+			buildConfigurationList = 241D34CE2FF9D00F002E1482 /* Build configuration list for PBXProject "lichess-client-legacy" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 241D34CA2FF9D00F002E1482;
+			productRefGroup = 241D34D42FF9D00F002E1482 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				241D34D22FF9D00F002E1482 /* lichess-client-legacy */,
+				241D34F22FF9D00F002E1482 /* lichess-client-legacyTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		241D34D12FF9D00F002E1482 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				241D34E12FF9D00F002E1482 /* InfoPlist.strings in Resources */,
+				241D34E92FF9D00F002E1482 /* Default.png in Resources */,
+				241D34EB2FF9D00F002E1482 /* Default@2x.png in Resources */,
+				241D34ED2FF9D00F002E1482 /* Default-568h@2x.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		241D34F02FF9D00F002E1482 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				241D34FF2FF9D00F002E1482 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		241D34F12FF9D00F002E1482 /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Run the unit tests in this test bundle.\n\"${SYSTEM_DEVELOPER_DIR}/Tools/RunUnitTests\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		241D34CF2FF9D00F002E1482 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				241D34E32FF9D00F002E1482 /* main.m in Sources */,
+				241D34E72FF9D00F002E1482 /* LCSAppDelegate.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		241D34EE2FF9D00F002E1482 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				241D35022FF9D00F002E1482 /* lichess_client_legacyTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		241D34F92FF9D00F002E1482 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 241D34D22FF9D00F002E1482 /* lichess-client-legacy */;
+			targetProxy = 241D34F82FF9D00F002E1482 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		241D34DF2FF9D00F002E1482 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				241D34E02FF9D00F002E1482 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		241D34FD2FF9D00F002E1482 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				241D34FE2FF9D00F002E1482 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		241D35032FF9D00F002E1482 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		241D35042FF9D00F002E1482 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
+				OTHER_CFLAGS = "-DNS_BLOCK_ASSERTIONS=1";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		241D35062FF9D00F002E1482 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
+				INFOPLIST_FILE = "lichess-client-legacy/lichess-client-legacy-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		241D35072FF9D00F002E1482 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
+				INFOPLIST_FILE = "lichess-client-legacy/lichess-client-legacy-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		241D35092FF9D00F002E1482 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/lichess-client-legacy.app/lichess-client-legacy";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
+				INFOPLIST_FILE = "lichess-client-legacyTests/lichess-client-legacyTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Debug;
+		};
+		241D350A2FF9D00F002E1482 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/lichess-client-legacy.app/lichess-client-legacy";
+				FRAMEWORK_SEARCH_PATHS = (
+					"\"$(SDKROOT)/Developer/Library/Frameworks\"",
+					"\"$(DEVELOPER_LIBRARY_DIR)/Frameworks\"",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
+				INFOPLIST_FILE = "lichess-client-legacyTests/lichess-client-legacyTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = octest;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		241D34CE2FF9D00F002E1482 /* Build configuration list for PBXProject "lichess-client-legacy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				241D35032FF9D00F002E1482 /* Debug */,
+				241D35042FF9D00F002E1482 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		241D35052FF9D00F002E1482 /* Build configuration list for PBXNativeTarget "lichess-client-legacy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				241D35062FF9D00F002E1482 /* Debug */,
+				241D35072FF9D00F002E1482 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+		241D35082FF9D00F002E1482 /* Build configuration list for PBXNativeTarget "lichess-client-legacyTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				241D35092FF9D00F002E1482 /* Debug */,
+				241D350A2FF9D00F002E1482 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 241D34CB2FF9D00F002E1482 /* Project object */;
+}
