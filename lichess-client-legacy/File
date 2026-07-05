@@ -1,9 +1,7 @@
-2026-07-05 22:07:32.249 lichess-client-legacy[2917:c07] SEEK REQUEST (official params): {
-    increment = 0;
-    rated = false;
-    time = 10;
-}
-2026-07-05 22:07:32.610 lichess-client-legacy[2917:c07] RAW RESPONSE: 
-2026-07-05 22:07:32.610 lichess-client-legacy[2917:c07] SEEK REGISTERED (waiting for event stream confirmation)
-2026-07-05 22:07:32.610 lichess-client-legacy[2917:c07] SEEK RESPONSE: (null)
-2026-07-05 22:07:32.611 lichess-client-legacy[2917:c07] SEEK ERROR: (null)
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:389:26: Expected '>'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:389:27: Expected identifier or '('
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:391:96: Use of undeclared identifier 'lines'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:395:30: Use of undeclared identifier 'lines'; did you mean 'line'?
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:395:30: Expected method to read array element not found on object of type 'NSString *'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:430:33: Use of undeclared identifier 'lines'; did you mean 'line'?
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:431:35: Use of undeclared identifier 'lines'; did you mean 'line'?
