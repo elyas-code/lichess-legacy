@@ -3,5 +3,6 @@
 /Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:391:96: Use of undeclared identifier 'lines'
 /Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:395:30: Use of undeclared identifier 'lines'; did you mean 'line'?
 /Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:395:30: Expected method to read array element not found on object of type 'NSString *'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:430:33: Use of undeclared identifier 'lines'; did you mean 'line'?
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:431:35: Use of undeclared identifier 'lines'; did you mean 'line'?
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:431:33: Use of undeclared identifier 'lines'; did you mean 'line'?
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:432:35: Use of undeclared identifier 'lines'; did you mean 'line'?
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:27:17: Incomplete implementation
