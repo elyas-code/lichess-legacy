@@ -18,7 +18,7 @@
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         shared = [[LCSAPIClient alloc] init];
-        shared.baseURL = [NSURL URLWithString:@"http://192.168.100.116:3000/proxy"]; // please use this to reference lichess API temporarily until I add a toggle to switch between a proxy and official servers (only to be used with a TLS patch!)
+        shared.baseURL = [NSURL URLWithString:@"http://192.168.100.116:3001/proxy"]; // please use this to reference lichess API temporarily until I add a toggle to switch between a proxy and official servers (only to be used with a TLS patch!)
     });
     return shared;
 }

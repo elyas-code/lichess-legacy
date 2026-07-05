@@ -8,13 +8,27 @@
 
 #import <Foundation/Foundation.h>
 
+extern NSString * const LCSAPIClientStreamOpenedNotification;
+extern NSString * const LCSAPIClientStreamClosedNotification;
+extern NSString * const LCSAPIClientStreamFailedNotification;
+extern NSString * const LCSAPIClientStreamEventNotification;
+extern NSString * const LCSAPIClientGameStartNotification;
+extern NSString * const LCSAPIClientChallengeNotification;
+extern NSString * const LCSAPIClientNotificationStreamKey;
+extern NSString * const LCSAPIClientNotificationEventTypeKey;
+extern NSString * const LCSAPIClientNotificationPayloadKey;
+extern NSString * const LCSAPIClientNotificationGameIdKey;
+
 @interface LCSAPIClient : NSObject
 
 @property (nonatomic, strong) NSString *authToken;
 @property (nonatomic, strong) NSURL *baseURL;
+@property (nonatomic, strong) NSURLConnection *boardEventConnection;
+@property (nonatomic, strong) NSMutableData *boardEventBuffer;
 @property (nonatomic, strong) NSURLConnection *seekConnection;
 @property (nonatomic, strong) NSMutableData *seekBuffer;
 @property (nonatomic, copy) void (^seekCompletion)(NSError *error);
+@property (nonatomic, copy) NSString *pendingGameId;
 
 + (instancetype)shared;
 
@@ -30,4 +44,15 @@
                     increment:(NSInteger)increment
                     rated:(BOOL)rated
                     completion:(void(^)(NSError *error))completion;
+
+- (void)seekGameWithClock:(NSInteger)clock
+                increment:(NSInteger)increment
+                    rated:(BOOL)rated
+                  variant:(NSString *)variant
+              ratingRange:(NSString *)ratingRange
+               completion:(void(^)(NSError *error))completion;
+
+- (void)startBoardEventStream;
+- (void)cancelActiveSeek;
+- (void)prepareGameStreamForGameId:(NSString *)gameId;
 @end
