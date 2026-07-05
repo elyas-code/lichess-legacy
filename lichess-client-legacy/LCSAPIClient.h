@@ -28,9 +28,11 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 @property (nonatomic, strong) NSMutableData *boardEventBuffer;
 @property (nonatomic, strong) NSMutableString *boardEventSSETextBuffer;
 @property (nonatomic, strong) NSURLConnection *seekConnection;
+@property (nonatomic, strong) NSMutableData *seekNDJSONBufferData;
 @property (nonatomic, copy) void (^seekCompletion)(NSError *error);
 @property (nonatomic, assign) BOOL isSeeking;
 @property (nonatomic, copy) NSString *pendingGameId;
+
 
 // Seek parameters used to call game stream preparation on gameStart
 @property (nonatomic, copy) NSString *pendingSeekVariant;
