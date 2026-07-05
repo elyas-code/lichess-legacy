@@ -21,6 +21,23 @@
 		241D34F72FF9D00F002E1482 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D82FF9D00F002E1482 /* Foundation.framework */; };
 		241D34FF2FF9D00F002E1482 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 241D34FD2FF9D00F002E1482 /* InfoPlist.strings */; };
 		241D35022FF9D00F002E1482 /* lichess_client_legacyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */; };
+		24CE8E922FFA88E2004A4F69 /* LCSHomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E912FFA88E2004A4F69 /* LCSHomeViewController.m */; };
+		24CE8E952FFA88FE004A4F69 /* LCSLoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E942FFA88FE004A4F69 /* LCSLoginViewController.m */; };
+		24CE8E982FFA8910004A4F69 /* LCSGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E972FFA8910004A4F69 /* LCSGameViewController.m */; };
+		24CE8E9B2FFA8923004A4F69 /* LCSProfileViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E9A2FFA8923004A4F69 /* LCSProfileViewController.m */; };
+		24CE8E9E2FFA893E004A4F69 /* LCSSettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E9D2FFA893E004A4F69 /* LCSSettingsViewController.m */; };
+		24CE8EA12FFA895A004A4F69 /* LCSChessBoardView.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EA02FFA895A004A4F69 /* LCSChessBoardView.m */; };
+		24CE8EA42FFA8968004A4F69 /* LCSMoveListView.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EA32FFA8968004A4F69 /* LCSMoveListView.m */; };
+		24CE8EA72FFA8979004A4F69 /* LCSHomeCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EA62FFA8979004A4F69 /* LCSHomeCell.m */; };
+		24CE8EAA2FFA89D2004A4F69 /* LCSUser.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EA92FFA89D2004A4F69 /* LCSUser.m */; };
+		24CE8EAD2FFA89E6004A4F69 /* LCSGame.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EAC2FFA89E6004A4F69 /* LCSGame.m */; };
+		24CE8EB02FFA89F0004A4F69 /* LCSMovie.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EAF2FFA89F0004A4F69 /* LCSMovie.m */; };
+		24CE8EB32FFA8A32004A4F69 /* LCSAPIClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EB22FFA8A32004A4F69 /* LCSAPIClient.m */; };
+		24CE8EB62FFA8A3F004A4F69 /* LCSOAuthManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EB52FFA8A3F004A4F69 /* LCSOAuthManager.m */; };
+		24CE8EB92FFA8A48004A4F69 /* LCSStreamClient.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EB82FFA8A48004A4F69 /* LCSStreamClient.m */; };
+		24CE8EBC2FFA8A7F004A4F69 /* LCSConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EBB2FFA8A7F004A4F69 /* LCSConstants.m */; };
+		24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EBE2FFA8A8D004A4F69 /* LCSTheme.m */; };
+		24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +70,40 @@
 		241D34FE2FF9D00F002E1482 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		241D35002FF9D00F002E1482 /* lichess_client_legacyTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lichess_client_legacyTests.h; sourceTree = "<group>"; };
 		241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = lichess_client_legacyTests.m; sourceTree = "<group>"; };
+		24CE8E902FFA88E2004A4F69 /* LCSHomeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSHomeViewController.h; sourceTree = "<group>"; };
+		24CE8E912FFA88E2004A4F69 /* LCSHomeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSHomeViewController.m; sourceTree = "<group>"; };
+		24CE8E932FFA88FE004A4F69 /* LCSLoginViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSLoginViewController.h; sourceTree = "<group>"; };
+		24CE8E942FFA88FE004A4F69 /* LCSLoginViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSLoginViewController.m; sourceTree = "<group>"; };
+		24CE8E962FFA8910004A4F69 /* LCSGameViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSGameViewController.h; sourceTree = "<group>"; };
+		24CE8E972FFA8910004A4F69 /* LCSGameViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSGameViewController.m; sourceTree = "<group>"; };
+		24CE8E992FFA8923004A4F69 /* LCSProfileViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSProfileViewController.h; sourceTree = "<group>"; };
+		24CE8E9A2FFA8923004A4F69 /* LCSProfileViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSProfileViewController.m; sourceTree = "<group>"; };
+		24CE8E9C2FFA893E004A4F69 /* LCSSettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSSettingsViewController.h; sourceTree = "<group>"; };
+		24CE8E9D2FFA893E004A4F69 /* LCSSettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSSettingsViewController.m; sourceTree = "<group>"; };
+		24CE8E9F2FFA895A004A4F69 /* LCSChessBoardView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSChessBoardView.h; sourceTree = "<group>"; };
+		24CE8EA02FFA895A004A4F69 /* LCSChessBoardView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSChessBoardView.m; sourceTree = "<group>"; };
+		24CE8EA22FFA8968004A4F69 /* LCSMoveListView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSMoveListView.h; sourceTree = "<group>"; };
+		24CE8EA32FFA8968004A4F69 /* LCSMoveListView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSMoveListView.m; sourceTree = "<group>"; };
+		24CE8EA52FFA8979004A4F69 /* LCSHomeCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSHomeCell.h; sourceTree = "<group>"; };
+		24CE8EA62FFA8979004A4F69 /* LCSHomeCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSHomeCell.m; sourceTree = "<group>"; };
+		24CE8EA82FFA89D2004A4F69 /* LCSUser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSUser.h; sourceTree = "<group>"; };
+		24CE8EA92FFA89D2004A4F69 /* LCSUser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSUser.m; sourceTree = "<group>"; };
+		24CE8EAB2FFA89E6004A4F69 /* LCSGame.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSGame.h; sourceTree = "<group>"; };
+		24CE8EAC2FFA89E6004A4F69 /* LCSGame.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSGame.m; sourceTree = "<group>"; };
+		24CE8EAE2FFA89F0004A4F69 /* LCSMovie.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSMovie.h; sourceTree = "<group>"; };
+		24CE8EAF2FFA89F0004A4F69 /* LCSMovie.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSMovie.m; sourceTree = "<group>"; };
+		24CE8EB12FFA8A32004A4F69 /* LCSAPIClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSAPIClient.h; sourceTree = "<group>"; };
+		24CE8EB22FFA8A32004A4F69 /* LCSAPIClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSAPIClient.m; sourceTree = "<group>"; };
+		24CE8EB42FFA8A3F004A4F69 /* LCSOAuthManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSOAuthManager.h; sourceTree = "<group>"; };
+		24CE8EB52FFA8A3F004A4F69 /* LCSOAuthManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSOAuthManager.m; sourceTree = "<group>"; };
+		24CE8EB72FFA8A48004A4F69 /* LCSStreamClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSStreamClient.h; sourceTree = "<group>"; };
+		24CE8EB82FFA8A48004A4F69 /* LCSStreamClient.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSStreamClient.m; sourceTree = "<group>"; };
+		24CE8EBA2FFA8A7F004A4F69 /* LCSConstants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSConstants.h; sourceTree = "<group>"; };
+		24CE8EBB2FFA8A7F004A4F69 /* LCSConstants.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSConstants.m; sourceTree = "<group>"; };
+		24CE8EBD2FFA8A8D004A4F69 /* LCSTheme.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSTheme.h; sourceTree = "<group>"; };
+		24CE8EBE2FFA8A8D004A4F69 /* LCSTheme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSTheme.m; sourceTree = "<group>"; };
+		24CE8EC02FFA8A9A004A4F69 /* LCSHelpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSHelpers.h; sourceTree = "<group>"; };
+		24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSHelpers.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -112,8 +163,13 @@
 		241D34DC2FF9D00F002E1482 /* lichess-client-legacy */ = {
 			isa = PBXGroup;
 			children = (
-				241D34E52FF9D00F002E1482 /* LCSAppDelegate.h */,
-				241D34E62FF9D00F002E1482 /* LCSAppDelegate.m */,
+				24CE8E8F2FFA8837004A4F69 /* Resources */,
+				24CE8E8E2FFA882F004A4F69 /* Utilities */,
+				24CE8E8D2FFA8824004A4F69 /* Networking */,
+				24CE8E8C2FFA881D004A4F69 /* Models */,
+				24CE8E8B2FFA8816004A4F69 /* Views */,
+				24CE8E8A2FFA880E004A4F69 /* Controllers */,
+				24CE8E892FFA87CC004A4F69 /* App Delegate */,
 				241D34DD2FF9D00F002E1482 /* Supporting Files */,
 			);
 			path = "lichess-client-legacy";
@@ -150,6 +206,91 @@
 				241D34FD2FF9D00F002E1482 /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		24CE8E892FFA87CC004A4F69 /* App Delegate */ = {
+			isa = PBXGroup;
+			children = (
+				241D34E52FF9D00F002E1482 /* LCSAppDelegate.h */,
+				241D34E62FF9D00F002E1482 /* LCSAppDelegate.m */,
+			);
+			name = "App Delegate";
+			sourceTree = "<group>";
+		};
+		24CE8E8A2FFA880E004A4F69 /* Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				24CE8E902FFA88E2004A4F69 /* LCSHomeViewController.h */,
+				24CE8E912FFA88E2004A4F69 /* LCSHomeViewController.m */,
+				24CE8E932FFA88FE004A4F69 /* LCSLoginViewController.h */,
+				24CE8E942FFA88FE004A4F69 /* LCSLoginViewController.m */,
+				24CE8E962FFA8910004A4F69 /* LCSGameViewController.h */,
+				24CE8E972FFA8910004A4F69 /* LCSGameViewController.m */,
+				24CE8E992FFA8923004A4F69 /* LCSProfileViewController.h */,
+				24CE8E9A2FFA8923004A4F69 /* LCSProfileViewController.m */,
+				24CE8E9C2FFA893E004A4F69 /* LCSSettingsViewController.h */,
+				24CE8E9D2FFA893E004A4F69 /* LCSSettingsViewController.m */,
+			);
+			name = Controllers;
+			sourceTree = "<group>";
+		};
+		24CE8E8B2FFA8816004A4F69 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				24CE8E9F2FFA895A004A4F69 /* LCSChessBoardView.h */,
+				24CE8EA02FFA895A004A4F69 /* LCSChessBoardView.m */,
+				24CE8EA22FFA8968004A4F69 /* LCSMoveListView.h */,
+				24CE8EA32FFA8968004A4F69 /* LCSMoveListView.m */,
+				24CE8EA52FFA8979004A4F69 /* LCSHomeCell.h */,
+				24CE8EA62FFA8979004A4F69 /* LCSHomeCell.m */,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		24CE8E8C2FFA881D004A4F69 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				24CE8EA82FFA89D2004A4F69 /* LCSUser.h */,
+				24CE8EA92FFA89D2004A4F69 /* LCSUser.m */,
+				24CE8EAB2FFA89E6004A4F69 /* LCSGame.h */,
+				24CE8EAC2FFA89E6004A4F69 /* LCSGame.m */,
+				24CE8EAE2FFA89F0004A4F69 /* LCSMovie.h */,
+				24CE8EAF2FFA89F0004A4F69 /* LCSMovie.m */,
+			);
+			name = Models;
+			sourceTree = "<group>";
+		};
+		24CE8E8D2FFA8824004A4F69 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				24CE8EB12FFA8A32004A4F69 /* LCSAPIClient.h */,
+				24CE8EB22FFA8A32004A4F69 /* LCSAPIClient.m */,
+				24CE8EB42FFA8A3F004A4F69 /* LCSOAuthManager.h */,
+				24CE8EB52FFA8A3F004A4F69 /* LCSOAuthManager.m */,
+				24CE8EB72FFA8A48004A4F69 /* LCSStreamClient.h */,
+				24CE8EB82FFA8A48004A4F69 /* LCSStreamClient.m */,
+			);
+			name = Networking;
+			sourceTree = "<group>";
+		};
+		24CE8E8E2FFA882F004A4F69 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				24CE8EBA2FFA8A7F004A4F69 /* LCSConstants.h */,
+				24CE8EBB2FFA8A7F004A4F69 /* LCSConstants.m */,
+				24CE8EBD2FFA8A8D004A4F69 /* LCSTheme.h */,
+				24CE8EBE2FFA8A8D004A4F69 /* LCSTheme.m */,
+				24CE8EC02FFA8A9A004A4F69 /* LCSHelpers.h */,
+				24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */,
+			);
+			name = Utilities;
+			sourceTree = "<group>";
+		};
+		24CE8E8F2FFA8837004A4F69 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -264,6 +405,23 @@
 			files = (
 				241D34E32FF9D00F002E1482 /* main.m in Sources */,
 				241D34E72FF9D00F002E1482 /* LCSAppDelegate.m in Sources */,
+				24CE8E922FFA88E2004A4F69 /* LCSHomeViewController.m in Sources */,
+				24CE8E952FFA88FE004A4F69 /* LCSLoginViewController.m in Sources */,
+				24CE8E982FFA8910004A4F69 /* LCSGameViewController.m in Sources */,
+				24CE8E9B2FFA8923004A4F69 /* LCSProfileViewController.m in Sources */,
+				24CE8E9E2FFA893E004A4F69 /* LCSSettingsViewController.m in Sources */,
+				24CE8EA12FFA895A004A4F69 /* LCSChessBoardView.m in Sources */,
+				24CE8EA42FFA8968004A4F69 /* LCSMoveListView.m in Sources */,
+				24CE8EA72FFA8979004A4F69 /* LCSHomeCell.m in Sources */,
+				24CE8EAA2FFA89D2004A4F69 /* LCSUser.m in Sources */,
+				24CE8EAD2FFA89E6004A4F69 /* LCSGame.m in Sources */,
+				24CE8EB02FFA89F0004A4F69 /* LCSMovie.m in Sources */,
+				24CE8EB32FFA8A32004A4F69 /* LCSAPIClient.m in Sources */,
+				24CE8EB62FFA8A3F004A4F69 /* LCSOAuthManager.m in Sources */,
+				24CE8EB92FFA8A48004A4F69 /* LCSStreamClient.m in Sources */,
+				24CE8EBC2FFA8A7F004A4F69 /* LCSConstants.m in Sources */,
+				24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */,
+				24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -369,6 +527,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
 				INFOPLIST_FILE = "lichess-client-legacy/lichess-client-legacy-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = app;
 			};
@@ -380,6 +539,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
 				INFOPLIST_FILE = "lichess-client-legacy/lichess-client-legacy-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 6.1;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = app;
 			};
@@ -438,6 +598,7 @@
 				241D35072FF9D00F002E1482 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		241D35082FF9D00F002E1482 /* Build configuration list for PBXNativeTarget "lichess-client-legacyTests" */ = {
 			isa = XCConfigurationList;
@@ -446,6 +607,7 @@
 				241D350A2FF9D00F002E1482 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};
