@@ -160,18 +160,27 @@
     
     NSInteger seconds = minutes * 60;
     
+    // Official Board API params:
+    // - time: minutes
+    // - increment: seconds
+    // - rated: boolean
+    NSInteger timeMinutes = minutes;
+    NSInteger incrementSeconds = increment;
+
     NSDictionary *params = @{
                              @"rated": @"false",
-                             @"clock.limit": [NSString stringWithFormat:@"%ld", (long)seconds],
-                             @"clock.increment": [NSString stringWithFormat:@"%ld", (long)increment]
+                             @"time": [NSString stringWithFormat:@"%ld", (long)timeMinutes],
+                             @"increment": [NSString stringWithFormat:@"%ld", (long)incrementSeconds]
                              };
-    
-    NSLog(@"SEEK REQUEST: %@", params);
-    
+
+    NSLog(@"SEEK REQUEST (official params): %@", params);
+
+    // Legacy code path: still using POST directly for now; matchmaking result will be handled
+    // by the authoritative /api/stream/event SSE in LCSAPIClient once the app starts the stream.
+    // Prefer using -seekGameWithClock:... in LCSAPIClient for full real-time behavior.
     [[LCSAPIClient shared] POST:@"/api/board/seek"
                      parameters:params
                      completion:^(NSDictionary *json, NSError *error) {
-                         
                          NSLog(@"SEEK RESPONSE: %@", json);
                          NSLog(@"SEEK ERROR: %@", error);
                      }];

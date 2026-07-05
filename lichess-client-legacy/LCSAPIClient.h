@@ -25,10 +25,16 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 @property (nonatomic, strong) NSURL *baseURL;
 @property (nonatomic, strong) NSURLConnection *boardEventConnection;
 @property (nonatomic, strong) NSMutableData *boardEventBuffer;
+@property (nonatomic, strong) NSMutableString *boardEventSSETextBuffer;
 @property (nonatomic, strong) NSURLConnection *seekConnection;
-@property (nonatomic, strong) NSMutableData *seekBuffer;
 @property (nonatomic, copy) void (^seekCompletion)(NSError *error);
+@property (nonatomic, assign) BOOL isSeeking;
 @property (nonatomic, copy) NSString *pendingGameId;
+
+// Seek parameters used to call game stream preparation on gameStart
+@property (nonatomic, copy) NSString *pendingSeekVariant;
+@property (nonatomic, copy) NSString *pendingSeekRatingRange;
+
 
 + (instancetype)shared;
 
@@ -55,4 +61,8 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 - (void)startBoardEventStream;
 - (void)cancelActiveSeek;
 - (void)prepareGameStreamForGameId:(NSString *)gameId;
+
+// Called internally when SSE events are parsed.
+- (void)handleBoardEventFromSSE:(NSString *)eventType data:(NSString *)dataStr;
+
 @end

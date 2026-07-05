@@ -156,12 +156,13 @@
              completion(nil, err);
              return;
          }
-         BOOL isSeek = ([request.URL.path rangeOfString:@"seek"].location != NSNotFound);
          
+         BOOL isSeek = ([request.URL.path rangeOfString:@"seek"].location != NSNotFound);
          NSString *raw = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
          NSLog(@"RAW RESPONSE: %@", raw);
          
          if (isSeek) {
+             // Seek is handled asynchronously via the event stream.
              NSLog(@"SEEK REGISTERED (waiting for event stream confirmation)");
              completion(nil, nil);
              return;
@@ -180,37 +181,258 @@
          completion(json, nil);
      }];
 }
+
+#pragma mark - Board Event Stream (SSE)
+
+
+// SSE protocol assumptions:
+// - Server-Sent Events are separated by a blank line (\n\n).
+// - Each event block contains fields like: "event: <type>" and "data: <json>".
+// - We only need minimal fields for gameStart/challenge.
+
+- (void)startBoardEventStream {
+    if (self.boardEventConnection) {
+        NSLog(@"[SSE] Board event stream already running");
+        return;
+    }
+
+    NSURL *url = [NSURL URLWithString:@"/api/stream/event" relativeToURL:self.baseURL];
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+    request.HTTPMethod = @"GET";
+
+    if (self.authToken) {
+        NSString *auth = [NSString stringWithFormat:@"Bearer %@", self.authToken];
+        [request setValue:auth forHTTPHeaderField:@"Authorization"];
+    }
+
+    self.boardEventBuffer = [NSMutableData data];
+    self.boardEventSSETextBuffer = [NSMutableString string];
+
+    NSLog(@"[SSE] Opening GET %@", url.absoluteString);
+
+    self.boardEventConnection =
+    [[NSURLConnection alloc] initWithRequest:request delegate:self startImmediately:YES];
+}
+
+- (void)cancelActiveSeek {
+    NSLog(@"[SEEK] Cancel requested - closing SSE connection");
+    self.isSeeking = NO;
+
+    if (self.boardEventConnection) {
+        [self.boardEventConnection cancel];
+        self.boardEventConnection = nil;
+    }
+
+    if (self.seekConnection) {
+        [self.seekConnection cancel];
+        self.seekConnection = nil;
+    }
+
+    if (self.seekCompletion) {
+        void (^completion)(NSError *) = self.seekCompletion;
+        self.seekCompletion = nil;
+        NSError *canceled = [NSError errorWithDomain:@"API"
+                                               code:-999
+                                           userInfo:@{NSLocalizedDescriptionKey : @"Seek cancelled"}];
+        completion(canceled);
+    }
+}
+
+- (void)handleBoardEventFromSSE:(NSString *)eventType data:(NSString *)dataStr {
+    if (!eventType) return;
+
+    NSData *jsonData = [dataStr dataUsingEncoding:NSUTF8StringEncoding];
+    NSError *jsonErr = nil;
+    NSDictionary *json = nil;
+    if (jsonData.length > 0) {
+        json = [NSJSONSerialization JSONObjectWithData:jsonData options:0 error:&jsonErr];
+    }
+
+    NSLog(@"[SSE] event=%@ jsonErr=%@ payload=%@", eventType, jsonErr, json ?: dataStr);
+
+    NSDictionary *userInfo = nil;
+    if ([eventType isEqualToString:@"gameStart"]) {
+        NSString *gameId = nil;
+        // lichess board stream uses payload like: {"gameId":"..."} or nested keys depending on endpoint.
+        if ([json isKindOfClass:[NSDictionary class]]) {
+            id gid = json[@"gameId"];
+            if ([gid isKindOfClass:[NSString class]]) {
+                gameId = gid;
+            }
+            if (!gameId && [json isKindOfClass:[NSDictionary class]]) {
+                id game = json[@"game"];
+                if ([game isKindOfClass:[NSDictionary class]]) {
+                    id nested = game[@"id"];
+                    if ([nested isKindOfClass:[NSString class]]) {
+                        gameId = nested;
+                    }
+                }
+            }
+        }
+
+        userInfo = @{ LCSAPIClientNotificationEventTypeKey : eventType ?: @"gameStart",
+                      LCSAPIClientNotificationPayloadKey : (json ?: @{}),
+                      LCSAPIClientNotificationGameIdKey : (gameId ?: @"") };
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientGameStartNotification
+                                                            object:nil
+                                                          userInfo:userInfo];
+
+        self.isSeeking = NO;
+
+        if (gameId.length > 0) {
+            [self prepareGameStreamForGameId:gameId];
+        }
+    } else if ([eventType isEqualToString:@"challenge"]) {
+        userInfo = @{ LCSAPIClientNotificationEventTypeKey : eventType ?: @"challenge",
+                      LCSAPIClientNotificationPayloadKey : (json ?: @{}),
+                      LCSAPIClientNotificationGameIdKey : @"" };
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientChallengeNotification
+                                                            object:nil
+                                                          userInfo:userInfo];
+    } else {
+        userInfo = @{ LCSAPIClientNotificationEventTypeKey : eventType ?: @"",
+                      LCSAPIClientNotificationPayloadKey : (json ?: @{}),
+                      LCSAPIClientNotificationGameIdKey : @"" };
+
+        [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamEventNotification
+                                                            object:nil
+                                                          userInfo:userInfo];
+    }
+}
+
+#pragma mark - NSURLConnection Delegate (SSE)
+
+- (void)connection:(NSURLConnection *)connection didReceiveResponse:(NSURLResponse *)response {
+    NSHTTPURLResponse *http = (NSHTTPURLResponse *)response;
+
+    if (connection == self.boardEventConnection) {
+        NSLog(@"[SSE] Connection opened status=%ld", (long)http.statusCode);
+        [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamOpenedNotification
+                                                            object:nil
+                                                          userInfo:@{LCSAPIClientNotificationPayloadKey : http ? @{@"status" : @(http.statusCode)} : @{}}];
+    }
+}
+
+- (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data {
+    if (connection != self.boardEventConnection) return;
+
+    NSString *chunk = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (!chunk) return;
+
+    [self.boardEventSSETextBuffer appendString:chunk];
+
+    // Parse any complete SSE blocks separated by double-newline.
+    // Keep remainder in buffer if it doesn't end with blank line.
+    NSString *bufferStr = self.boardEventSSETextBuffer;
+    NSArray *blocks = [bufferStr componentsSeparatedByString:@"\n\n"];
+
+    // If the buffer doesn't end with delimiter, last element is incomplete; keep it.
+    BOOL endsWithDelimiter = [bufferStr hasSuffix:@"\n\n"];
+    NSUInteger completeCount = endsWithDelimiter ? blocks.count : (blocks.count > 0 ? blocks.count - 1 : 0);
+
+    for (NSUInteger i = 0; i < completeCount; i++) {
+        NSString *block = blocks[i];
+        if (block.length == 0) continue;
+
+        // Extract "event:" and "data:" lines.
+        NSString *eventType = nil;
+        NSMutableString *dataStr = [NSMutableString string];
+
+        NSArray *lines = [block componentsSeparatedByString:@"\n"];
+        for (NSString *line in lines) {
+            if ([line hasPrefix:@"event:"]) {
+                eventType = [[line substringFromIndex:6] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+            } else if ([line hasPrefix:@"data:"]) {
+                NSString *d = [[line substringFromIndex:5] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+                if (dataStr.length > 0) [dataStr appendString:@"\n"];
+                [dataStr appendString:d];
+            }
+        }
+
+        if (eventType && dataStr.length > 0) {
+            [self handleBoardEventFromSSE:eventType data:dataStr];
+        }
+    }
+
+    if (!endsWithDelimiter && blocks.count > 0) {
+        NSString *remainder = blocks.lastObject;
+        self.boardEventSSETextBuffer = [NSMutableString stringWithString:remainder ?: @""];
+    } else {
+        self.boardEventSSETextBuffer = [NSMutableString string];
+    }
+}
+
+- (void)connectionDidFinishLoading:(NSURLConnection *)connection {
+    if (connection == self.boardEventConnection) {
+        NSLog(@"[SSE] Connection closed normally");
+        [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamClosedNotification object:nil];
+    }
+
+    if (connection == self.seekConnection) {
+        // Seek registration response is not authoritative; we ignore body.
+        NSLog(@"[SEEK] seekConnection finished");
+    }
+
+    if (connection == self.boardEventConnection) {
+        self.boardEventConnection = nil;
+    }
+}
+
+- (void)connection:(NSURLConnection *)connection didFailWithError:(NSError *)error {
+    if (connection == self.boardEventConnection) {
+        NSLog(@"[SSE] Connection failed: %@", error);
+        [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamFailedNotification
+                                                            object:nil
+                                                          userInfo:@{LCSAPIClientNotificationPayloadKey : error ?: [NSNull null]}];
+    } else if (connection == self.seekConnection) {
+        NSLog(@"[SEEK] seekConnection failed: %@", error);
+    }
+
+    if (connection == self.boardEventConnection) {
+        self.boardEventConnection = nil;
+    }
+}
+
+#pragma mark - Seek (official Board API params)
+
 - (void)seekGameWithClock:(NSInteger)clock
                 increment:(NSInteger)increment
                     rated:(BOOL)rated
-               completion:(void(^)(NSError *error))completion
+                  completion:(void(^)(NSError *error))completion
 {
-    NSLog(@"SEEK REQUEST START");
-    
-    NSURL *url = [NSURL URLWithString:@"/api/board/seek"
-                        relativeToURL:self.baseURL];
-    
+    // In existing code, `clock` is in seconds total; official API expects `time` in minutes.
+    NSInteger timeMinutes = clock / 60;
+
+    // Keep SSE open; matchmaking is authoritative from /api/stream/event (gameStart).
+    self.isSeeking = YES;
+    self.seekCompletion = completion;
+
+    // Reset buffers and ensure we have an event stream.
+    [self startBoardEventStream];
+
+    NSURL *url = [NSURL URLWithString:@"/api/board/seek" relativeToURL:self.baseURL];
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"POST";
-    
-    [request setValue:@"application/x-www-form-urlencoded"
-   forHTTPHeaderField:@"Content-Type"];
-    
+
+    [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
+
     if (self.authToken) {
-        [request setValue:[NSString stringWithFormat:@"Bearer %@", self.authToken]
-       forHTTPHeaderField:@"Authorization"];
+        [request setValue:[NSString stringWithFormat:@"Bearer %@", self.authToken] forHTTPHeaderField:@"Authorization"];
     }
-    
-    NSString *bodyString =
-    [NSString stringWithFormat:@"rated=%@&time=%ld&increment=%ld",
-     rated ? @"true" : @"false",
-     (long)(clock / 60),
-     (long)increment];
-    
+
+    // Official params: rated, time (minutes), increment (seconds)
+    NSString *bodyString = [NSString stringWithFormat:@"rated=%@&time=%ld&increment=%ld",
+                            rated ? @"true" : @"false",
+                            (long)timeMinutes,
+                            (long)increment];
+
     request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
-    
-    NSLog(@"SEEK BODY: %@", bodyString);
-    
+    NSLog(@"[SEEK] registering seek body=%@ (authoritative via SSE)", bodyString);
+
+    // Registration request uses a short-lived connection; we do NOT keep this open.
+    // The real-time result comes from the SSE stream.
     [NSURLConnection sendAsynchronousRequest:request
                                        queue:[NSOperationQueue mainQueue]
                            completionHandler:^(NSURLResponse *response,
@@ -218,55 +440,28 @@
                                                NSError *error)
      {
          if (error) {
-             NSLog(@"SEEK ERROR: %@", error);
+             NSLog(@"[SEEK] registration error: %@", error);
+             self.isSeeking = NO;
              if (completion) completion(error);
              return;
          }
-         
+
+         // Lichess returns 200/204 quickly. We treat this as "registration" only.
          NSHTTPURLResponse *http = (NSHTTPURLResponse *)response;
-         NSLog(@"SEEK STATUS: %ld", (long)http.statusCode);
-         
-         NSString *raw = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-         NSLog(@"SEEK RAW RESPONSE: %@", raw);
-         
-         if (http.statusCode == 200 || http.statusCode == 204) {
-             if (completion) completion(nil);
-             return;
-         }
-         
-         NSError *err = [NSError errorWithDomain:@"API"
-                                            code:http.statusCode
-                                        userInfo:@{
-                       NSLocalizedDescriptionKey: raw ?: @"Seek failed"
-                         }];
-         
-         if (completion) completion(err);
+         NSLog(@"[SEEK] registration finished status=%ld", (long)http.statusCode);
+
+         // Do not call completion(nil) unless you want UI to show "sent".
+         // Requirements say keep seek active via persistent stream; completion should be called on SSE gameStart or cancellation.
+         // So we intentionally do nothing here.
      }];
 }
-- (void)connection:(NSURLConnection *)connection didReceiveResponse:(NSURLResponse *)response {
-    NSLog(@"SEEK CONNECTED (stream open)");
+
+- (void)prepareGameStreamForGameId:(NSString *)gameId {
+    NSLog(@"[GAME] preparing game stream for gameId=%@ (stub)", gameId);
+
+    // Placeholder: existing codebase will open /api/board/game/stream/{gameId}.
+    // Leave as stub for now.
 }
 
-- (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data {
-    NSString *chunk = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
-    NSLog(@"SEEK STREAM CHUNK: %@", chunk);
-    
-    // Lichess may send multiple SSE events here
-}
-- (void)connectionDidFinishLoading:(NSURLConnection *)connection {
-    NSLog(@"SEEK ENDED");
-    
-    if (self.seekCompletion) {
-        self.seekCompletion(nil);
-    }
-}
-
-- (void)connection:(NSURLConnection *)connection didFailWithError:(NSError *)error {
-    NSLog(@"SEEK FAILED: %@", error);
-    
-    if (self.seekCompletion) {
-        self.seekCompletion(error);
-    }
-}
 
 @end
