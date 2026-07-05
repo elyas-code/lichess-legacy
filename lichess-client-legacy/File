@@ -1,19 +1,9 @@
-  "_LCSAPIClientChallengeNotification", referenced from:
-
-  "_LCSAPIClientGameStartNotification", referenced from:
-
-  "_LCSAPIClientNotificationEventTypeKey", referenced from:
-
-  "_LCSAPIClientNotificationGameIdKey", referenced from:
-
-  "_LCSAPIClientNotificationPayloadKey", referenced from:
-
-  "_LCSAPIClientStreamClosedNotification", referenced from:
-
-  "_LCSAPIClientStreamEventNotification", referenced from:
-
-  "_LCSAPIClientStreamFailedNotification", referenced from:
-
-  "_LCSAPIClientStreamOpenedNotification", referenced from:
-
-clang: error: linker command failed with exit code 1 (use -v to see invocation)
+2026-07-05 22:07:32.249 lichess-client-legacy[2917:c07] SEEK REQUEST (official params): {
+    increment = 0;
+    rated = false;
+    time = 10;
+}
+2026-07-05 22:07:32.610 lichess-client-legacy[2917:c07] RAW RESPONSE: 
+2026-07-05 22:07:32.610 lichess-client-legacy[2917:c07] SEEK REGISTERED (waiting for event stream confirmation)
+2026-07-05 22:07:32.610 lichess-client-legacy[2917:c07] SEEK RESPONSE: (null)
+2026-07-05 22:07:32.611 lichess-client-legacy[2917:c07] SEEK ERROR: (null)
