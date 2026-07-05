@@ -1,0 +1,19 @@
+  "_LCSAPIClientChallengeNotification", referenced from:
+
+  "_LCSAPIClientGameStartNotification", referenced from:
+
+  "_LCSAPIClientNotificationEventTypeKey", referenced from:
+
+  "_LCSAPIClientNotificationGameIdKey", referenced from:
+
+  "_LCSAPIClientNotificationPayloadKey", referenced from:
+
+  "_LCSAPIClientStreamClosedNotification", referenced from:
+
+  "_LCSAPIClientStreamEventNotification", referenced from:
+
+  "_LCSAPIClientStreamFailedNotification", referenced from:
+
+  "_LCSAPIClientStreamOpenedNotification", referenced from:
+
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
