@@ -407,6 +407,7 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
 
             NSString *gameId = nil;
             id gid = json[@"id"];
+
             if ([gid isKindOfClass:[NSString class]]) gameId = gid;
 
             if (gameId.length > 0) {
@@ -433,6 +434,7 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         } else {
             self.seekNDJSONBufferData = [NSMutableData data];
         }
+
         return;
     }
 }
