@@ -34,6 +34,7 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 @property (nonatomic, copy) NSString *pendingGameId;
 
 
+
 // Seek parameters used to call game stream preparation on gameStart
 @property (nonatomic, copy) NSString *pendingSeekVariant;
 @property (nonatomic, copy) NSString *pendingSeekRatingRange;
