@@ -268,14 +268,14 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         NSString *gameId = nil;
         // lichess board stream uses payload like: {"gameId":"..."} or nested keys depending on endpoint.
         if ([json isKindOfClass:[NSDictionary class]]) {
-            id gid = json[@"gameId"];
+            id gid = [json objectForKey:@"gameId"];
             if ([gid isKindOfClass:[NSString class]]) {
                 gameId = gid;
             }
-            if (!gameId && [json isKindOfClass:[NSDictionary class]]) {
-                id game = json[@"game"];
+            if (!gameId) {
+                id game = [json objectForKey:@"game"];
                 if ([game isKindOfClass:[NSDictionary class]]) {
-                    id nested = game[@"id"];
+                    id nested = [game objectForKey:@"id"];
                     if ([nested isKindOfClass:[NSString class]]) {
                         gameId = nested;
                     }
@@ -283,9 +283,9 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
             }
         }
 
-        userInfo = @{ LCSAPIClientNotificationEventTypeKey : eventType ?: @"gameStart",
-                      LCSAPIClientNotificationPayloadKey : (json ?: @{}),
-                      LCSAPIClientNotificationGameIdKey : (gameId ?: @"") };
+        userInfo = @{ LCSAPIClientNotificationEventTypeKey : (eventType ? eventType : @"gameStart"),
+                      LCSAPIClientNotificationPayloadKey : (json ? json : @{}),
+                      LCSAPIClientNotificationGameIdKey : (gameId ? gameId : @"") };
 
         [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientGameStartNotification
                                                             object:nil
@@ -297,16 +297,16 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
             [self prepareGameStreamForGameId:gameId];
         }
     } else if ([eventType isEqualToString:@"challenge"]) {
-        userInfo = @{ LCSAPIClientNotificationEventTypeKey : eventType ?: @"challenge",
-                      LCSAPIClientNotificationPayloadKey : (json ?: @{}),
+        userInfo = @{ LCSAPIClientNotificationEventTypeKey : (eventType ? eventType : @"challenge"),
+                      LCSAPIClientNotificationPayloadKey : (json ? json : @{}),
                       LCSAPIClientNotificationGameIdKey : @"" };
 
         [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientChallengeNotification
                                                             object:nil
                                                           userInfo:userInfo];
     } else {
-        userInfo = @{ LCSAPIClientNotificationEventTypeKey : eventType ?: @"",
-                      LCSAPIClientNotificationPayloadKey : (json ?: @{}),
+        userInfo = @{ LCSAPIClientNotificationEventTypeKey : (eventType ? eventType : @""),
+                      LCSAPIClientNotificationPayloadKey : (json ? json : @{}),
                       LCSAPIClientNotificationGameIdKey : @"" };
 
         [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamEventNotification
@@ -335,47 +335,47 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         if (!chunk) return;
 
         [self.boardEventSSETextBuffer appendString:chunk];
+        // Parse any complete SSE blocks separated by double-newline.
+        // Keep remainder in buffer if it doesn't end with blank line.
+        NSString *bufferStr = self.boardEventSSETextBuffer;
+        NSArray *blocks = [bufferStr componentsSeparatedByString:@"\n\n"];
+
+        // If the buffer doesn't end with delimiter, last element is incomplete; keep it.
+        BOOL endsWithDelimiter = [bufferStr hasSuffix:@"\n\n"];
+        NSUInteger completeCount = endsWithDelimiter ? blocks.count : (blocks.count > 0 ? blocks.count - 1 : 0);
+
+        for (NSUInteger i = 0; i < completeCount; i++) {
+            NSString *block = blocks[i];
+            if (block.length == 0) continue;
+
+            // Extract "event:" and "data:" lines.
+            NSString *eventType = nil;
+            NSMutableString *dataStr = [NSMutableString string];
 
 
-    // Parse any complete SSE blocks separated by double-newline.
-    // Keep remainder in buffer if it doesn't end with blank line.
-    NSString *bufferStr = self.boardEventSSETextBuffer;
-    NSArray *blocks = [bufferStr componentsSeparatedByString:@"\n\n"];
+            NSArray *lines = [block componentsSeparatedByString:@"\n"];
+            for (NSString *line in lines) {
+                if ([line hasPrefix:@"event:"]) {
+                    eventType = [[line substringFromIndex:6] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+                } else if ([line hasPrefix:@"data:"]) {
+                    NSString *d = [[line substringFromIndex:5] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
+                    if (dataStr.length > 0) [dataStr appendString:@"\n"];
+                    [dataStr appendString:d];
+                }
+            }
 
-    // If the buffer doesn't end with delimiter, last element is incomplete; keep it.
-    BOOL endsWithDelimiter = [bufferStr hasSuffix:@"\n\n"];
-    NSUInteger completeCount = endsWithDelimiter ? blocks.count : (blocks.count > 0 ? blocks.count - 1 : 0);
-
-    for (NSUInteger i = 0; i < completeCount; i++) {
-        NSString *block = blocks[i];
-        if (block.length == 0) continue;
-
-        // Extract "event:" and "data:" lines.
-        NSString *eventType = nil;
-        NSMutableString *dataStr = [NSMutableString string];
-
-        NSArray *lines = [block componentsSeparatedByString:@"\n"];
-        for (NSString *line in lines) {
-            if ([line hasPrefix:@"event:"]) {
-                eventType = [[line substringFromIndex:6] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-            } else if ([line hasPrefix:@"data:"]) {
-                NSString *d = [[line substringFromIndex:5] stringByTrimmingCharactersInSet:[NSCharacterSet whitespaceCharacterSet]];
-                if (dataStr.length > 0) [dataStr appendString:@"\n"];
-                [dataStr appendString:d];
+            if (eventType && dataStr.length > 0) {
+                [self handleBoardEventFromSSE:eventType data:dataStr];
             }
         }
 
-        if (eventType && dataStr.length > 0) {
-            [self handleBoardEventFromSSE:eventType data:dataStr];
+        if (!endsWithDelimiter && blocks.count > 0) {
+            NSString *remainder = blocks.lastObject;
+            if (!remainder) remainder = @"";
+            self.boardEventSSETextBuffer = [NSMutableString stringWithString:remainder];
+        } else {
+            self.boardEventSSETextBuffer = [NSMutableString string];
         }
-    }
-
-    if (!endsWithDelimiter && blocks.count > 0) {
-        NSString *remainder = blocks.lastObject;
-        self.boardEventSSETextBuffer = [NSMutableString stringWithString:remainder ?: @""];
-    } else {
-        self.boardEventSSETextBuffer = [NSMutableString string];
-    }
         return;
     }
 
@@ -386,7 +386,7 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         NSString *bufStr = [[NSString alloc] initWithData:self.seekNDJSONBufferData encoding:NSUTF8StringEncoding];
         if (!bufStr) return;
 
-        NSArray<NSString *> *lines = [bufStr componentsSeparatedByString:@"\n"];
+        NSArray *lines = [bufStr componentsSeparatedByString:@"\n"];
         BOOL endsWithNewline = [bufStr hasSuffix:@"\n"];
         NSUInteger lastIndexToParse = endsWithNewline ? (lines.count - 1) : (lines.count > 0 ? lines.count - 2 : 0);
         if ((NSInteger)lastIndexToParse < 0) return;
@@ -406,7 +406,7 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
             }
 
             NSString *gameId = nil;
-            id gid = json[@"id"];
+            id gid = [json objectForKey:@"id"];
 
             if ([gid isKindOfClass:[NSString class]]) gameId = gid;
 
@@ -429,7 +429,8 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         }
 
         if (!endsWithNewline && lines.count > 0) {
-            NSString *remainder = lines.lastObject ?: @"";
+            NSString *remainder = lines.lastObject;
+            if (!remainder) remainder = @"";
             self.seekNDJSONBufferData = [[remainder dataUsingEncoding:NSUTF8StringEncoding] mutableCopy];
         } else {
             self.seekNDJSONBufferData = [NSMutableData data];
