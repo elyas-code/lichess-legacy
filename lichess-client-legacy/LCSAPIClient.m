@@ -8,8 +8,21 @@
 
 #import "LCSAPIClient.h"
 
+NSString * const LCSAPIClientStreamOpenedNotification   = @"LCSAPIClientStreamOpenedNotification";
+NSString * const LCSAPIClientStreamClosedNotification   = @"LCSAPIClientStreamClosedNotification";
+NSString * const LCSAPIClientStreamFailedNotification   = @"LCSAPIClientStreamFailedNotification";
+NSString * const LCSAPIClientStreamEventNotification    = @"LCSAPIClientStreamEventNotification";
+NSString * const LCSAPIClientGameStartNotification     = @"LCSAPIClientGameStartNotification";
+NSString * const LCSAPIClientChallengeNotification     = @"LCSAPIClientChallengeNotification";
+
+NSString * const LCSAPIClientNotificationStreamKey    = @"LCSAPIClientNotificationStreamKey";
+NSString * const LCSAPIClientNotificationEventTypeKey = @"LCSAPIClientNotificationEventTypeKey";
+NSString * const LCSAPIClientNotificationPayloadKey   = @"LCSAPIClientNotificationPayloadKey";
+NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificationGameIdKey";
+
 @interface LCSAPIClient ()
 @end
+
 
 @implementation LCSAPIClient
 

@@ -19,6 +19,7 @@ extern NSString * const LCSAPIClientNotificationEventTypeKey;
 extern NSString * const LCSAPIClientNotificationPayloadKey;
 extern NSString * const LCSAPIClientNotificationGameIdKey;
 
+
 @interface LCSAPIClient : NSObject
 
 @property (nonatomic, strong) NSString *authToken;
