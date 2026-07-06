@@ -21,13 +21,15 @@
 {
     [super viewDidLoad];
 
-    self.view.backgroundColor = [UIColor systemBackgroundColor];
+    self.view.backgroundColor = [UIColor whiteColor];
+    // Use legacy-compatible UIKit APIs (no dynamic system colors/weights).
     self.title = @"Profile";
+
 
     CGFloat width = self.view.bounds.size.width;
 
     self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 120, width - 32, 26)];
-    self.titleLabel.font = [UIFont systemFontOfSize:20 weight:UIFontWeightSemibold];
+self.titleLabel.font = [UIFont systemFontOfSize:20 weight:UIFontWeightBold];
     self.titleLabel.text = @"Signed out";
 
     self.usernameLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 160, width - 32, 22)];
