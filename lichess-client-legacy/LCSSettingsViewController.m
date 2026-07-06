@@ -12,10 +12,12 @@
 static NSString * const LCSProxyEnabledDefaultsKey = @"lcs_proxy_enabled";
 static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 
-@interface LCSSettingsViewController ()
+@interface LCSSettingsViewController () <UITableViewDataSource, UITableViewDelegate>
+@property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) UISwitch *proxySwitch;
 @property (nonatomic, strong) UITextField *proxyURLField;
 @property (nonatomic, strong) UILabel *proxyValidationLabel;
+@property (nonatomic, assign) BOOL proxyEnabled;
 @end
 
 @implementation LCSSettingsViewController
@@ -23,35 +25,31 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    // Match legacy iOS 6 grouped-table look
+
     self.view.backgroundColor = [UIColor colorWithWhite:0.95 alpha:1.0];
     self.title = @"Settings";
 
-    CGFloat width = self.view.bounds.size.width;
-
-    UILabel *enableLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 120, width - 32 - 120, 30)];
-    enableLabel.text = @"Enable Proxy";
-    enableLabel.font = [UIFont systemFontOfSize:16];
-
-    self.proxySwitch = [[UISwitch alloc] initWithFrame:CGRectMake(width - 16 - 60, 112, 60, 44)];
+    self.proxySwitch = [[UISwitch alloc] init];
     [self.proxySwitch addTarget:self action:@selector(proxySwitchChanged:) forControlEvents:UIControlEventValueChanged];
 
-    self.proxyURLField = [[UITextField alloc] initWithFrame:CGRectMake(16, 170, width - 32, 40)];
+    self.proxyURLField = [[UITextField alloc] initWithFrame:CGRectZero];
     self.proxyURLField.borderStyle = UITextBorderStyleRoundedRect;
     self.proxyURLField.placeholder = @"https://proxy.example.com";
     self.proxyURLField.keyboardType = UIKeyboardTypeURL;
     self.proxyURLField.autocapitalizationType = UITextAutocapitalizationTypeNone;
     self.proxyURLField.autocorrectionType = UITextAutocorrectionTypeNo;
 
-    self.proxyValidationLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 216, width - 32, 40)];
+    self.proxyValidationLabel = [[UILabel alloc] initWithFrame:CGRectZero];
     self.proxyValidationLabel.textColor = [UIColor redColor];
     self.proxyValidationLabel.font = [UIFont systemFontOfSize:13];
     self.proxyValidationLabel.numberOfLines = 0;
 
-    [self.view addSubview:enableLabel];
-    [self.view addSubview:self.proxySwitch];
-    [self.view addSubview:self.proxyURLField];
-    [self.view addSubview:self.proxyValidationLabel];
+    self.tableView = [[UITableView alloc] initWithFrame:self.view.bounds style:UITableViewStyleGrouped];
+    self.tableView.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+    self.tableView.dataSource = self;
+    self.tableView.delegate = self;
+    self.tableView.backgroundColor = [UIColor colorWithWhite:0.95 alpha:1.0];
+    [self.view addSubview:self.tableView];
 
     [self loadProxySettings];
 }
@@ -77,7 +75,6 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 
     self.proxyURLField.text = savedURL ?: @"";
 
-    // Validate saved URL if proxy is enabled previously.
     BOOL urlValid = [self isValidHTTPOrHTTPSURLString:savedURL ?: @""];
     if (enabled && !urlValid) {
         enabled = NO;
@@ -85,25 +82,28 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
         [d synchronize];
     }
 
-    // Setting the switch programmatically should reflect persisted state
+    self.proxyEnabled = enabled;
     [self.proxySwitch setOn:enabled animated:NO];
     [self applyProxyUIForEnabled:enabled];
 
     if (!enabled) {
         self.proxyValidationLabel.text = @"";
     }
+
+    [self.tableView reloadData];
 }
 
 - (void)applyProxyUIForEnabled:(BOOL)enabled {
+    self.proxyEnabled = enabled;
+
     self.proxyURLField.enabled = enabled;
     self.proxyURLField.hidden = !enabled;
-    self.proxyValidationLabel.hidden = !enabled ? YES : NO;
+    self.proxyValidationLabel.hidden = !enabled;
 
     if (!enabled) {
         self.proxyValidationLabel.text = @"";
     }
 
-    // Ensure field is restored from persisted value when re-enabling.
     if (enabled) {
         NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
         NSString *savedURL = [d stringForKey:LCSProxyURLDefaultsKey];
@@ -114,17 +114,16 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 }
 
 - (void)proxySwitchChanged:(UISwitch *)sw {
-    // Persist immediately; do not rely on view reloading to keep switch state.
     BOOL enabled = sw.isOn;
 
     if (enabled) {
         NSString *candidate = self.proxyURLField.text ?: @"";
         if (![self isValidHTTPOrHTTPSURLString:candidate]) {
-        self.proxyValidationLabel.text = @"Enter a valid http/https proxy URL.";
-        // Revert switch UI, and ensure we do NOT persist invalid enable state.
-        [sw setOn:NO animated:YES];
-        [self applyProxyUIForEnabled:NO];
-        return;
+            self.proxyValidationLabel.text = @"Enter a valid http/https proxy URL.";
+            [sw setOn:NO animated:YES];
+            [self applyProxyUIForEnabled:NO];
+            [self.tableView reloadData];
+            return;
         }
 
         NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
@@ -134,6 +133,8 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 
         self.proxyValidationLabel.text = @"";
         [self applyProxyUIForEnabled:YES];
+        [self.tableView reloadData];
+
         [[LCSAPIClient shared] refreshBaseURLFromProxySettings];
     } else {
         NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
@@ -142,8 +143,100 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 
         self.proxyValidationLabel.text = @"";
         [self applyProxyUIForEnabled:NO];
+        [self.tableView reloadData];
+
         [[LCSAPIClient shared] refreshBaseURLFromProxySettings];
     }
+}
+
+#pragma mark - UITableView
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
+    return 3;
+}
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+    if (section == 0) return 1;
+    if (!self.proxyEnabled) return 0;
+    if (section == 1) return 1;
+    if (section == 2) return 1;
+    return 0;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 2) return 44.0f;
+    return 44.0f;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == 0) {
+        static NSString *cellId = @"ProxyToggleCell";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellId];
+        }
+
+        cell.textLabel.text = @"Enable Proxy";
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+
+        self.proxySwitch.frame = CGRectMake(0, 0, 51, 31);
+        cell.accessoryView = self.proxySwitch;
+        return cell;
+    }
+
+    if (indexPath.section == 1) {
+        static NSString *cellId = @"ProxyURLCell";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellId];
+        }
+
+        cell.textLabel.text = @"Proxy URL";
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+
+        self.proxyURLField.hidden = NO;
+        self.proxyURLField.enabled = YES;
+        self.proxyURLField.frame = CGRectMake(16, 7, cell.contentView.bounds.size.width - 32, 30);
+        self.proxyURLField.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+
+        BOOL alreadyAdded = NO;
+        for (UIView *v in cell.contentView.subviews) {
+            if (v == self.proxyURLField) {
+                alreadyAdded = YES;
+                break;
+            }
+        }
+        if (!alreadyAdded) {
+            [cell.contentView addSubview:self.proxyURLField];
+        }
+        return cell;
+    }
+
+    static NSString *cellId = @"ProxyValidationCell";
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellId];
+    }
+
+    cell.textLabel.text = @"";
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+
+    self.proxyValidationLabel.hidden = NO;
+    self.proxyValidationLabel.frame = CGRectMake(16, 5, cell.contentView.bounds.size.width - 32, 34);
+    self.proxyValidationLabel.autoresizingMask = UIViewAutoresizingFlexibleWidth;
+
+    BOOL alreadyAdded = NO;
+    for (UIView *v in cell.contentView.subviews) {
+        if (v == self.proxyValidationLabel) {
+            alreadyAdded = YES;
+            break;
+        }
+    }
+    if (!alreadyAdded) {
+        [cell.contentView addSubview:self.proxyValidationLabel];
+    }
+
+    return cell;
 }
 
 - (void)didReceiveMemoryWarning
@@ -152,4 +245,5 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 }
 
 @end
+
 
