@@ -46,19 +46,13 @@
 }
 
 - (void)setupNavigationBarItems {
-    UIImage *profileImage = [UIImage imageNamed:@"lichess.png"];
-UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
-    button.frame = CGRectMake(0, 0, 32, 32);
-    button.contentMode = UIViewContentModeScaleAspectFill;
+    UIBarButtonItem *menuItem =
+    [[UIBarButtonItem alloc] initWithTitle:@"≡"
+                                     style:UIBarButtonItemStyleBordered
+                                    target:self
+                                    action:@selector(didTapProfileButton)];
 
-    if (profileImage) {
-        [button setBackgroundImage:profileImage forState:UIControlStateNormal];
-// Avoid direct CALayer property access warnings in legacy SDK.
-        // Visual rounding is optional for this prototype.
-        
-    } else {
-        [button setTitle:@"P" forState:UIControlStateNormal];
-    }
+    self.navigationItem.rightBarButtonItem = menuItem;
 
     [button addTarget:self
                action:@selector(didTapProfileButton)
