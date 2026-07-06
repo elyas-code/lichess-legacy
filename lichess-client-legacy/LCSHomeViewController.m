@@ -48,7 +48,7 @@
 - (void)setupNavigationBarItems {
 
     UIBarButtonItem *settingsItem =
-        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
+        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction
                                                        target:self
                                                        action:@selector(didTapProfileButton)];
 
