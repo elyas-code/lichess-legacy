@@ -30,7 +30,7 @@ self.view.backgroundColor = [UIColor whiteColor];
 
     UILabel *enableLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 120, width - 32 - 120, 30)];
     enableLabel.text = @"Enable Proxy";
-    enableLabel.font = [UIFont systemFontOfSize:16 weight:UIFontWeightRegular];
+enableLabel.font = [UIFont systemFontOfSize:16];
 
     self.proxySwitch = [[UISwitch alloc] initWithFrame:CGRectMake(width - 16 - 60, 112, 60, 44)];
     [self.proxySwitch addTarget:self action:@selector(proxySwitchChanged:) forControlEvents:UIControlEventValueChanged];
@@ -43,7 +43,7 @@ self.view.backgroundColor = [UIColor whiteColor];
     self.proxyURLField.autocorrectionType = UITextAutocorrectionTypeNo;
 
     self.proxyValidationLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 216, width - 32, 40)];
-    self.proxyValidationLabel.textColor = [UIColor systemRedColor];
+self.proxyValidationLabel.textColor = [UIColor redColor];
     self.proxyValidationLabel.font = [UIFont systemFontOfSize:13];
     self.proxyValidationLabel.numberOfLines = 0;
 

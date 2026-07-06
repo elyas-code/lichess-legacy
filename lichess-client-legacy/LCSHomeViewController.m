@@ -72,14 +72,7 @@ UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
     // Native action-sheet style menu.
 UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:nil delegate:(id)self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Profile", @"Settings", nil];
 
-    // Show action sheet anchored to the nav bar button (best-effort for legacy iOS).
-
-    __weak typeof(self) weakSelf = self;
-
-// UIActionSheet selection is handled in -actionSheet:clickedButtonAtIndex:
-    // Keep weakSelf usage via stored property.
-    objc_setAssociatedObject(menu, @"weakSelf", weakSelf, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
-
+    // UIActionSheet selection is handled in -actionSheet:clickedButtonAtIndex:
     [menu showInView:self.view];
 }
 
@@ -201,6 +194,7 @@ UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:nil delegate:(id)self
     NSInteger minutes = [[parts objectAtIndex:0] integerValue];
     NSInteger increment = (parts.count > 1) ? [[parts lastObject] integerValue] : 0;
     
+    (void)minutes; // silence unused warning in legacy build
     NSInteger seconds = minutes * 60;
     
     // Official Board API params:
