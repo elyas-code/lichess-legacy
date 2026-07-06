@@ -193,6 +193,7 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
          
          completion(json, nil);
      }];
+     NSLog(@"[SEEK] STARTED REQUEST → %@", request.URL.absoluteString);
 }
 
 #pragma mark - Board Event Stream (SSE)
@@ -328,7 +329,7 @@ if (gameId.length > 0) {
 - (void)connection:(NSURLConnection *)connection didReceiveResponse:(NSURLResponse *)response
 {
     NSHTTPURLResponse *http = (NSHTTPURLResponse *)response;
-
+NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)response).statusCode);
     if (connection == self.boardEventConnection) {
 
         NSLog(@"[SSE] Connection opened status=%ld", (long)http.statusCode);
