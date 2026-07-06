@@ -105,12 +105,16 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
     }
 
     if (enabled) {
-        NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
-        NSString *savedURL = [d stringForKey:LCSProxyURLDefaultsKey];
-        if (savedURL.length > 0 && (self.proxyURLField.text.length == 0)) {
-            self.proxyURLField.text = savedURL;
-        }
-    }
+    NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+    [d setBool:YES forKey:LCSProxyEnabledDefaultsKey];
+    [d synchronize];
+
+    self.proxyValidationLabel.text = @"";
+    [self applyProxyUIForEnabled:YES];
+    [self.tableView reloadData];
+
+    [[LCSAPIClient shared] refreshBaseURLFromProxySettings];
+}
 }
 
 - (void)proxySwitchChanged:(UISwitch *)sw {
