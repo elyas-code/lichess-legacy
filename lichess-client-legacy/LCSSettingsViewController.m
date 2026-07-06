@@ -162,12 +162,12 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 2) return 44.0f;
+    if (indexPath.section == 1) return 44.0f;
     return 44.0f;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
-    if (indexPath.section == 0) {
+    if (indexPath.section == 0 && indexPath.row == 0) {
         static NSString *cellId = @"ProxyToggleCell";
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
         if (!cell) {
@@ -182,7 +182,7 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
         return cell;
     }
 
-    if (indexPath.section == 1) {
+    if (indexPath.section == 0 && indexPath.row == 1) {
     static NSString *cellId = @"ProxyURLCell";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
     if (!cell) {
