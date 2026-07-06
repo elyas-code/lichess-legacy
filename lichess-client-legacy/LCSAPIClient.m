@@ -414,6 +414,7 @@ if (gameId.length > 0) {
             self.boardEventSSETextBuffer = [NSMutableString string];
         }
         return;
+        NSLog(@"[SEEK] didReceiveData %lu bytes", (unsigned long)data.length);
     }
 
 if (connection == self.seekConnection) {
