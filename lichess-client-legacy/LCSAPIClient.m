@@ -21,6 +21,7 @@ NSString * const LCSAPIClientNotificationPayloadKey   = @"LCSAPIClientNotificati
 NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificationGameIdKey";
 
 @interface LCSAPIClient ()
+@property (nonatomic, assign) NSInteger seekHTTPStatusCode;
 @end
 
 
@@ -325,6 +326,9 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamOpenedNotification
                                                             object:nil
                                                           userInfo:@{LCSAPIClientNotificationPayloadKey : http ? @{@"status" : @(http.statusCode)} : @{}}];
+    } else if (connection == self.seekConnection) {
+        self.seekHTTPStatusCode = http.statusCode;
+        NSLog(@"[SEEK] Connection opened status=%ld", (long)http.statusCode);
     }
 }
 
@@ -450,20 +454,38 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
     }
 
     if (connection == self.seekConnection) {
-        NSLog(@"[SEEK] seekConnection finished");
+        NSLog(@"[SEEK] seekConnection finished (status=%ld)", (long)self.seekHTTPStatusCode);
         self.seekConnection = nil;
         self.seekNDJSONBufferData = [NSMutableData data];
 
-        // If we didn't deliver an accepted match yet, fail the seek.
         if (self.isSeeking) {
-            self.isSeeking = NO;
-            if (self.seekCompletion) {
-                void (^completion)(NSError *) = self.seekCompletion;
-                self.seekCompletion = nil;
-                NSError *closedErr = [NSError errorWithDomain:@"API"
-                                                         code:-1000
-                                                     userInfo:@{NSLocalizedDescriptionKey : @"Seek connection closed before acceptance"}];
-                completion(closedErr);
+            if (self.seekHTTPStatusCode != 0 && self.seekHTTPStatusCode != 200) {
+                // A non-2xx status means the seek itself was rejected (bad
+                // params, etc.) - this is a genuine failure.
+                self.isSeeking = NO;
+                if (self.seekCompletion) {
+                    void (^completion)(NSError *) = self.seekCompletion;
+                    self.seekCompletion = nil;
+                    NSError *rejectedErr = [NSError errorWithDomain:@"API"
+                                                                code:self.seekHTTPStatusCode
+                                                            userInfo:@{NSLocalizedDescriptionKey : @"Seek was rejected by the server"}];
+                    completion(rejectedErr);
+                }
+            } else {
+                // A clean close on a 200 seek connection is the *expected*
+                // way lichess reports a real-time-seek match: the
+                // application/x-ndjson body is just periodic blank lines,
+                // and the connection closes with no data at all as soon as
+                // an opponent is found. The actual game id is announced
+                // separately as a "gameStart" event on the board event
+                // stream (see handleBoardEventFromSSE:data:), which is what
+                // clears isSeeking and delivers the game id from here on.
+                NSLog(@"[SEEK] stream closed cleanly - awaiting gameStart on the board event stream");
+                if (self.seekCompletion) {
+                    void (^completion)(NSError *) = self.seekCompletion;
+                    self.seekCompletion = nil;
+                    completion(nil);
+                }
             }
         }
         return;
@@ -477,12 +499,20 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientStreamFailedNotification
                                                             object:nil
                                                           userInfo:@{LCSAPIClientNotificationPayloadKey : error ?: [NSNull null]}];
+        self.boardEventConnection = nil;
     } else if (connection == self.seekConnection) {
         NSLog(@"[SEEK] seekConnection failed: %@", error);
-    }
+        self.seekConnection = nil;
+        self.seekNDJSONBufferData = [NSMutableData data];
 
-    if (connection == self.boardEventConnection) {
-        self.boardEventConnection = nil;
+        if (self.isSeeking) {
+            self.isSeeking = NO;
+            if (self.seekCompletion) {
+                void (^completion)(NSError *) = self.seekCompletion;
+                self.seekCompletion = nil;
+                completion(error);
+            }
+        }
     }
 }
 
@@ -497,14 +527,25 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
 
     self.isSeeking = YES;
     self.seekCompletion = completion;
+    self.seekHTTPStatusCode = 0;
+
+    // The game id for a real-time seek is never delivered on this connection -
+    // per the API docs, a real-time seek's application/x-ndjson body is just
+    // periodic blank lines, and the connection closes with no data at all once
+    // an opponent is found. The actual match is announced as a "gameStart"
+    // event on the separate board event stream, so that stream has to be
+    // running for a seek to ever resolve to a game id.
+    [self startBoardEventStream];
 
     NSURL *url = [NSURL URLWithString:@"/api/board/seek" relativeToURL:self.baseURL];
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"POST";
 
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
-    // Per lichess docs: real-time seek keeps the connection open and streams NDJSON.
-    [request setValue:@"application/x-ndjson" forHTTPHeaderField:@"Accept"];
+    // Per the official client: accept both - a correspondence seek resolves
+    // with an application/json {"id": ...} body, a real-time seek streams
+    // application/x-ndjson.
+    [request setValue:@"application/json, application/x-ndjson" forHTTPHeaderField:@"Accept"];
 
     if (self.authToken) {
         [request setValue:[NSString stringWithFormat:@"Bearer %@", self.authToken] forHTTPHeaderField:@"Authorization"];
