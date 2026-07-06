@@ -21,7 +21,6 @@ NSString * const LCSAPIClientNotificationPayloadKey   = @"LCSAPIClientNotificati
 NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificationGameIdKey";
 
 @interface LCSAPIClient ()
-@property (nonatomic, assign) NSInteger seekHTTPStatusCode;
 @end
 
 
