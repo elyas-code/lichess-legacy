@@ -31,9 +31,48 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         shared = [[LCSAPIClient alloc] init];
-        shared.baseURL = [NSURL URLWithString:@"http://192.168.100.116:3001/proxy"]; // please use this to reference lichess API temporarily until I add a toggle to switch between a proxy and official servers (only to be used with a TLS patch!)
+        // Default to official lichess API URL.
+        shared.baseURL = [NSURL URLWithString:@"https://lichess.org"];
+        [shared refreshBaseURLFromProxySettings];
     });
     return shared;
+}
+
+
+#pragma mark - Proxy + Base URL
+
+static NSString * const LCSProxyEnabledDefaultsKey = @"lcs_proxy_enabled";
+static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
+
+- (BOOL)isValidHTTPOrHTTPSURLString:(NSString *)urlString {
+    if (urlString.length == 0) return NO;
+    NSURL *url = [NSURL URLWithString:urlString];
+    if (!url) return NO;
+    if (!url.scheme) return NO;
+    NSString *scheme = url.scheme.lowercaseString;
+    if (![scheme isEqualToString:@"http"] && ![scheme isEqualToString:@"https"]) return NO;
+    return (url.host.length > 0);
+}
+
+- (void)refreshBaseURLFromProxySettings {
+    NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+    BOOL enabled = [d boolForKey:LCSProxyEnabledDefaultsKey];
+    NSString *proxyURL = [d stringForKey:LCSProxyURLDefaultsKey];
+
+    // Fallback to official if not enabled.
+    if (!enabled) {
+        self.baseURL = [NSURL URLWithString:@"https://lichess.org"];
+        return;
+    }
+
+    // Proxy is flexible: accept full proxy base URL like https://host:port/proxy
+    // but only use it when it is a valid http/https URL.
+    if (![self isValidHTTPOrHTTPSURLString:proxyURL ?: @""]) {
+        self.baseURL = [NSURL URLWithString:@"https://lichess.org"];
+        return;
+    }
+
+    self.baseURL = [NSURL URLWithString:proxyURL];
 }
 
 #pragma mark - URL Encode
@@ -54,14 +93,20 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
                                       method:(NSString *)method
                                   parameters:(NSDictionary *)params
 {
+    // Ensure baseURL reflects the latest proxy settings.
+    [self refreshBaseURLFromProxySettings];
+
+    // If proxy is enabled but URL invalid, refresh will fallback to official.
     NSString *cleanEndpoint = endpoint;
-    
+
+
     if (![cleanEndpoint hasPrefix:@"/"]) {
         cleanEndpoint = [@"/" stringByAppendingString:cleanEndpoint];
     }
-    
+
     NSString *urlString = [[self.baseURL absoluteString] stringByAppendingString:cleanEndpoint];
     NSURL *url = [NSURL URLWithString:urlString];
+
     
     // GET query
     if ([method isEqualToString:@"GET"] && params.count > 0) {
@@ -147,8 +192,11 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
 #pragma mark - Execute
 
 - (void)execute:(NSURLRequest *)request
-     completion:(void(^)(NSDictionary *json, NSError *error))completion
-{
+     completion:(void(^)(NSDictionary *json, NSError *error))completion {
+
+    // Ensure we always respect the latest proxy settings for every outgoing request.
+    [self refreshBaseURLFromProxySettings];
+
     [NSURLConnection sendAsynchronousRequest:request
                                        queue:[NSOperationQueue mainQueue]
                            completionHandler:^(NSURLResponse *response,
@@ -210,7 +258,10 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         return;
     }
 
+    [self refreshBaseURLFromProxySettings];
+
     NSURL *url = [NSURL URLWithString:@"/api/stream/event" relativeToURL:self.baseURL];
+
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"GET";
 
@@ -541,6 +592,8 @@ if (connection == self.seekConnection) {
                     rated:(BOOL)rated
                   completion:(void(^)(NSError *error))completion
 {
+    [self refreshBaseURLFromProxySettings];
+
     NSInteger timeMinutes = clock / 60;
 
     self.isSeeking = YES;

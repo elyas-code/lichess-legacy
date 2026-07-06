@@ -9,6 +9,8 @@
 #import "LCSHomeViewController.h"
 #import "LCSAPIClient.h"
 #import "LCSGameViewController.h"
+#import "LCSProfileViewController.h"
+#import "LCSSettingsViewController.h"
 
 @interface LCSHomeViewController () {
     UITableView *_tableView;
@@ -21,23 +23,69 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    
+
     self.title = @"Play";
-    
+
     _quickTimes = @[@"1+0", @"2+1", @"3+0", @"3+2", @"5+0", @"10+0"];
     _activeGames = @[];
-    
+
     [self setupTable];
     [self loadActiveGames];
-    //temporary code
-    [[LCSAPIClient shared] GET:@"/api/account"
-                    parameters:nil
-                    completion:^(NSDictionary *json, NSError *error) {
-                        
-                        NSLog(@"API TEST RESPONSE: %@", json);
-                        NSLog(@"API ERROR: %@", error);
-                    }];
-    //temporary code
+    [self setupNavigationBarItems];
+}
+
+- (void)setupNavigationBarItems {
+    UIImage *profileImage = [UIImage imageNamed:@"lichess.png"];
+    UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
+    button.frame = CGRectMake(0, 0, 32, 32);
+    button.contentMode = UIViewContentModeScaleAspectFill;
+
+    if (profileImage) {
+        [button setBackgroundImage:profileImage forState:UIControlStateNormal];
+        button.layer.cornerRadius = 16;
+        button.layer.masksToBounds = YES;
+    } else {
+        [button setTitle:@"P" forState:UIControlStateNormal];
+    }
+
+    [button addTarget:self
+               action:@selector(didTapProfileButton)
+     forControlEvents:UIControlEventTouchUpInside];
+
+    UIBarButtonItem *item = [[UIBarButtonItem alloc] initWithCustomView:button];
+    self.navigationItem.rightBarButtonItem = item;
+}
+
+- (void)didTapProfileButton {
+    // Native action-sheet style menu.
+    UIAlertController *menu = [UIAlertController alertControllerWithTitle:nil
+                                                                    message:nil
+                                                             preferredStyle:UIAlertControllerStyleActionSheet];
+
+    __weak typeof(self) weakSelf = self;
+
+    [menu addAction:[UIAlertAction actionWithTitle:@"Profile"
+                                             style:UIAlertActionStyleDefault
+                                           handler:^(__unused UIAlertAction *action) {
+        LCSProfileViewController *vc = [LCSProfileViewController new];
+        [weakSelf.navigationController pushViewController:vc animated:YES];
+    }]];
+
+    [menu addAction:[UIAlertAction actionWithTitle:@"Settings"
+                                             style:UIAlertActionStyleDefault
+                                           handler:^(__unused UIAlertAction *action) {
+        LCSSettingsViewController *vc = [LCSSettingsViewController new];
+        [weakSelf.navigationController pushViewController:vc animated:YES];
+    }]];
+
+    [menu addAction:[UIAlertAction actionWithTitle:@"Cancel"
+                                             style:UIAlertActionStyleCancel
+                                           handler:nil]];
+
+    // iPad popover support.
+    menu.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
+
+    [self presentViewController:menu animated:YES completion:nil];
 }
 
 - (void)setupTable {

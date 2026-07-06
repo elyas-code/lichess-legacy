@@ -24,6 +24,10 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 
 @property (nonatomic, strong) NSString *authToken;
 @property (nonatomic, strong) NSURL *baseURL;
+
+// Updates internal baseURL using persisted proxy settings.
+- (void)refreshBaseURLFromProxySettings;
+
 @property (nonatomic, strong) NSURLConnection *boardEventConnection;
 @property (nonatomic, strong) NSMutableData *boardEventBuffer;
 @property (nonatomic, strong) NSMutableString *boardEventSSETextBuffer;
