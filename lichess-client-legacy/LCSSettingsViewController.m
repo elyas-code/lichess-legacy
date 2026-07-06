@@ -12,8 +12,10 @@
 static NSString * const LCSProxyEnabledDefaultsKey = @"lcs_proxy_enabled";
 static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 
-@interface LCSSettingsViewController () <UITableViewDataSource, UITableViewDelegate>
-@property (nonatomic, strong) UITableView *tableView;
+@interface LCSSettingsViewController () <
+UITableViewDataSource,
+UITableViewDelegate,
+UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) UISwitch *proxySwitch;
 @property (nonatomic, strong) UITextField *proxyURLField;
 @property (nonatomic, strong) UILabel *proxyValidationLabel;
@@ -34,10 +36,11 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 
     self.proxyURLField = [[UITextField alloc] initWithFrame:CGRectZero];
     self.proxyURLField.borderStyle = UITextBorderStyleRoundedRect;
-    self.proxyURLField.placeholder = @"https://proxy.example.com";
+    self.proxyURLField.placeholder = @"Proxy URL (http:// or https://)";
     self.proxyURLField.keyboardType = UIKeyboardTypeURL;
     self.proxyURLField.autocapitalizationType = UITextAutocapitalizationTypeNone;
     self.proxyURLField.autocorrectionType = UITextAutocorrectionTypeNo;
+    self.proxyURLField.delegate = self;
 
     self.proxyValidationLabel = [[UILabel alloc] initWithFrame:CGRectZero];
     self.proxyValidationLabel.textColor = [UIColor redColor];
@@ -105,6 +108,18 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
     }
 
     if (enabled) {
+        NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+        NSString *savedURL = [d stringForKey:LCSProxyURLDefaultsKey];
+        if (savedURL.length > 0 && (self.proxyURLField.text.length == 0)) {
+            self.proxyURLField.text = savedURL;
+        }
+    }
+}
+
+- (void)proxySwitchChanged:(UISwitch *)sw {
+    BOOL enabled = sw.isOn;
+
+    if (enabled) {
     NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
     [d setBool:YES forKey:LCSProxyEnabledDefaultsKey];
     [d synchronize];
@@ -114,33 +129,8 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
     [self.tableView reloadData];
 
     [[LCSAPIClient shared] refreshBaseURLFromProxySettings];
-}
-}
-
-- (void)proxySwitchChanged:(UISwitch *)sw {
-    BOOL enabled = sw.isOn;
-
-    if (enabled) {
-        NSString *candidate = self.proxyURLField.text ?: @"";
-        if (![self isValidHTTPOrHTTPSURLString:candidate]) {
-            self.proxyValidationLabel.text = @"Enter a valid http/https proxy URL.";
-            [sw setOn:NO animated:YES];
-            [self applyProxyUIForEnabled:NO];
-            [self.tableView reloadData];
-            return;
-        }
-
-        NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
-        [d setBool:YES forKey:LCSProxyEnabledDefaultsKey];
-        [d setObject:candidate forKey:LCSProxyURLDefaultsKey];
-        [d synchronize];
-
-        self.proxyValidationLabel.text = @"";
-        [self applyProxyUIForEnabled:YES];
-        [self.tableView reloadData];
-
-        [[LCSAPIClient shared] refreshBaseURLFromProxySettings];
-    } else {
+    }
+     else {
         NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
         [d setBool:NO forKey:LCSProxyEnabledDefaultsKey];
         [d synchronize];
@@ -241,6 +231,27 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
     }
 
     return cell;
+}
+
+- (void)textFieldDidEndEditing:(UITextField *)textField
+{
+    NSString *url = textField.text ?: @"";
+
+    if ([self isValidHTTPOrHTTPSURLString:url]) {
+        NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+        [d setObject:url forKey:LCSProxyURLDefaultsKey];
+        [d synchronize];
+
+        self.proxyValidationLabel.text = @"";
+
+        if (self.proxyEnabled) {
+            [[LCSAPIClient shared] refreshBaseURLFromProxySettings];
+        }
+    } else if (url.length > 0) {
+        self.proxyValidationLabel.text = @"Enter a valid http/https proxy URL.";
+    } else {
+        self.proxyValidationLabel.text = @"";
+    }
 }
 
 - (void)didReceiveMemoryWarning
