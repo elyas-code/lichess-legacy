@@ -35,13 +35,15 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
     [self.proxySwitch addTarget:self action:@selector(proxySwitchChanged:) forControlEvents:UIControlEventValueChanged];
 
     self.proxyURLField = [[UITextField alloc] initWithFrame:CGRectZero];
-    self.proxyURLField.borderStyle = UITextBorderStyleRoundedRect;
+    self.proxyURLField.borderStyle = UITextBorderStyleNone;
+    self.proxyURLField.background = nil;
+    self.proxyURLField.backgroundColor = [UIColor clearColor];
     self.proxyURLField.placeholder = @"Proxy URL (http:// or https://)";
     self.proxyURLField.keyboardType = UIKeyboardTypeURL;
     self.proxyURLField.autocapitalizationType = UITextAutocapitalizationTypeNone;
     self.proxyURLField.autocorrectionType = UITextAutocorrectionTypeNo;
     self.proxyURLField.delegate = self;
-
+    self.proxyURLField.frame = CGRectInset(cell.contentView.bounds, 10, 7);
     self.proxyValidationLabel = [[UILabel alloc] initWithFrame:CGRectZero];
     self.proxyValidationLabel.textColor = [UIColor redColor];
     self.proxyValidationLabel.font = [UIFont systemFontOfSize:13];
@@ -146,14 +148,17 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 #pragma mark - UITableView
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 3;
+    return 2;
 }
 
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0) return 1;
-    if (!self.proxyEnabled) return 0;
-    if (section == 1) return 1;
-    if (section == 2) return 1;
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    if (section == 0)
+        return self.proxyEnabled ? 2 : 1;
+
+    if (section == 1)
+        return self.proxyValidationLabel.text.length ? 1 : 0;
+
     return 0;
 }
 
@@ -185,7 +190,6 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
             cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellId];
         }
 
-        cell.textLabel.text = @"Proxy URL";
         cell.selectionStyle = UITableViewCellSelectionStyleNone;
 
         self.proxyURLField.hidden = NO;
