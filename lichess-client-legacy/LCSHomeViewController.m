@@ -48,10 +48,9 @@
 - (void)setupNavigationBarItems {
 
     UIBarButtonItem *menuItem =
-    [[UIBarButtonItem alloc] initWithTitle:@"≡"
-                                     style:UIBarButtonItemStyleBordered
-                                    target:self
-                                    action:@selector(didTapProfileButton)];
+        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction
+                                                       target:self
+                                                       action:@selector(didTapProfileButton)];
 
     self.navigationItem.rightBarButtonItem = menuItem;
 }
