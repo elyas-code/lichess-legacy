@@ -1,13 +1,7 @@
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:39:49: Use of undeclared identifier 'UIButtonTypeSystem'; did you mean 'UIButtonTypeCustom'?
-/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator6.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIButton.h:17:5: 'UIButtonTypeCustom' declared here
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:45:22: Property 'cornerRadius' cannot be found in forward class object 'CALayer'
-/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator6.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h:82:75: Forward declaration of class here
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:46:22: Property 'masksToBounds' cannot be found in forward class object 'CALayer'
-/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator6.1.sdk/System/Library/Frameworks/UIKit.framework/Headers/UIView.h:82:75: Forward declaration of class here
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:61:32: Use of undeclared identifier 'UIAlertController'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:61:24: Use of undeclared identifier 'menu'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:67:6: Use of undeclared identifier 'menu'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:74:6: Use of undeclared identifier 'menu'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:81:6: Use of undeclared identifier 'menu'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:86:5: Use of undeclared identifier 'menu'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:88:33: Use of undeclared identifier 'menu'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:81:5: Implicit declaration of function 'objc_setAssociatedObject' is invalid in C99
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:81:59: Use of undeclared identifier 'OBJC_ASSOCIATION_RETAIN_NONATOMIC'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:204:15: Unused variable 'seconds'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSSettingsViewController.m
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSSettingsViewController.m:33:59: Use of undeclared identifier 'UIFontWeightRegular'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSSettingsViewController.m:46:43: No known class method for selector 'systemRedColor'
