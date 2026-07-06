@@ -29,7 +29,7 @@
     CGFloat width = self.view.bounds.size.width;
 
     self.titleLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 120, width - 32, 26)];
-self.titleLabel.font = [UIFont systemFontOfSize:20 weight:UIFontWeightBold];
+self.titleLabel.font = [UIFont systemFontOfSize:20];
     self.titleLabel.text = @"Signed out";
 
     self.usernameLabel = [[UILabel alloc] initWithFrame:CGRectMake(16, 160, width - 32, 22)];
