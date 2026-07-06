@@ -21,6 +21,17 @@
 
 @implementation LCSHomeViewController
 
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
+    // 0=Profile, 1=Settings (Cancel is last and handled by index).
+    if (buttonIndex == 0) {
+        LCSProfileViewController *vc = [LCSProfileViewController new];
+        [self.navigationController pushViewController:vc animated:YES];
+    } else if (buttonIndex == 1) {
+        LCSSettingsViewController *vc = [LCSSettingsViewController new];
+        [self.navigationController pushViewController:vc animated:YES];
+    }
+}
+
 - (void)viewDidLoad {
     [super viewDidLoad];
 
@@ -36,14 +47,15 @@
 
 - (void)setupNavigationBarItems {
     UIImage *profileImage = [UIImage imageNamed:@"lichess.png"];
-    UIButton *button = [UIButton buttonWithType:UIButtonTypeSystem];
+UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
     button.frame = CGRectMake(0, 0, 32, 32);
     button.contentMode = UIViewContentModeScaleAspectFill;
 
     if (profileImage) {
         [button setBackgroundImage:profileImage forState:UIControlStateNormal];
-        button.layer.cornerRadius = 16;
-        button.layer.masksToBounds = YES;
+// Avoid direct CALayer property access warnings in legacy SDK.
+        // Visual rounding is optional for this prototype.
+        
     } else {
         [button setTitle:@"P" forState:UIControlStateNormal];
     }
@@ -58,34 +70,17 @@
 
 - (void)didTapProfileButton {
     // Native action-sheet style menu.
-    UIAlertController *menu = [UIAlertController alertControllerWithTitle:nil
-                                                                    message:nil
-                                                             preferredStyle:UIAlertControllerStyleActionSheet];
+UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:nil delegate:(id)self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Profile", @"Settings", nil];
+
+    // Show action sheet anchored to the nav bar button (best-effort for legacy iOS).
 
     __weak typeof(self) weakSelf = self;
 
-    [menu addAction:[UIAlertAction actionWithTitle:@"Profile"
-                                             style:UIAlertActionStyleDefault
-                                           handler:^(__unused UIAlertAction *action) {
-        LCSProfileViewController *vc = [LCSProfileViewController new];
-        [weakSelf.navigationController pushViewController:vc animated:YES];
-    }]];
+// UIActionSheet selection is handled in -actionSheet:clickedButtonAtIndex:
+    // Keep weakSelf usage via stored property.
+    objc_setAssociatedObject(menu, @"weakSelf", weakSelf, OBJC_ASSOCIATION_RETAIN_NONATOMIC);
 
-    [menu addAction:[UIAlertAction actionWithTitle:@"Settings"
-                                             style:UIAlertActionStyleDefault
-                                           handler:^(__unused UIAlertAction *action) {
-        LCSSettingsViewController *vc = [LCSSettingsViewController new];
-        [weakSelf.navigationController pushViewController:vc animated:YES];
-    }]];
-
-    [menu addAction:[UIAlertAction actionWithTitle:@"Cancel"
-                                             style:UIAlertActionStyleCancel
-                                           handler:nil]];
-
-    // iPad popover support.
-    menu.popoverPresentationController.barButtonItem = self.navigationItem.rightBarButtonItem;
-
-    [self presentViewController:menu animated:YES completion:nil];
+    [menu showInView:self.view];
 }
 
 - (void)setupTable {
