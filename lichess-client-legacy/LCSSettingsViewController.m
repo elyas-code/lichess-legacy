@@ -43,7 +43,6 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
     self.proxyURLField.autocapitalizationType = UITextAutocapitalizationTypeNone;
     self.proxyURLField.autocorrectionType = UITextAutocorrectionTypeNo;
     self.proxyURLField.delegate = self;
-    self.proxyURLField.frame = CGRectInset(cell.contentView.bounds, 10, 7);
     self.proxyValidationLabel = [[UILabel alloc] initWithFrame:CGRectZero];
     self.proxyValidationLabel.textColor = [UIColor redColor];
     self.proxyValidationLabel.font = [UIFont systemFontOfSize:13];
@@ -184,31 +183,31 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
     }
 
     if (indexPath.section == 1) {
-        static NSString *cellId = @"ProxyURLCell";
-        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
-        if (!cell) {
-            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellId];
-        }
-
-        cell.selectionStyle = UITableViewCellSelectionStyleNone;
-
-        self.proxyURLField.hidden = NO;
-        self.proxyURLField.enabled = YES;
-        self.proxyURLField.frame = CGRectMake(16, 7, cell.contentView.bounds.size.width - 32, 30);
-        self.proxyURLField.autoresizingMask = UIViewAutoresizingFlexibleWidth;
-
-        BOOL alreadyAdded = NO;
-        for (UIView *v in cell.contentView.subviews) {
-            if (v == self.proxyURLField) {
-                alreadyAdded = YES;
-                break;
-            }
-        }
-        if (!alreadyAdded) {
-            [cell.contentView addSubview:self.proxyURLField];
-        }
-        return cell;
+    static NSString *cellId = @"ProxyURLCell";
+    UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
+    if (!cell) {
+        cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault
+                                      reuseIdentifier:cellId];
     }
+
+    cell.selectionStyle = UITableViewCellSelectionStyleNone;
+
+    cell.textLabel.text = @"";
+
+    self.proxyURLField.hidden = NO;
+    self.proxyURLField.enabled = YES;
+
+    self.proxyURLField.frame = CGRectInset(cell.contentView.bounds, 10.0f, 7.0f);
+    self.proxyURLField.autoresizingMask =
+        UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
+
+    if (self.proxyURLField.superview != cell.contentView) {
+        [self.proxyURLField removeFromSuperview];
+        [cell.contentView addSubview:self.proxyURLField];
+    }
+
+    return cell;
+}
 
     static NSString *cellId = @"ProxyValidationCell";
     UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
