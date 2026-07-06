@@ -47,12 +47,12 @@
 
 - (void)setupNavigationBarItems {
 
-    UIBarButtonItem *menuItem =
-        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction
+    UIBarButtonItem *settingsItem =
+        [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemOrganize
                                                        target:self
                                                        action:@selector(didTapProfileButton)];
 
-    self.navigationItem.rightBarButtonItem = menuItem;
+    self.navigationItem.rightBarButtonItem = settingsItem;
 }
 
 - (void)didTapProfileButton {
