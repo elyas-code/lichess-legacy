@@ -21,6 +21,15 @@
 		241D34F72FF9D00F002E1482 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D82FF9D00F002E1482 /* Foundation.framework */; };
 		241D34FF2FF9D00F002E1482 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 241D34FD2FF9D00F002E1482 /* InfoPlist.strings */; };
 		241D35022FF9D00F002E1482 /* lichess_client_legacyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */; };
+		249096A92FFB9CA8005B27B4 /* LogoiPhoneRetina.png in Resources */ = {isa = PBXBuildFile; fileRef = 249096A82FFB9CA8005B27B4 /* LogoiPhoneRetina.png */; };
+		249096AB2FFB9CAD005B27B4 /* LogoiPhone.png in Resources */ = {isa = PBXBuildFile; fileRef = 249096AA2FFB9CAD005B27B4 /* LogoiPhone.png */; };
+		24AABB932FFADE4C00A38DBC /* capture.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB8D2FFADE4C00A38DBC /* capture.mp3 */; };
+		24AABB942FFADE4C00A38DBC /* clock.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB8E2FFADE4C00A38DBC /* clock.mp3 */; };
+		24AABB952FFADE4C00A38DBC /* dong.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB8F2FFADE4C00A38DBC /* dong.mp3 */; };
+		24AABB962FFADE4C00A38DBC /* error.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB902FFADE4C00A38DBC /* error.mp3 */; };
+		24AABB972FFADE4C00A38DBC /* lowTime.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB912FFADE4C00A38DBC /* lowTime.mp3 */; };
+		24AABB982FFADE4C00A38DBC /* move.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB922FFADE4C00A38DBC /* move.mp3 */; };
+		24AABB9C2FFAE14700A38DBC /* File in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB9B2FFAE14700A38DBC /* File */; };
 		24CE8E922FFA88E2004A4F69 /* LCSHomeViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E912FFA88E2004A4F69 /* LCSHomeViewController.m */; };
 		24CE8E952FFA88FE004A4F69 /* LCSLoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E942FFA88FE004A4F69 /* LCSLoginViewController.m */; };
 		24CE8E982FFA8910004A4F69 /* LCSGameViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8E972FFA8910004A4F69 /* LCSGameViewController.m */; };
@@ -70,6 +79,15 @@
 		241D34FE2FF9D00F002E1482 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		241D35002FF9D00F002E1482 /* lichess_client_legacyTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lichess_client_legacyTests.h; sourceTree = "<group>"; };
 		241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = lichess_client_legacyTests.m; sourceTree = "<group>"; };
+		249096A82FFB9CA8005B27B4 /* LogoiPhoneRetina.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = LogoiPhoneRetina.png; path = ../LogoiPhoneRetina.png; sourceTree = "<group>"; };
+		249096AA2FFB9CAD005B27B4 /* LogoiPhone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = LogoiPhone.png; path = ../LogoiPhone.png; sourceTree = "<group>"; };
+		24AABB8D2FFADE4C00A38DBC /* capture.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = capture.mp3; sourceTree = "<group>"; };
+		24AABB8E2FFADE4C00A38DBC /* clock.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = clock.mp3; sourceTree = "<group>"; };
+		24AABB8F2FFADE4C00A38DBC /* dong.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = dong.mp3; sourceTree = "<group>"; };
+		24AABB902FFADE4C00A38DBC /* error.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = error.mp3; sourceTree = "<group>"; };
+		24AABB912FFADE4C00A38DBC /* lowTime.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = lowTime.mp3; sourceTree = "<group>"; };
+		24AABB922FFADE4C00A38DBC /* move.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = move.mp3; sourceTree = "<group>"; };
+		24AABB9B2FFAE14700A38DBC /* File */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = File; sourceTree = "<group>"; };
 		24CE8E902FFA88E2004A4F69 /* LCSHomeViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSHomeViewController.h; sourceTree = "<group>"; };
 		24CE8E912FFA88E2004A4F69 /* LCSHomeViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSHomeViewController.m; sourceTree = "<group>"; };
 		24CE8E932FFA88FE004A4F69 /* LCSLoginViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSLoginViewController.h; sourceTree = "<group>"; };
@@ -178,6 +196,7 @@
 		241D34DD2FF9D00F002E1482 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				24AABB9B2FFAE14700A38DBC /* File */,
 				241D34DE2FF9D00F002E1482 /* lichess-client-legacy-Info.plist */,
 				241D34DF2FF9D00F002E1482 /* InfoPlist.strings */,
 				241D34E22FF9D00F002E1482 /* main.m */,
@@ -206,6 +225,28 @@
 				241D34FD2FF9D00F002E1482 /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		24AABB992FFADE5200A38DBC /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				24AABB8D2FFADE4C00A38DBC /* capture.mp3 */,
+				24AABB8E2FFADE4C00A38DBC /* clock.mp3 */,
+				24AABB8F2FFADE4C00A38DBC /* dong.mp3 */,
+				24AABB902FFADE4C00A38DBC /* error.mp3 */,
+				24AABB912FFADE4C00A38DBC /* lowTime.mp3 */,
+				24AABB922FFADE4C00A38DBC /* move.mp3 */,
+			);
+			name = Sounds;
+			sourceTree = "<group>";
+		};
+		24AABB9A2FFADE6400A38DBC /* Images */ = {
+			isa = PBXGroup;
+			children = (
+				249096AA2FFB9CAD005B27B4 /* LogoiPhone.png */,
+				249096A82FFB9CA8005B27B4 /* LogoiPhoneRetina.png */,
+			);
+			name = Images;
 			sourceTree = "<group>";
 		};
 		24CE8E892FFA87CC004A4F69 /* App Delegate */ = {
@@ -289,6 +330,8 @@
 		24CE8E8F2FFA8837004A4F69 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				24AABB9A2FFADE6400A38DBC /* Images */,
+				24AABB992FFADE5200A38DBC /* Sounds */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -369,6 +412,15 @@
 				241D34E92FF9D00F002E1482 /* Default.png in Resources */,
 				241D34EB2FF9D00F002E1482 /* Default@2x.png in Resources */,
 				241D34ED2FF9D00F002E1482 /* Default-568h@2x.png in Resources */,
+				24AABB932FFADE4C00A38DBC /* capture.mp3 in Resources */,
+				24AABB942FFADE4C00A38DBC /* clock.mp3 in Resources */,
+				24AABB952FFADE4C00A38DBC /* dong.mp3 in Resources */,
+				24AABB962FFADE4C00A38DBC /* error.mp3 in Resources */,
+				24AABB972FFADE4C00A38DBC /* lowTime.mp3 in Resources */,
+				24AABB982FFADE4C00A38DBC /* move.mp3 in Resources */,
+				24AABB9C2FFAE14700A38DBC /* File in Resources */,
+				249096A92FFB9CA8005B27B4 /* LogoiPhoneRetina.png in Resources */,
+				249096AB2FFB9CAD005B27B4 /* LogoiPhone.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
