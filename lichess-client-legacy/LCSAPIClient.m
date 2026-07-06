@@ -488,7 +488,6 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
 
 #pragma mark - Seek (official Board API params)
 
-// probably the fifth iteration of this method; why wont this work?
 - (void)seekGameWithClock:(NSInteger)clock
                 increment:(NSInteger)increment
                     rated:(BOOL)rated
