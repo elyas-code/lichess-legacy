@@ -32,10 +32,10 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 @property (nonatomic, copy) void (^seekCompletion)(NSError *error);
 @property (nonatomic, assign) BOOL isSeeking;
 @property (nonatomic, copy) NSString *pendingGameId;
+@property (nonatomic, assign) NSInteger seekHTTPStatusCode;
+@property (nonatomic, assign) BOOL seekIsCorrespondence;
 
 
-
-// Seek parameters used to call game stream preparation on gameStart
 @property (nonatomic, copy) NSString *pendingSeekVariant;
 @property (nonatomic, copy) NSString *pendingSeekRatingRange;
 
@@ -66,7 +66,6 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 - (void)cancelActiveSeek;
 - (void)prepareGameStreamForGameId:(NSString *)gameId;
 
-// Called internally when SSE events are parsed.
 - (void)handleBoardEventFromSSE:(NSString *)eventType data:(NSString *)dataStr;
 
 @end
