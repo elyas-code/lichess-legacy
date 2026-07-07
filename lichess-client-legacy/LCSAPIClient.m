@@ -259,7 +259,10 @@ forHTTPHeaderField:@"Accept"];
 
     [self refreshBaseURLFromProxySettings];
 
-    NSURL *url = [NSURL URLWithString:@"api/stream/event" relativeToURL:self.baseURL];
+    NSString *urlString =
+    [[self.baseURL absoluteString] stringByAppendingString:@"/api/stream/event"];
+
+    NSURL *url = [NSURL URLWithString:urlString];
 
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"GET";
@@ -417,9 +420,7 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
 }
 
 - (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data {
-        NSString *chunk =
-    [[NSString alloc] initWithData:data
-                          encoding:NSUTF8StringEncoding];
+
 
     if (connection == self.boardEventConnection) {
 
@@ -469,6 +470,7 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
             self.boardEventSSETextBuffer = [NSMutableString string];
         }
         return;
+        NSLog(@"[SSE RAW] %@", chunk);
     }
 
 if (connection == self.seekConnection) {
