@@ -93,10 +93,9 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
                                       method:(NSString *)method
                                   parameters:(NSDictionary *)params
 {
-    // Ensure baseURL reflects the latest proxy settings.
     [self refreshBaseURLFromProxySettings];
-
-    // If proxy is enabled but URL invalid, refresh will fallback to official.
+[request setValue:@"application/json"
+forHTTPHeaderField:@"Accept"];
     NSString *cleanEndpoint = endpoint;
 
 
@@ -259,7 +258,8 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
     }
 
     [self refreshBaseURLFromProxySettings];
-
+[request setValue:@"text/event-stream"
+forHTTPHeaderField:@"Accept"];
     NSURL *url = [NSURL URLWithString:@"/api/stream/event" relativeToURL:self.baseURL];
 
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
@@ -282,11 +282,6 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
 - (void)cancelActiveSeek {
     NSLog(@"[SEEK] Cancel requested - closing SSE connection");
     self.isSeeking = NO;
-
-    if (self.boardEventConnection) {
-        [self.boardEventConnection cancel];
-        self.boardEventConnection = nil;
-    }
 
     if (self.seekConnection) {
         [self.seekConnection cancel];
@@ -415,6 +410,11 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
 
         return;
     }
+    NSString *chunk =
+    [[NSString alloc] initWithData:data
+                          encoding:NSUTF8StringEncoding];
+
+NSLog(@"SSE RAW:\n%@", chunk);
 }
 
 - (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data {

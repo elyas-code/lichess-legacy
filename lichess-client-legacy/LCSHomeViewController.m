@@ -202,11 +202,16 @@ UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:nil delegate:(id)self
     // Legacy code path: still using POST directly for now; matchmaking result will be handled
     // by the authoritative /api/stream/event SSE in LCSAPIClient once the app starts the stream.
     // Prefer using -seekGameWithClock:... in LCSAPIClient for full real-time behavior.
-    [[LCSAPIClient shared] POST:@"/api/board/seek"
-                     parameters:params
-                     completion:^(NSDictionary *json, NSError *error) {
-                         NSLog(@"SEEK RESPONSE: %@", json);
-                         NSLog(@"SEEK ERROR: %@", error);
-                     }];
-}
+[[LCSAPIClient shared] seekGameWithClock:seconds
+                              increment:incrementSeconds
+                                  rated:NO
+                             completion:^(NSError *error) {
+
+    if (error) {
+        NSLog(@"SEEK ERROR: %@", error);
+    } else {
+        NSLog(@"Seek completed.");
+    }
+
+}];}
 @end
