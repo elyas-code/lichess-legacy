@@ -94,8 +94,7 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
                                   parameters:(NSDictionary *)params
 {
     [self refreshBaseURLFromProxySettings];
-[request setValue:@"application/json"
-forHTTPHeaderField:@"Accept"];
+
     NSString *cleanEndpoint = endpoint;
 
 
@@ -126,7 +125,8 @@ forHTTPHeaderField:@"Accept"];
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     
     [request setHTTPMethod:method];
-    
+    [request setValue:@"application/json"
+forHTTPHeaderField:@"Accept"];
     // auth header (optional for later)
     if (self.authToken) {
         NSString *auth = [NSString stringWithFormat:@"Bearer %@", self.authToken];
@@ -258,13 +258,15 @@ forHTTPHeaderField:@"Accept"];
     }
 
     [self refreshBaseURLFromProxySettings];
-[request setValue:@"text/event-stream"
-forHTTPHeaderField:@"Accept"];
+
     NSURL *url = [NSURL URLWithString:@"/api/stream/event" relativeToURL:self.baseURL];
 
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"GET";
-
+    
+    [request setValue:@"text/event-stream"
+    forHTTPHeaderField:@"Accept"];
+    
     if (self.authToken) {
         NSString *auth = [NSString stringWithFormat:@"Bearer %@", self.authToken];
         [request setValue:auth forHTTPHeaderField:@"Authorization"];
@@ -410,14 +412,15 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
 
         return;
     }
-    NSString *chunk =
-    [[NSString alloc] initWithData:data
-                          encoding:NSUTF8StringEncoding];
 
 NSLog(@"SSE RAW:\n%@", chunk);
 }
 
 - (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data {
+        NSString *chunk =
+    [[NSString alloc] initWithData:data
+                          encoding:NSUTF8StringEncoding];
+
     if (connection == self.boardEventConnection) {
 
         NSString *chunk = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
