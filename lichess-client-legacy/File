@@ -1,7 +1,3 @@
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:81:5: Implicit declaration of function 'objc_setAssociatedObject' is invalid in C99
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:81:59: Use of undeclared identifier 'OBJC_ASSOCIATION_RETAIN_NONATOMIC'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSHomeViewController.m:204:15: Unused variable 'seconds'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSSettingsViewController.m
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSSettingsViewController.m:33:59: Use of undeclared identifier 'UIFontWeightRegular'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSSettingsViewController.m:46:43: No known class method for selector 'systemRedColor'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:97:2: Use of undeclared identifier 'request'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:261:2: Use of undeclared identifier 'request'
+/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:414:36: Use of undeclared identifier 'data'
