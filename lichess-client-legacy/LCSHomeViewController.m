@@ -73,7 +73,7 @@ UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:nil delegate:(id)self
 }
 
 - (void)loadActiveGames {
-    [[LCSAPIClient shared] GET:@"/api/account/playing"
+    [[LCSAPIClient shared] GET:@"api/account/playing"
                     parameters:nil
                     completion:^(NSDictionary *json, NSError *error) {
                         

@@ -259,7 +259,7 @@ forHTTPHeaderField:@"Accept"];
 
     [self refreshBaseURLFromProxySettings];
 
-    NSURL *url = [NSURL URLWithString:@"/api/stream/event" relativeToURL:self.baseURL];
+    NSURL *url = [NSURL URLWithString:@"api/stream/event" relativeToURL:self.baseURL];
 
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"GET";
@@ -413,7 +413,7 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
         return;
     }
 
-NSLog(@"SSE RAW:\n%@", chunk);
+
 }
 
 - (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data {
@@ -611,7 +611,7 @@ if (connection == self.seekConnection) {
     // running for a seek to ever resolve to a game id.
     [self startBoardEventStream];
 
-    NSURL *url = [NSURL URLWithString:@"/api/board/seek" relativeToURL:self.baseURL];
+    NSURL *url = [NSURL URLWithString:@"api/board/seek" relativeToURL:self.baseURL];
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"POST";
 
