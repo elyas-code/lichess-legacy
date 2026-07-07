@@ -193,7 +193,6 @@ forHTTPHeaderField:@"Accept"];
 - (void)execute:(NSURLRequest *)request
      completion:(void(^)(NSDictionary *json, NSError *error))completion {
 
-    // Ensure we always respect the latest proxy settings for every outgoing request.
     [self refreshBaseURLFromProxySettings];
 
     [NSURLConnection sendAsynchronousRequest:request
@@ -259,10 +258,8 @@ forHTTPHeaderField:@"Accept"];
 
     [self refreshBaseURLFromProxySettings];
 
-    NSString *urlString =
-    [[self.baseURL absoluteString] stringByAppendingString:@"/api/stream/event"];
+    NSURL *url = [self URLForEndpoint:@"/api/stream/event"];
 
-    NSURL *url = [NSURL URLWithString:urlString];
 
     NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"GET";
@@ -469,8 +466,8 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
         } else {
             self.boardEventSSETextBuffer = [NSMutableString string];
         }
-        return;
         NSLog(@"[SSE RAW] %@", chunk);
+        return;
     }
 
 if (connection == self.seekConnection) {
@@ -613,8 +610,8 @@ if (connection == self.seekConnection) {
     // running for a seek to ever resolve to a game id.
     [self startBoardEventStream];
 
-    NSURL *url = [NSURL URLWithString:@"api/board/seek" relativeToURL:self.baseURL];
-    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+    NSURL *url = [self URLForEndpoint:@"/api/board/seek"];
+    
     request.HTTPMethod = @"POST";
 
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
@@ -651,5 +648,16 @@ NSString *bodyString =
     // leave as stub for now.
 }
 
+- (NSURL *)URLForEndpoint:(NSString *)endpoint
+{
+    NSString *base = [self.baseURL absoluteString];
 
+    if ([base hasSuffix:@"/"])
+        base = [base substringToIndex:base.length - 1];
+
+    if (![endpoint hasPrefix:@"/"])
+        endpoint = [@"/" stringByAppendingString:endpoint];
+
+    return [NSURL URLWithString:[base stringByAppendingString:endpoint]];
+}
 @end
