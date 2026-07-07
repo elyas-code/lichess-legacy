@@ -1,3 +1,24 @@
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:97:2: Use of undeclared identifier 'request'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:261:2: Use of undeclared identifier 'request'
-/Users/elyas/Desktop/lichess-client-legacy/lichess-client-legacy/LCSAPIClient.m:414:36: Use of undeclared identifier 'data'
+2026-07-07 19:01:23.372 lichess-client-legacy[47609:c07] [SEEK] STARTED REQUEST → http://192.168.100.116:3001/proxy/api/account/playing
+2026-07-07 19:01:23.745 lichess-client-legacy[47609:c07] RAW RESPONSE: {"nowPlaying":[],"nbMyTurn":0}
+2026-07-07 19:01:31.360 lichess-client-legacy[47609:c07] [SEEK] STARTED REQUEST → http://192.168.100.116:3001/proxy/api/account
+2026-07-07 19:01:31.705 lichess-client-legacy[47609:c07] RAW RESPONSE: {"id":"elyas_28","username":"elyas_28","perfs":{"bullet":{"games":219,"rating":1069,"rd":60,"prog":24},"blitz":{"games":1,"rating":1241,"rd":294,"prog":0,"prov":true},"rapid":{"games":11,"rating":1315,"rd":114,"prog":0,"prov":true},"classical":{"games":1,"rating":1730,"rd":317,"prog":0,"prov":true},"correspondence":{"games":0,"rating":1500,"rd":500,"prog":0,"prov":true},"puzzle":{"games":626,"rating":1570,"rd":115,"prog":0,"prov":true},"streak":{"runs":46,"score":9}},"flair":"symbols.move-interesting","createdAt":1776861932939,"profile":{"flag":"BH","bio":"I play the London.","realName":"Elyas Rahimi"},"seenAt":1783439751690,"playTime":{"total":36969,"tv":0},"url":"https://lichess.org/@/elyas_28","count":{"all":237,"rated":232,"draw":6,"loss":105,"win":126,"bookmark":0,"playing":0,"import":1,"me":0},"followable":true,"following":false,"blocking":false}
+2026-07-07 19:01:33.337 lichess-client-legacy[47609:c07] SEEK REQUEST (official params): {
+    increment = 0;
+    rated = false;
+    time = 10;
+}
+2026-07-07 19:01:33.337 lichess-client-legacy[47609:c07] [SSE] Opening GET http://192.168.100.116:3001/proxy/api/stream/event
+2026-07-07 19:01:33.337 lichess-client-legacy[47609:c07] [SEEK] POST /api/board/seek body=rated=false&variant=standard&ratingRange=&time=10&increment=0&color=random
+2026-07-07 19:01:33.708 lichess-client-legacy[47609:c07] [SEEK] didReceiveResponse status=200
+2026-07-07 19:01:33.709 lichess-client-legacy[47609:c07] [SEEK] status=200 content-type=application/x-ndjson correspondence=NO
+2026-07-07 19:01:33.709 lichess-client-legacy[47609:c07] [SEEK] finished
+2026-07-07 19:01:33.709 lichess-client-legacy[47609:c07] [SEEK] realtime stream closed - waiting for gameStart
+2026-07-07 19:01:33.709 lichess-client-legacy[47609:c07] [SEEK] didReceiveResponse status=200
+2026-07-07 19:01:33.709 lichess-client-legacy[47609:c07] [SSE] Connection opened status=200
+2026-07-07 19:01:33.710 lichess-client-legacy[47609:c07] [SSE RAW] {"type":"gameStart","game":{"fullId":"PBFBIjfMVpm0","gameId":"PBFBIjfM","fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","color":"white","lastMove":"","source":"lobby","status":{"id":20,"name":"started"},"variant":{"key":"standard","name":"Standard"},"speed":"rapid","perf":"rapid","rated":false,"hasMoved":false,"opponent":{"id":"porchecayene_45","username":"PorcheCayene_45","rating":1297},"isMyTurn":true,"secondsLeft":600,"rating":1315,"compat":{"bot":false,"board":true},"id":"PBFBIjfM"}}
+2026-07-07 19:01:40.679 lichess-client-legacy[47609:c07] [SSE RAW] 
+2026-07-07 19:01:41.303 lichess-client-legacy[47609:c07] [SSE RAW] {"type":"gameFinish","game":{"fullId":"PBFBIjfMVpm0","gameId":"PBFBIjfM","fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","color":"white","lastMove":"","source":"lobby","status":{"id":25,"name":"aborted"},"variant":{"key":"standard","name":"Standard"},"speed":"rapid","perf":"rapid","rated":false,"hasMoved":false,"opponent":{"id":"porchecayene_45","username":"PorcheCayene_45","rating":1297},"isMyTurn":false,"secondsLeft":600,"rating":1315,"compat":{"bot":false,"board":true},"id":"PBFBIjfM"}}
+2026-07-07 19:01:47.676 lichess-client-legacy[47609:c07] [SSE RAW] 
+2026-07-07 19:01:54.703 lichess-client-legacy[47609:c07] [SSE RAW] 
+2026-07-07 19:02:01.691 lichess-client-legacy[47609:c07] [SSE RAW] 
+2026-07-07 19:02:08.696 lichess-client-legacy[47609:c07] [SSE RAW] 

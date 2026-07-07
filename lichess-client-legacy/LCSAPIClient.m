@@ -611,7 +611,7 @@ if (connection == self.seekConnection) {
     [self startBoardEventStream];
 
     NSURL *url = [self URLForEndpoint:@"/api/board/seek"];
-    
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
     request.HTTPMethod = @"POST";
 
     [request setValue:@"application/x-www-form-urlencoded" forHTTPHeaderField:@"Content-Type"];
