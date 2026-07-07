@@ -457,6 +457,33 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
             if (eventType && dataStr.length > 0) {
                 [self handleBoardEventFromSSE:eventType data:dataStr];
             }
+            else if (block.length > 0) {
+
+    // Lichess board event stream sends raw JSON lines, not SSE event/data pairs
+    NSData *jsonData = [block dataUsingEncoding:NSUTF8StringEncoding];
+
+    NSError *error = nil;
+    NSDictionary *json =
+    [NSJSONSerialization JSONObjectWithData:jsonData
+                                    options:0
+                                      error:&error];
+
+    if (!error && [json isKindOfClass:[NSDictionary class]]) {
+
+        NSString *type = json[@"type"];
+
+        NSLog(@"[SSE JSON] type=%@", type);
+
+        if (type) {
+            [self handleBoardEventFromSSE:type
+                                     data:block];
+        }
+
+    }
+    else {
+        NSLog(@"[SSE JSON] parse error %@", error);
+    }
+}
         }
 
         if (!endsWithDelimiter && blocks.count > 0) {
