@@ -15,6 +15,7 @@
 
 
 @interface LCSHomeViewController () {
+    @property (nonatomic, strong) UITableView *tableView;
     UITableView *_tableView;
     NSArray *_quickTimes;
     NSArray *_activeGames;

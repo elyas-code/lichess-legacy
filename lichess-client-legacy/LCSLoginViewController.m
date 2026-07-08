@@ -135,7 +135,7 @@ NSLog(@"Selected section %ld row %ld",
 
 - (void)openOAuth
 {
-    NSString *baseURL = [LCSAPIClient shared];
+    NSString *baseURL = [[LCSAPIClient shared] baseURL].absoluteString;
 
     NSString *scope =
     @"preference:read "
@@ -174,8 +174,10 @@ NSLog(@"Selected section %ld row %ld",
 
 - (void)submitCode
 {
+    NSString *code = self.codeField.text;
+
     [LCSAPIClient authenticateWithCode:code
-                        completion:^(BOOL success) {
+                         completion:^(BOOL success) {
 
     dispatch_async(dispatch_get_main_queue(), ^{
 

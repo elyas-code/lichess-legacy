@@ -31,7 +31,6 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
         shared = [[LCSAPIClient alloc] init];
-        // Default to official lichess API URL.
         shared.baseURL = [NSURL URLWithString:@"https://lichess.org"];
         [shared refreshBaseURLFromProxySettings];
     });
@@ -717,18 +716,17 @@ NSString *bodyString =
    forHTTPHeaderField:@"Content-Type"];
 
 
-    NSURLSessionDataTask *task =
-    [[NSURLSession sharedSession]
-     dataTaskWithRequest:request
-     completionHandler:^(NSData *data,
-                         NSURLResponse *response,
-                         NSError *error)
-    {
+ [NSURLConnection
+ sendAsynchronousRequest:request
+ queue:[NSOperationQueue mainQueue]
+ completionHandler:^(NSURLResponse *response,
+                     NSData *data,
+                     NSError *error) {
 
-        if (error) {
-            completion(NO);
-            return;
-        }
+    if (error) {
+        NSLog(@"Request failed: %@", error);
+        return;
+    }
 
 
         NSDictionary *json =
