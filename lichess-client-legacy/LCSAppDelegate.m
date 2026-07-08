@@ -39,20 +39,24 @@
 
         NSString *code = nil;
 
-        NSURLComponents *components =
-            [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
+        NSString *query = [url query];
 
-        for (NSURLQueryItem *item in components.queryItems) {
-            if ([item.name isEqualToString:@"code"]) {
-                code = item.value;
+        NSArray *parameters = [query componentsSeparatedByString:@"&"];
+
+        for (NSString *parameter in parameters) {
+
+            NSArray *pair = [parameter componentsSeparatedByString:@"="];
+
+            if ([pair count] == 2 &&
+                [[pair objectAtIndex:0] isEqualToString:@"code"]) {
+
+                code = [pair objectAtIndex:1];
                 break;
             }
         }
 
         if (code) {
             NSLog(@"OAuth code: %@", code);
-
-            // Exchange code for token here
         }
 
         return YES;
@@ -60,6 +64,7 @@
 
     return NO;
 }
+
 
 - (void)applicationWillResignActive:(UIApplication *)application
 {
