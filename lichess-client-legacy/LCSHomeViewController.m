@@ -173,9 +173,17 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
-    if (section == 0) return _quickTimes.count;
-    if (section == 1) return _loggedIn ? _activeGames.count : 0;
-    if (section == 2) return 1;
+
+    if (section == 0)
+        return _quickTimes.count;
+
+    if (_loggedIn) {
+        if (section == 1) return _activeGames.count;
+        if (section == 2) return 1;
+    } else {
+        if (section == 1) return 1;
+    }
+
     return 0;
 }
 
@@ -208,12 +216,16 @@ titleForHeaderInSection:(NSInteger)section {
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     }
     
-    if (indexPath.section == 1) {
+    if (_loggedIn && indexPath.section == 1) {
         NSDictionary *game = _activeGames[indexPath.row];
-        
+
         cell.textLabel.text = [NSString stringWithFormat:@"%@ vs %@",
-                               game[@"white"][@"name"],
-                               game[@"black"][@"name"]];
+                           game[@"white"][@"name"],
+                           game[@"black"][@"name"]];
+    }
+    else if (!_loggedIn && indexPath.section == 1) {
+        cell.textLabel.text = @"Browse Lobby";
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     }
     
     if (indexPath.section == 2) {
@@ -229,7 +241,34 @@ titleForHeaderInSection:(NSInteger)section {
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
     
-    // Quick play
+// Quick play
+if (indexPath.section == 0) {
+    NSString *tc = _quickTimes[indexPath.row];
+    [self createSeek:tc];
+    return;
+}
+
+// Active games (only when logged in)
+if (_loggedIn && indexPath.section == 1) {
+
+    NSDictionary *game = _activeGames[indexPath.row];
+
+    NSString *gameId = game[@"gameId"];
+
+    if (!gameId) {
+        NSLog(@"No gameId found in: %@", game);
+        return;
+    }
+
+    LCSGameViewController *vc =
+        [[LCSGameViewController alloc] initWithGameId:gameId];
+
+    [self.navigationController pushViewController:vc animated:YES];
+    return;
+}
+
+// Lobby
+NSLog(@"Lobby tapped");    // Quick play
     if (indexPath.section == 0) {
         NSString *tc = _quickTimes[indexPath.row];
         [self createSeek:tc];
