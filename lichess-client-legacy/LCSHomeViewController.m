@@ -16,19 +16,34 @@
     UITableView *_tableView;
     NSArray *_quickTimes;
     NSArray *_activeGames;
+
+    BOOL _loggedIn;
 }
 @end
 
 @implementation LCSHomeViewController
 
-- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex {
-    // 0=Profile, 1=Settings (Cancel is last and handled by index).
-    if (buttonIndex == 0) {
-        LCSProfileViewController *vc = [LCSProfileViewController new];
-        [self.navigationController pushViewController:vc animated:YES];
-    } else if (buttonIndex == 1) {
-        LCSSettingsViewController *vc = [LCSSettingsViewController new];
-        [self.navigationController pushViewController:vc animated:YES];
+- (void)actionSheet:(UIActionSheet *)actionSheet
+clickedButtonAtIndex:(NSInteger)buttonIndex {
+
+    if (_loggedIn) {
+
+        if (buttonIndex == 0) {
+            LCSProfileViewController *vc = [LCSProfileViewController new];
+            [self.navigationController pushViewController:vc animated:YES];
+        } else if (buttonIndex == 1) {
+            LCSSettingsViewController *vc = [LCSSettingsViewController new];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
+
+    } else {
+
+        if (buttonIndex == 0) {
+        } else if (buttonIndex == 1) {
+            LCSSettingsViewController *vc = [LCSSettingsViewController new];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
+
     }
 }
 
@@ -41,25 +56,70 @@
     _activeGames = @[];
 
     [self setupTable];
-    [self loadActiveGames];
+    [self setupTable];
+    [self checkAuthentication];
     [self setupNavigationBarItems];
+}
+
+- (void)checkAuthentication {
+    [[LCSAPIClient shared] GET:@"api/account"
+                    parameters:nil
+                    completion:^(NSDictionary *json, NSError *error) {
+
+        dispatch_async(dispatch_get_main_queue(), ^{
+
+            if (!error && json[@"id"]) {
+                _loggedIn = YES;
+                [self loadActiveGames];
+            } else {
+                _loggedIn = NO;
+                _activeGames = @[];
+            }
+
+            [self setupNavigationBarItems];
+            [_tableView reloadData];
+        });
+
+    }];
 }
 
 - (void)setupNavigationBarItems {
 
-    UIBarButtonItem *settingsItem =
+    UIBarButtonItem *menuItem =
         [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAction
-                                                       target:self
-                                                       action:@selector(didTapProfileButton)];
+                                                      target:self
+                                                      action:@selector(didTapProfileButton)];
 
-    self.navigationItem.rightBarButtonItem = settingsItem;
+    self.navigationItem.rightBarButtonItem = menuItem;
 }
 
 - (void)didTapProfileButton {
-    // Native action-sheet style menu.
-UIActionSheet *menu = [[UIActionSheet alloc] initWithTitle:nil delegate:(id)self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Profile", @"Settings", nil];
 
-    // UIActionSheet selection is handled in -actionSheet:clickedButtonAtIndex:
+    UIActionSheet *menu;
+
+    if (_loggedIn) {
+
+        menu = [[UIActionSheet alloc]
+                initWithTitle:nil
+                delegate:self
+                cancelButtonTitle:@"Cancel"
+                destructiveButtonTitle:nil
+                otherButtonTitles:@"Profile",
+                                  @"Settings",
+                                  nil];
+
+    } else {
+
+        menu = [[UIActionSheet alloc]
+                initWithTitle:nil
+                delegate:self
+                cancelButtonTitle:@"Cancel"
+                destructiveButtonTitle:nil
+                otherButtonTitles:@"Sign In",
+                                  @"Settings",
+                                  nil];
+    }
+
     [menu showInView:self.view];
 }
 
