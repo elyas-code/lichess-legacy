@@ -11,6 +11,8 @@
 #import "LCSGameViewController.h"
 #import "LCSProfileViewController.h"
 #import "LCSSettingsViewController.h"
+#import "LCSLoginViewController.h"
+
 
 @interface LCSHomeViewController () {
     UITableView *_tableView;
@@ -39,6 +41,8 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
     } else {
 
         if (buttonIndex == 0) {
+            LCSLoginViewController *vc = [LCSLoginViewController new];
+            [self.navigationController pushViewController:vc animated:YES];
         } else if (buttonIndex == 1) {
             LCSSettingsViewController *vc = [LCSSettingsViewController new];
             [self.navigationController pushViewController:vc animated:YES];
