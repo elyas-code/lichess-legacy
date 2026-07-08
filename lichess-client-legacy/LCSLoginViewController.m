@@ -7,32 +7,172 @@
 //
 
 #import "LCSLoginViewController.h"
+#import "LCSAPIClient.h"
 
-@interface LCSLoginViewController ()
+@interface LCSLoginViewController () <UITableViewDelegate, UITableViewDataSource>
+
+@property (nonatomic, strong) UITableView *tableView;
+@property (nonatomic, strong) UITextField *codeField;
 
 @end
 
+
 @implementation LCSLoginViewController
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-	// Do any additional setup after loading the view.
+
+    self.title = @"Sign In";
+
+    self.tableView = [[UITableView alloc]
+                      initWithFrame:self.view.bounds
+                      style:UITableViewStyleGrouped];
+
+    self.tableView.delegate = self;
+    self.tableView.dataSource = self;
+
+    [self.view addSubview:self.tableView];
 }
 
-- (void)didReceiveMemoryWarning
+
+#pragma mark - Table
+
+
+- (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+    return 2;
 }
+
+
+- (NSInteger)tableView:(UITableView *)tableView
+ numberOfRowsInSection:(NSInteger)section
+{
+    if (section == 0)
+        return 1; // OAuth login button
+
+    return 2; // text field + submit
+}
+
+
+- (NSString *)tableView:(UITableView *)tableView
+titleForHeaderInSection:(NSInteger)section
+{
+    if (section == 0)
+        return @"Lichess OAuth";
+
+    return @"Manual Code";
+}
+
+
+- (UITableViewCell *)tableView:(UITableView *)tableView
+cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+    UITableViewCell *cell =
+    [[UITableViewCell alloc]
+     initWithStyle:UITableViewCellStyleDefault
+     reuseIdentifier:nil];
+
+
+    if (indexPath.section == 0) {
+
+        cell.textLabel.text = @"Sign in with Lichess";
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+
+    } else {
+
+        if (indexPath.row == 0) {
+
+            self.codeField =
+            [[UITextField alloc]
+             initWithFrame:CGRectMake(15, 8, 280, 30)];
+
+            self.codeField.placeholder = @"OAuth code";
+            self.codeField.clearButtonMode =
+            UITextFieldViewModeWhileEditing;
+
+            [cell.contentView addSubview:self.codeField];
+
+        } else {
+
+            cell.textLabel.text = @"Submit Code";
+            cell.accessoryType =
+            UITableViewCellAccessoryDisclosureIndicator;
+
+        }
+    }
+
+
+    return cell;
+}
+
+
+- (void)tableView:(UITableView *)tableView
+didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+
+    if (indexPath.section == 0) {
+
+        [self openOAuth];
+
+    } else if (indexPath.row == 1) {
+
+        [self submitCode];
+
+    }
+
+    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+}
+
+
+#pragma mark - OAuth
+
+
+- (void)openOAuth
+{
+    NSString *baseURL = [LCSAPIClient baseURLString];
+
+    NSString *scope =
+    @"preference:read "
+    "preference:write "
+    "email:read "
+    "challenge:read "
+    "challenge:write "
+    "follow:read "
+    "follow:write "
+    "study:read "
+    "study:write "
+    "msg:write "
+    "play";
+
+    NSString *encodedScope =
+    [scope stringByAddingPercentEncodingWithAllowedCharacters:
+     [NSCharacterSet URLQueryAllowedCharacterSet]];
+
+
+    NSString *oauthURL =
+    [NSString stringWithFormat:
+     @"%@/oauth?"
+     "response_type=code&"
+     "client_id=lichess-ios-legacy&"
+     "redirect_uri=lichesslegacy://oauth/callback&"
+     "scope=%@",
+     baseURL,
+     encodedScope];
+
+
+    NSURL *url = [NSURL URLWithString:oauthURL];
+
+    if (url) {
+        [[UIApplication sharedApplication] openURL:url];
+    }
+}
+
+- (void)submitCode
+{
+    NSLog(@"Code: %@", self.codeField.text);
+}
+
 
 @end
