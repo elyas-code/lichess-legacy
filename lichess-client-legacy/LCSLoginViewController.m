@@ -131,7 +131,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 
 - (void)openOAuth
 {
-    NSString *baseURL = [LCSAPIClient baseURL];
+    NSString *baseURL = [LCSAPIClient shared];
 
     NSString *scope =
     @"preference:read "
