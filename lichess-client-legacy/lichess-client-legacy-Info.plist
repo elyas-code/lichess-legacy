@@ -39,10 +39,10 @@
 			<key>CFBundleURLIconFile</key>
 			<string>LogoiPhoneRetina</string>
 			<key>CFBundleURLName</key>
-			<string>com.elyasrahimi.</string>
+			<string>com.elyasrahimi.lichess-client-legacy</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>lichesslegacy</string>
+				<string>com.elyasrahimi.lichess-client-legacy</string>
 			</array>
 		</dict>
 	</array>

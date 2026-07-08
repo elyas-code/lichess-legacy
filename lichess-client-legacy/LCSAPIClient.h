@@ -71,6 +71,6 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
 - (void)prepareGameStreamForGameId:(NSString *)gameId;
 
 - (void)handleBoardEventFromSSE:(NSString *)eventType data:(NSString *)dataStr;
-+ (void)authenticateWithCode:(NSString *)code
++ (void)authenticateWithToken:(NSString *)code
                   completion:(void (^)(BOOL success))completion;
 @end
