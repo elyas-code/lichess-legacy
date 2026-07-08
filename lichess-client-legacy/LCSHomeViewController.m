@@ -15,7 +15,6 @@
 
 
 @interface LCSHomeViewController () {
-    @property (nonatomic, strong) UITableView *tableView;
     UITableView *_tableView;
     NSArray *_quickTimes;
     NSArray *_activeGames;
@@ -75,7 +74,7 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 {
     _loggedIn = YES;
 
-    [self.tableView reloadData];
+    [_tableView reloadData];
 }
 
 - (void)checkAuthentication {

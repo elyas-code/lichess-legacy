@@ -148,7 +148,7 @@ NSLog(@"Selected section %ld row %ld",
     "study:read "
     "study:write "
     "msg:write "
-    "play";
+    "board:play";
 
     NSString *encodedScope =
 [scope stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
@@ -159,7 +159,7 @@ NSLog(@"Selected section %ld row %ld",
      @"%@/oauth?"
      "response_type=code&"
      "client_id=lichess-ios-legacy&"
-     "redirect_uri=lichesslegacy://oauth/callback&"
+     "redirect_uri=com.elyasrahimi.lichess-client-legacy://oauth/callback&"
      "scope=%@",
      baseURL,
      encodedScope];

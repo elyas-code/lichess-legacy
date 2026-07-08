@@ -691,7 +691,7 @@ NSString *bodyString =
 {
     NSString *urlString =
     [NSString stringWithFormat:@"%@/api/token",
-     [self baseURLString]];
+     [[self shared] baseURL]];
 
 
     NSMutableURLRequest *request =
@@ -756,9 +756,6 @@ NSString *bodyString =
         }
 
     }];
-
-
-    [task resume];
 }
 
 @end
