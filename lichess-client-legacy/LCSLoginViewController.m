@@ -12,13 +12,11 @@
 @interface LCSLoginViewController () <UITableViewDelegate, UITableViewDataSource>
 
 @property (nonatomic, strong) UITableView *tableView;
-@property (nonatomic, strong) UITextField *codeField;
+@property (nonatomic, strong) UITextField *tokenField;
 
 @end
 
-
 @implementation LCSLoginViewController
-
 
 - (void)viewDidLoad
 {
@@ -32,175 +30,165 @@
 
     self.tableView.delegate = self;
     self.tableView.dataSource = self;
+    self.tableView.autoresizingMask =
+        UIViewAutoresizingFlexibleWidth |
+        UIViewAutoresizingFlexibleHeight;
 
     [self.view addSubview:self.tableView];
 }
 
-
 #pragma mark - Table
-
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 2;
+    return 1;
 }
-
 
 - (NSInteger)tableView:(UITableView *)tableView
  numberOfRowsInSection:(NSInteger)section
 {
-    if (section == 0)
-        return 1;
-
-    return 2;
+    return 3;
 }
-
 
 - (NSString *)tableView:(UITableView *)tableView
 titleForHeaderInSection:(NSInteger)section
 {
-    if (section == 0)
-        return @"Lichess OAuth";
-
-    return @"Manual Code";
+    return @"Lichess API Token";
 }
 
+- (NSString *)tableView:(UITableView *)tableView
+titleForFooterInSection:(NSInteger)section
+{
+    return @"Generate a Personal API Token on Lichess, then paste it here.";
+}
 
 - (UITableViewCell *)tableView:(UITableView *)tableView
-cellForRowAtIndexPath:(NSIndexPath *)indexPath
+         cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
     UITableViewCell *cell =
-    [[UITableViewCell alloc]
-     initWithStyle:UITableViewCellStyleDefault
-     reuseIdentifier:nil];
+        [[UITableViewCell alloc]
+            initWithStyle:UITableViewCellStyleDefault
+          reuseIdentifier:nil];
 
+    if (indexPath.row == 0) {
 
-    if (indexPath.section == 0) {
+        cell.textLabel.text = @"Get API Token";
+        cell.accessoryType =
+            UITableViewCellAccessoryDisclosureIndicator;
 
-        cell.textLabel.text = @"Sign in with Lichess";
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    } else if (indexPath.row == 1) {
+
+        self.tokenField =
+            [[UITextField alloc]
+                initWithFrame:CGRectMake(15, 8, 280, 30)];
+
+        self.tokenField.placeholder = @"Personal API Token";
+        self.tokenField.autocapitalizationType =
+            UITextAutocapitalizationTypeNone;
+        self.tokenField.autocorrectionType =
+            UITextAutocorrectionTypeNo;
+        self.tokenField.clearButtonMode =
+            UITextFieldViewModeWhileEditing;
+
+        NSString *savedToken =
+            [[NSUserDefaults standardUserDefaults]
+                objectForKey:@"lcs_access_token"];
+
+        if (savedToken) {
+            self.tokenField.text = savedToken;
+        }
+
+        [cell.contentView addSubview:self.tokenField];
 
     } else {
 
-        if (indexPath.row == 0) {
-
-            self.codeField =
-            [[UITextField alloc]
-             initWithFrame:CGRectMake(15, 8, 280, 30)];
-
-            self.codeField.placeholder = @"OAuth code";
-            self.codeField.clearButtonMode =
-            UITextFieldViewModeWhileEditing;
-
-            [cell.contentView addSubview:self.codeField];
-
-        } else {
-
-            cell.textLabel.text = @"Submit Code";
-            cell.accessoryType =
+        cell.textLabel.text = @"Save Token";
+        cell.accessoryType =
             UITableViewCellAccessoryDisclosureIndicator;
-
-        }
     }
-
 
     return cell;
 }
 
-
 - (void)tableView:(UITableView *)tableView
 didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
+    if (indexPath.row == 0) {
 
-NSLog(@"Selected section %ld row %ld",
-          (long)indexPath.section,
-          (long)indexPath.row);
+        [self openTokenPage];
 
-    if (indexPath.section == 0) {
+    } else if (indexPath.row == 2) {
 
-        [self openOAuth];
-
-    } else if (indexPath.row == 1) {
-
-        [self submitCode];
-
+        [self saveToken];
     }
 
-    [tableView deselectRowAtIndexPath:indexPath animated:YES];
+    [tableView deselectRowAtIndexPath:indexPath
+                             animated:YES];
 }
 
+#pragma mark - Actions
 
-#pragma mark - OAuth
-
-
-- (void)openOAuth
+- (void)openTokenPage
 {
-    NSString *baseURL = [[LCSAPIClient shared] baseURL].absoluteString;
+    NSURL *baseURL = [[LCSAPIClient shared] baseURL];
 
-    NSString *scope =
-    @"preference:read "
-    "preference:write "
-    "email:read "
-    "challenge:read "
-    "challenge:write "
-    "follow:read "
-    "follow:write "
-    "study:read "
-    "study:write "
-    "msg:write "
-    "board:play";
+    NSString *urlString =
+        [NSString stringWithFormat:@"%@/account/oauth/token",
+            [baseURL absoluteString]];
 
-    NSString *encodedScope =
-[scope stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
-
-
-    NSString *oauthURL =
-    [NSString stringWithFormat:
-     @"%@/oauth?"
-     "response_type=code&"
-     "client_id=lichess-ios-legacy&"
-     "redirect_uri=com.elyasrahimi.lichess-client-legacy://oauth/callback&"
-     "scope=%@",
-     baseURL,
-     encodedScope];
-
-
-    NSURL *url = [NSURL URLWithString:oauthURL];
+    NSURL *url = [NSURL URLWithString:urlString];
 
     if (url) {
         [[UIApplication sharedApplication] openURL:url];
     }
 }
 
-- (void)submitCode
+- (void)saveToken
 {
-    NSString *code = self.codeField.text;
+    NSString *token =
+        [self.tokenField.text
+            stringByTrimmingCharactersInSet:
+                [NSCharacterSet whitespaceAndNewlineCharacterSet]];
 
-    [LCSAPIClient authenticateWithCode:code
-                         completion:^(BOOL success) {
+    if (token.length == 0) {
+        NSLog(@"No token entered.");
+        return;
+    }
 
-    dispatch_async(dispatch_get_main_queue(), ^{
+    [LCSAPIClient authenticateWithToken:token
+                             completion:^(BOOL success) {
 
-        if (success) {
+        dispatch_async(dispatch_get_main_queue(), ^{
 
-            NSLog(@"Logged in!");
+            if (success) {
 
-            [self.navigationController popViewControllerAnimated:YES];
+                NSLog(@"API token verified.");
 
-            [[NSNotificationCenter defaultCenter]
-             postNotificationName:@"LCSLoginChanged"
-             object:nil];
+                [self.navigationController
+                    popViewControllerAnimated:YES];
 
-        } else {
+                [[NSNotificationCenter defaultCenter]
+                    postNotificationName:@"LCSLoginChanged"
+                                  object:nil];
 
-            NSLog(@"Login failed");
+            } else {
 
-        }
+                NSLog(@"Invalid API token.");
 
-    });
+                UIAlertView *alert =
+                    [[UIAlertView alloc]
+                        initWithTitle:@"Invalid Token"
+                              message:@"The API token could not be verified."
+                             delegate:nil
+                    cancelButtonTitle:@"OK"
+                    otherButtonTitles:nil];
 
-}];
+                [alert show];
+            }
+
+        });
+
+    }];
 }
-
 
 @end

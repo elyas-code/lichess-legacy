@@ -686,75 +686,45 @@ NSString *bodyString =
 
     return [NSURL URLWithString:[base stringByAppendingString:endpoint]];
 }
-+ (void)authenticateWithCode:(NSString *)code
-                  completion:(void (^)(BOOL))completion
+
++ (void)authenticateWithToken:(NSString *)token
+                   completion:(void (^)(BOOL success))completion
 {
     NSString *urlString =
-    [NSString stringWithFormat:@"%@/api/token",
-     [[self shared] baseURL]];
-
+        [NSString stringWithFormat:@"%@/api/account",
+                                   [[self shared] baseURL]];
 
     NSMutableURLRequest *request =
-    [NSMutableURLRequest requestWithURL:
-     [NSURL URLWithString:urlString]];
+        [NSMutableURLRequest requestWithURL:[NSURL URLWithString:urlString]];
 
+    request.HTTPMethod = @"GET";
 
-    request.HTTPMethod = @"POST";
+    [request setValue:[NSString stringWithFormat:@"Bearer %@", token]
+   forHTTPHeaderField:@"Authorization"];
 
+    [NSURLConnection sendAsynchronousRequest:request
+                                       queue:[NSOperationQueue mainQueue]
+                           completionHandler:^(NSURLResponse *response,
+                                               NSData *data,
+                                               NSError *error)
+    {
+        NSHTTPURLResponse *http = (NSHTTPURLResponse *)response;
 
-    NSString *body =
-    [NSString stringWithFormat:
-     @"grant_type=authorization_code&code=%@",
-     code];
-
-
-    request.HTTPBody =
-    [body dataUsingEncoding:NSUTF8StringEncoding];
-
-
-    [request setValue:@"application/x-www-form-urlencoded"
-   forHTTPHeaderField:@"Content-Type"];
-
-
- [NSURLConnection
- sendAsynchronousRequest:request
- queue:[NSOperationQueue mainQueue]
- completionHandler:^(NSURLResponse *response,
-                     NSData *data,
-                     NSError *error) {
-
-    if (error) {
-        NSLog(@"Request failed: %@", error);
-        return;
-    }
-
-
-        NSDictionary *json =
-        [NSJSONSerialization JSONObjectWithData:data
-                                        options:0
-                                          error:nil];
-
-
-        NSString *token = json[@"access_token"];
-
-
-        if (token) {
+        if (!error && http.statusCode == 200) {
 
             [[NSUserDefaults standardUserDefaults]
-             setObject:token
-             forKey:@"lcs_access_token"];
-
+                setObject:token
+                   forKey:@"lcs_access_token"];
 
             [[NSUserDefaults standardUserDefaults] synchronize];
-
 
             completion(YES);
 
         } else {
 
             completion(NO);
-        }
 
+        }
     }];
 }
 
