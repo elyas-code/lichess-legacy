@@ -56,12 +56,25 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 
     self.title = @"Play";
 
+    [[NSNotificationCenter defaultCenter]
+     addObserver:self
+     selector:@selector(loginChanged:)
+     name:@"LCSLoginChanged"
+     object:nil];
+
     _quickTimes = @[@"1+0", @"2+1", @"3+0", @"3+2", @"5+0", @"10+0"];
     _activeGames = @[];
 
     [self setupTable];
     [self checkAuthentication];
     [self setupNavigationBarItems];
+}
+
+- (void)loginChanged:(NSNotification *)notification
+{
+    _loggedIn = YES;
+
+    [self.tableView reloadData];
 }
 
 - (void)checkAuthentication {

@@ -26,6 +26,41 @@
     
     return YES;
 }
+
+- (BOOL)application:(UIApplication *)application
+            openURL:(NSURL *)url
+  sourceApplication:(NSString *)sourceApplication
+         annotation:(id)annotation
+{
+    NSLog(@"OAuth callback: %@", url.absoluteString);
+
+    if ([[url scheme] isEqualToString:@"lichesslegacy"]) {
+
+        NSString *code = nil;
+
+        NSURLComponents *components =
+        [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
+
+        for (NSURLQueryItem *item in components.queryItems) {
+            if ([item.name isEqualToString:@"code"]) {
+                code = item.value;
+                break;
+            }
+        }
+
+        if (code) {
+            NSLog(@"OAuth code: %@", code);
+
+            // Send code to your API client
+            // Exchange it for an access token here
+        }
+
+        return YES;
+    }
+
+    return NO;
+}
+
 - (void)applicationWillResignActive:(UIApplication *)application
 {
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.

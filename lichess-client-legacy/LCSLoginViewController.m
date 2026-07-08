@@ -112,6 +112,10 @@ cellForRowAtIndexPath:(NSIndexPath *)indexPath
 didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
 
+NSLog(@"Selected section %ld row %ld",
+          (long)indexPath.section,
+          (long)indexPath.row);
+
     if (indexPath.section == 0) {
 
         [self openOAuth];
@@ -170,7 +174,30 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 
 - (void)submitCode
 {
-    NSLog(@"Code: %@", self.codeField.text);
+    [LCSAPIClient authenticateWithCode:code
+                        completion:^(BOOL success) {
+
+    dispatch_async(dispatch_get_main_queue(), ^{
+
+        if (success) {
+
+            NSLog(@"Logged in!");
+
+            [self.navigationController popViewControllerAnimated:YES];
+
+            [[NSNotificationCenter defaultCenter]
+             postNotificationName:@"LCSLoginChanged"
+             object:nil];
+
+        } else {
+
+            NSLog(@"Login failed");
+
+        }
+
+    });
+
+}];
 }
 
 

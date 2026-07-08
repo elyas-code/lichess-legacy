@@ -687,4 +687,80 @@ NSString *bodyString =
 
     return [NSURL URLWithString:[base stringByAppendingString:endpoint]];
 }
++ (void)authenticateWithCode:(NSString *)code
+                  completion:(void (^)(BOOL))completion
+{
+    NSString *urlString =
+    [NSString stringWithFormat:@"%@/api/token",
+     [self baseURLString]];
+
+
+    NSMutableURLRequest *request =
+    [NSMutableURLRequest requestWithURL:
+     [NSURL URLWithString:urlString]];
+
+
+    request.HTTPMethod = @"POST";
+
+
+    NSString *body =
+    [NSString stringWithFormat:
+     @"grant_type=authorization_code&code=%@",
+     code];
+
+
+    request.HTTPBody =
+    [body dataUsingEncoding:NSUTF8StringEncoding];
+
+
+    [request setValue:@"application/x-www-form-urlencoded"
+   forHTTPHeaderField:@"Content-Type"];
+
+
+    NSURLSessionDataTask *task =
+    [[NSURLSession sharedSession]
+     dataTaskWithRequest:request
+     completionHandler:^(NSData *data,
+                         NSURLResponse *response,
+                         NSError *error)
+    {
+
+        if (error) {
+            completion(NO);
+            return;
+        }
+
+
+        NSDictionary *json =
+        [NSJSONSerialization JSONObjectWithData:data
+                                        options:0
+                                          error:nil];
+
+
+        NSString *token = json[@"access_token"];
+
+
+        if (token) {
+
+            [[NSUserDefaults standardUserDefaults]
+             setObject:token
+             forKey:@"lcs_access_token"];
+
+
+            [[NSUserDefaults standardUserDefaults] synchronize];
+
+
+            completion(YES);
+
+        } else {
+
+            completion(NO);
+        }
+
+    }];
+
+
+    [task resume];
+}
+
 @end
