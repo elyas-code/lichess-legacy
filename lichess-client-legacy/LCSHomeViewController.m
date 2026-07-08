@@ -268,34 +268,7 @@ if (_loggedIn && indexPath.section == 1) {
 }
 
 // Lobby
-NSLog(@"Lobby tapped");    // Quick play
-    if (indexPath.section == 0) {
-        NSString *tc = _quickTimes[indexPath.row];
-        [self createSeek:tc];
-    }
-    
-    // Active game
-    if (indexPath.section == 1) {
-        
-        NSDictionary *game = _activeGames[indexPath.row];
-        
-        NSString *gameId = game[@"gameId"];
-        
-        if (!gameId) {
-            NSLog(@"No gameId found in: %@", game);
-            return;
-        }
-        
-        LCSGameViewController *vc =
-        [[LCSGameViewController alloc] initWithGameId:gameId];
-        
-        [self.navigationController pushViewController:vc animated:YES];
-    }
-    
-    // Lobby
-    if (indexPath.section == 2) {
-        NSLog(@"Lobby tapped");
-    }
+NSLog(@"Lobby tapped"); 
 }
 
 #pragma mark - Actions
