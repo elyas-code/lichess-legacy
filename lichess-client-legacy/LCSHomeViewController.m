@@ -56,12 +56,24 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
     _activeGames = @[];
 
     [self setupTable];
-    [self setupTable];
     [self checkAuthentication];
     [self setupNavigationBarItems];
 }
 
 - (void)checkAuthentication {
+
+    NSString *token = [[NSUserDefaults standardUserDefaults]
+                       stringForKey:@"lcs_access_token"];
+
+    if (token.length == 0) {
+        _loggedIn = NO;
+        _activeGames = @[];
+
+        [self setupNavigationBarItems];
+        [_tableView reloadData];
+        return;
+    }
+
     [[LCSAPIClient shared] GET:@"api/account"
                     parameters:nil
                     completion:^(NSDictionary *json, NSError *error) {
@@ -69,17 +81,24 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
         dispatch_async(dispatch_get_main_queue(), ^{
 
             if (!error && json[@"id"]) {
+
                 _loggedIn = YES;
                 [self loadActiveGames];
+
             } else {
+
                 _loggedIn = NO;
                 _activeGames = @[];
+
+                // Token is no longer valid.
+                [[NSUserDefaults standardUserDefaults]
+                    removeObjectForKey:@"lcs_access_token"];
+                [[NSUserDefaults standardUserDefaults] synchronize];
             }
 
             [self setupNavigationBarItems];
             [_tableView reloadData];
         });
-
     }];
 }
 
@@ -155,7 +174,7 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
     if (section == 0) return _quickTimes.count;
-    if (section == 1) return _activeGames.count;
+    if (section == 1) return _loggedIn ? _activeGames.count : 0;
     if (section == 2) return 1;
     return 0;
 }
@@ -235,7 +254,16 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 #pragma mark - Actions
 
 - (void)createSeek:(NSString *)tc {
-    
+    if (!_loggedIn) {
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Sign In Required"
+                        message:@"Please sign in before starting a game."
+                        delegate:nil
+                        cancelButtonTitle:@"OK"
+                        otherButtonTitles:nil];
+
+        [alert show];
+        return;
+    }
     NSArray *parts = [tc componentsSeparatedByString:@"+"];
     
     NSInteger minutes = [[parts objectAtIndex:0] integerValue];
