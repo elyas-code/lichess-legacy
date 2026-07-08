@@ -35,7 +35,7 @@
 {
     NSLog(@"OAuth callback: %@", url.absoluteString);
 
-    if ([[url scheme] isEqualToString:@"lichesslegacy"]) {
+    if ([[url scheme] isEqualToString:@"com.elyasrahimi.lichess-client-legacy"]) {
 
         NSString *code = nil;
 
@@ -57,6 +57,7 @@
 
         if (code) {
             NSLog(@"OAuth code: %@", code);
+
         }
 
         return YES;
@@ -64,7 +65,6 @@
 
     return NO;
 }
-
 
 - (void)applicationWillResignActive:(UIApplication *)application
 {
