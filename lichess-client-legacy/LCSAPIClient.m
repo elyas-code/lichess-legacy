@@ -33,7 +33,11 @@ NSString * const LCSAPIClientNotificationGameIdKey    = @"LCSAPIClientNotificati
         shared = [[LCSAPIClient alloc] init];
         shared.baseURL = [NSURL URLWithString:@"https://lichess.org"];
         [shared refreshBaseURLFromProxySettings];
+        shared.authToken =
+        [[NSUserDefaults standardUserDefaults]
+            objectForKey:@"lcs_access_token"];
     });
+
     return shared;
 }
 
@@ -712,9 +716,11 @@ NSString *bodyString =
 
         if (!error && http.statusCode == 200) {
 
+            [LCSAPIClient shared].authToken = token;
+
             [[NSUserDefaults standardUserDefaults]
                 setObject:token
-                   forKey:@"lcs_access_token"];
+                    forKey:@"lcs_access_token"];
 
             [[NSUserDefaults standardUserDefaults] synchronize];
 
