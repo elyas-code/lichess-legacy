@@ -8,6 +8,7 @@
 
 #import "LCSAppDelegate.h"
 #import "LCSHomeViewController.h"
+#import <Foundation/Foundation.h>
 
 @implementation LCSAppDelegate
 
@@ -26,7 +27,7 @@
     
     return YES;
 }
-/*
+
 - (BOOL)application:(UIApplication *)application
             openURL:(NSURL *)url
   sourceApplication:(NSString *)sourceApplication
@@ -38,8 +39,8 @@
 
         NSString *code = nil;
 
-        NSDateComponent *components =
-        [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
+        NSURLComponents *components =
+            [NSURLComponents componentsWithURL:url resolvingAgainstBaseURL:NO];
 
         for (NSURLQueryItem *item in components.queryItems) {
             if ([item.name isEqualToString:@"code"]) {
@@ -51,8 +52,7 @@
         if (code) {
             NSLog(@"OAuth code: %@", code);
 
-            // Send code to your API client
-            // Exchange it for an access token here
+            // Exchange code for token here
         }
 
         return YES;
@@ -60,7 +60,7 @@
 
     return NO;
 }
-*/
+
 - (void)applicationWillResignActive:(UIApplication *)application
 {
     // Sent when the application is about to move from active to inactive state. This can occur for certain types of temporary interruptions (such as an incoming phone call or SMS message) or when the user quits the application and it begins the transition to the background state.
