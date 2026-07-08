@@ -50,9 +50,9 @@
  numberOfRowsInSection:(NSInteger)section
 {
     if (section == 0)
-        return 1; // OAuth login button
+        return 1;
 
-    return 2; // text field + submit
+    return 2;
 }
 
 
@@ -131,7 +131,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 
 - (void)openOAuth
 {
-    NSString *baseURL = [LCSAPIClient baseURLString];
+    NSString *baseURL = [LCSAPIClient baseURL];
 
     NSString *scope =
     @"preference:read "
@@ -147,8 +147,7 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath
     "play";
 
     NSString *encodedScope =
-    [scope stringByAddingPercentEncodingWithAllowedCharacters:
-     [NSCharacterSet URLQueryAllowedCharacterSet]];
+[scope stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding];
 
 
     NSString *oauthURL =
