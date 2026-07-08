@@ -169,7 +169,7 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 #pragma mark - Table
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 3;
+    return _loggedIn ? 3 : 2;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
@@ -179,10 +179,18 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
     return 0;
 }
 
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
-    if (section == 0) return @"Quick Play";
-    if (section == 1) return @"Active Games";
-    if (section == 2) return @"Lobby";
+- (NSString *)tableView:(UITableView *)tableView
+titleForHeaderInSection:(NSInteger)section {
+
+    if (_loggedIn) {
+        if (section == 0) return @"Quick Play";
+        if (section == 1) return @"Active Games";
+        if (section == 2) return @"Lobby";
+    } else {
+        if (section == 0) return @"Quick Play";
+        if (section == 1) return @"Lobby";
+    }
+
     return nil;
 }
 
