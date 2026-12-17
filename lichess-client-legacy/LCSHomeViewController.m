@@ -79,7 +79,9 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
      name:LCSAPIClientGameStartNotification
      object:nil];
     
-    _quickTimes = @[@"1+0", @"2+1", @"3+0", @"3+2", @"5+0", @"10+0"];
+    // The Lichess Board API refuses bullet and blitz seeks ("Invalid time control"):
+    // real-time games need an estimated duration of at least 8 minutes (rapid/classical).
+    _quickTimes = @[@"10+0", @"10+5", @"15+10", @"30+0"];
     _activeGames = @[];
     
     NSString *soundPath = [[NSBundle mainBundle] pathForResource:@"bong"
