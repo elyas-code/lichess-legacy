@@ -8,12 +8,16 @@
 
 #import "LCSAppDelegate.h"
 #import "LCSHomeViewController.h"
+#import "LCSTLSProtocol.h"
 #import <Foundation/Foundation.h>
 
 @implementation LCSAppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+    // Route https://lichess.org through the bundled modern TLS stack (see LCSTLSProtocol.h).
+    [LCSTLSProtocol registerProtocol];
+
     self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
     
     LCSHomeViewController *home = [[LCSHomeViewController alloc] init];

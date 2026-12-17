@@ -61,6 +61,303 @@
 		24CE8EBC2FFA8A7F004A4F69 /* LCSConstants.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EBB2FFA8A7F004A4F69 /* LCSConstants.m */; };
 		24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EBE2FFA8A8D004A4F69 /* LCSTheme.m */; };
 		24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */ = {isa = PBXBuildFile; fileRef = 24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */; };
+		BE8F808E7A84F7157DC94273 /* LCSHTTPS.c in Sources */ = {isa = PBXBuildFile; fileRef = BE02E507EF605EFCF66B52EE /* LCSHTTPS.c */; };
+		BE49459EF28C1C19A1D9F955 /* LCSTLSProtocol.m in Sources */ = {isa = PBXBuildFile; fileRef = BEE65C4960CDAA2E84B8DFA6 /* LCSTLSProtocol.m */; };
+		BE626D20F211934AD6AA5828 /* cacert.pem in Resources */ = {isa = PBXBuildFile; fileRef = BEFC049005D38A043F014959 /* cacert.pem */; };
+		BE86C553189DE522B0CD30AF /* aes_big_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE49591D0CCD84F0AEA0DCB0 /* aes_big_cbcdec.c */; };
+		BE747A0504F292C9DF76AC92 /* aes_big_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB19BAAD847268373A1A935 /* aes_big_cbcenc.c */; };
+		BECDFE83F02FE9947DBC7FFF /* aes_big_ctr.c in Sources */ = {isa = PBXBuildFile; fileRef = BECA844ED9C375F4BA1121EC /* aes_big_ctr.c */; };
+		BE609FCCD8C271DB50946FAF /* aes_big_ctrcbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2ACF66FD7E618BAAF1FF68 /* aes_big_ctrcbc.c */; };
+		BEEB682176429EECD785DE45 /* aes_big_dec.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFC8DCDE6AED2050150FFD3 /* aes_big_dec.c */; };
+		BED954D0FEF04CA2CA9C8C0B /* aes_big_enc.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC92E24809B81562F93369D /* aes_big_enc.c */; };
+		BE78CA51449011F2B0EFE143 /* aes_common.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9F037C64E7E427607564E1 /* aes_common.c */; };
+		BE8B16607963F12EB272E251 /* aes_ct.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFC42F4D356222FB5549C6E /* aes_ct.c */; };
+		BE063EE485ED601E1603C831 /* aes_ct64.c in Sources */ = {isa = PBXBuildFile; fileRef = BED00BD6EEA62A6A9368196F /* aes_ct64.c */; };
+		BE1CE759C55D2C7480309A25 /* aes_ct64_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF7F0FC0C5C7186699B391A /* aes_ct64_cbcdec.c */; };
+		BE554ECD4752F9204955EB85 /* aes_ct64_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4C4AB7AA3DDFF7CC078968 /* aes_ct64_cbcenc.c */; };
+		BE312B10DDED7B4C8B5A63B3 /* aes_ct64_ctr.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB309EAE3B9EB3E49ED0EC9 /* aes_ct64_ctr.c */; };
+		BE1646B966DC8BF5EC2C301B /* aes_ct64_ctrcbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE24FD4FF3FF865FFF6F4D28 /* aes_ct64_ctrcbc.c */; };
+		BE41195112A14493B070029B /* aes_ct64_dec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2BC87C5FD267599D08E512 /* aes_ct64_dec.c */; };
+		BEC1FAAAF0778F8055D984E2 /* aes_ct64_enc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE451A39086B325087DBB915 /* aes_ct64_enc.c */; };
+		BEA591A0BA28FDCEA3F6BA7B /* aes_ct_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8D5FF8B6D97A9DDA197A6C /* aes_ct_cbcdec.c */; };
+		BE01ADCA372F785C343858EB /* aes_ct_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE388EB9F91025D5EFB716AD /* aes_ct_cbcenc.c */; };
+		BEBFE708DD2AFA682970A361 /* aes_ct_ctr.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8F01C5BCE4D73947EFE423 /* aes_ct_ctr.c */; };
+		BED799218C1C48AF7F4CCF18 /* aes_ct_ctrcbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE86C599D3DEF4512B939E68 /* aes_ct_ctrcbc.c */; };
+		BEF11DF3F8DD91481036451D /* aes_ct_dec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3B78D9284EF39C65FF7D51 /* aes_ct_dec.c */; };
+		BEAE4531D1CA6D94A874AE5B /* aes_ct_enc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5321F122660D8F531B7EE4 /* aes_ct_enc.c */; };
+		BEB87FBEFC3E04EA457A740C /* aes_pwr8.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFD82D9F9F116DEA81E0298 /* aes_pwr8.c */; };
+		BE08B82F129496EC51FB470F /* aes_pwr8_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB27767BE76B210BC214200 /* aes_pwr8_cbcdec.c */; };
+		BED2791CFEE62E2F38BB7C81 /* aes_pwr8_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE47FB1A1807D169D9C7A295 /* aes_pwr8_cbcenc.c */; };
+		BE88E44BD56C650814F869AB /* aes_pwr8_ctr.c in Sources */ = {isa = PBXBuildFile; fileRef = BECA7F92F1408D7438D53D55 /* aes_pwr8_ctr.c */; };
+		BE485BFABEA0E40E5EAE222B /* aes_pwr8_ctrcbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF8491ED12CB6B16D72150A /* aes_pwr8_ctrcbc.c */; };
+		BEFE110E03541D78D6671529 /* aes_small_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7ABB08C093A557937AE735 /* aes_small_cbcdec.c */; };
+		BE05E16B63F50A3AD7F20969 /* aes_small_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE75E41DE793225618AD098C /* aes_small_cbcenc.c */; };
+		BEC31FB41661337E2538AE2F /* aes_small_ctr.c in Sources */ = {isa = PBXBuildFile; fileRef = BE65B340B37AF55D9CF775F4 /* aes_small_ctr.c */; };
+		BECFCFFFD6EDB4F986E44FA9 /* aes_small_ctrcbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE34A2D79AEDCC1787423453 /* aes_small_ctrcbc.c */; };
+		BEE81CE058AD57ABAE474116 /* aes_small_dec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE266CD8A53D8844D7B4EBEB /* aes_small_dec.c */; };
+		BE446E20CBEEF883E9721C9B /* aes_small_enc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7B5927F9353BFDA6F503B3 /* aes_small_enc.c */; };
+		BEEE7E4487732C365C01DA68 /* aes_x86ni.c in Sources */ = {isa = PBXBuildFile; fileRef = BEEC9950E92B26A3084684D0 /* aes_x86ni.c */; };
+		BEC58708494DD36B25F225AC /* aes_x86ni_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4FDC09F5297C9367A88FB3 /* aes_x86ni_cbcdec.c */; };
+		BE08C7331912FFD4C5988DB6 /* aes_x86ni_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE371A463061C836D3D1B409 /* aes_x86ni_cbcenc.c */; };
+		BE526F7C8E58AB950D201AA0 /* aes_x86ni_ctr.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4EA84A93B7028C04647792 /* aes_x86ni_ctr.c */; };
+		BE316076BB0EE41B5C7DD07E /* aes_x86ni_ctrcbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE85F9DEB7E58D8783175110 /* aes_x86ni_ctrcbc.c */; };
+		BE780C02F5265ECEE0FF94DF /* aesctr_drbg.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0F717776AE24B4F28B0454 /* aesctr_drbg.c */; };
+		BEF33C15C91A61B6C46527AA /* asn1enc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE88DEB9947E065008759B78 /* asn1enc.c */; };
+		BEB34ED5665B872C143C66B5 /* ccm.c in Sources */ = {isa = PBXBuildFile; fileRef = BE40C92B609CDECEC6A9339F /* ccm.c */; };
+		BEE824FAEF72683CE47DE7C0 /* ccopy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2F474E92C02B7320B7F4E2 /* ccopy.c */; };
+		BE0F5D3AB55B9204E298CB8C /* chacha20_ct.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8E45838DEBD5E3456A6746 /* chacha20_ct.c */; };
+		BEE6FA570145AC8C543D8B7F /* chacha20_sse2.c in Sources */ = {isa = PBXBuildFile; fileRef = BE03484CDF1999C7D5CEF7DE /* chacha20_sse2.c */; };
+		BE9A328A3A46F439B4807CF0 /* dec16be.c in Sources */ = {isa = PBXBuildFile; fileRef = BE375E8516E0A65255C79DAD /* dec16be.c */; };
+		BED9CF1126C5ACB6E3458D0C /* dec16le.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7341947C1DA44FE800178E /* dec16le.c */; };
+		BEC0BD4CD627EEEA731D8BEB /* dec32be.c in Sources */ = {isa = PBXBuildFile; fileRef = BE09FC9AF6C9E57386BE9A41 /* dec32be.c */; };
+		BE5B3329B8C63A6EE41226A4 /* dec32le.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4CB4345C389EBB2C077897 /* dec32le.c */; };
+		BEF0FFC9EE36422ECEEFB614 /* dec64be.c in Sources */ = {isa = PBXBuildFile; fileRef = BE91F886D9C00792FA2B21FE /* dec64be.c */; };
+		BE9F27759B131C99A0A0B02A /* dec64le.c in Sources */ = {isa = PBXBuildFile; fileRef = BE08E45E3577BE6D77D7AC4A /* dec64le.c */; };
+		BE57849B6A82FBF3C91EB215 /* des_ct.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3585C86DD9C8C80BB19106 /* des_ct.c */; };
+		BE3F420FCD828B9BEEDF6A34 /* des_ct_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE03CD9BB2E17F4455E8AA36 /* des_ct_cbcdec.c */; };
+		BEAEDA1321FC9CAEA5A769F2 /* des_ct_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4DD0280F0A6D0224934961 /* des_ct_cbcenc.c */; };
+		BEE74D8F8E88224546394325 /* des_support.c in Sources */ = {isa = PBXBuildFile; fileRef = BEEB934D75940255CB737710 /* des_support.c */; };
+		BEC6C63BB5737FA84910C69D /* des_tab.c in Sources */ = {isa = PBXBuildFile; fileRef = BE383954F7A5CC29A06B013D /* des_tab.c */; };
+		BE1EA7BE5D76DEAAF9F03335 /* des_tab_cbcdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BEDFF4FFE69771EFA51E177A /* des_tab_cbcdec.c */; };
+		BE398767AD3B5DD2BE5F6879 /* des_tab_cbcenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6F0DE5DDEFD7D3093FCBAB /* des_tab_cbcenc.c */; };
+		BE72A29C4AFFBAA4BBE836D8 /* dig_oid.c in Sources */ = {isa = PBXBuildFile; fileRef = BEAA4DE158F70A9AC8222CDD /* dig_oid.c */; };
+		BE7B147D37526818ECA338F8 /* dig_size.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB6DB9E7344280ABF2B91F2 /* dig_size.c */; };
+		BED54274CC84691523082060 /* eax.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC3C4F40CED24B19A02FBB5 /* eax.c */; };
+		BE02D8D2DE209467799638CE /* ec_all_m15.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3854FA806B356FD1CBBE2A /* ec_all_m15.c */; };
+		BECCDD0B3DE910060F7AF1E3 /* ec_all_m31.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5470248EAE7A81370D0686 /* ec_all_m31.c */; };
+		BE331D011EC1B7B3730C6F20 /* ec_c25519_i15.c in Sources */ = {isa = PBXBuildFile; fileRef = BE930F8DB478F5C99ED9C024 /* ec_c25519_i15.c */; };
+		BE2ED6962DF06C6E1501140C /* ec_c25519_i31.c in Sources */ = {isa = PBXBuildFile; fileRef = BE22C32049C9C1625383E68A /* ec_c25519_i31.c */; };
+		BE3F0136903630AACF4EF83F /* ec_c25519_m15.c in Sources */ = {isa = PBXBuildFile; fileRef = BED55D605562F76F1D86E2B1 /* ec_c25519_m15.c */; };
+		BE49AB4043D0F6527B1BA9F7 /* ec_c25519_m31.c in Sources */ = {isa = PBXBuildFile; fileRef = BED626517291AE4CB1E87EE2 /* ec_c25519_m31.c */; };
+		BE1423A439295F1107075147 /* ec_c25519_m62.c in Sources */ = {isa = PBXBuildFile; fileRef = BE606ED15D6426ECAFB2AC2D /* ec_c25519_m62.c */; };
+		BE4CCA80B1EFCEC3A0F2FAF8 /* ec_c25519_m64.c in Sources */ = {isa = PBXBuildFile; fileRef = BED540C14E43D0C7CD477F02 /* ec_c25519_m64.c */; };
+		BE6000DBAC45F881EDEFF387 /* ec_curve25519.c in Sources */ = {isa = PBXBuildFile; fileRef = BED9A9D0EF8FB78E6F4E983D /* ec_curve25519.c */; };
+		BEF3B572A5E9D640B7963B4E /* ec_default.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7A96844F6CBDA7D5D1F379 /* ec_default.c */; };
+		BE8DAF31B5EF5D5945D3FBD5 /* ec_keygen.c in Sources */ = {isa = PBXBuildFile; fileRef = BE1FA70DF2A1B09DF0BF59D3 /* ec_keygen.c */; };
+		BED1B40B8E0D3A92E0C0A291 /* ec_p256_m15.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3D263F312EE49263287A3B /* ec_p256_m15.c */; };
+		BEC58A59D663675CB87EBD3E /* ec_p256_m31.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6CF2AF4A30D1D9444E2B7A /* ec_p256_m31.c */; };
+		BE794E00148CBBD273E6BBA1 /* ec_p256_m62.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE6FF1FA6143383B90759F5 /* ec_p256_m62.c */; };
+		BE1452EE53ED1F3C664E92CE /* ec_p256_m64.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF1A0B3153C90B735DC5990 /* ec_p256_m64.c */; };
+		BEF262C979A310CD564A713D /* ec_prime_i15.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2A6D7EFA5C116DCB2F3B08 /* ec_prime_i15.c */; };
+		BE1710E0755B6FBBFE9CF027 /* ec_prime_i31.c in Sources */ = {isa = PBXBuildFile; fileRef = BEBB7264839B7AFCE5EA7BEC /* ec_prime_i31.c */; };
+		BE6F55C8D23B270BC81B4114 /* ec_pubkey.c in Sources */ = {isa = PBXBuildFile; fileRef = BEECEF550A3B179128023183 /* ec_pubkey.c */; };
+		BEBCD0F63B69C75011C440CE /* ec_secp256r1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4DB70A76D133AE261820F0 /* ec_secp256r1.c */; };
+		BE729DEA4FE380DEB297349E /* ec_secp384r1.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC8816BEF160745F9FBCA7A /* ec_secp384r1.c */; };
+		BE0CB96EECB8E394ED002839 /* ec_secp521r1.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFE1A262ED42923A0DCEC63 /* ec_secp521r1.c */; };
+		BE779B767CA958DEFDC13966 /* ecdsa_atr.c in Sources */ = {isa = PBXBuildFile; fileRef = BE36675CB6D5D45A69D96D02 /* ecdsa_atr.c */; };
+		BED5D1818195EBE3B08DE301 /* ecdsa_default_sign_asn1.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE6AE99433A6F38EA3609FB /* ecdsa_default_sign_asn1.c */; };
+		BE20FE5B1EAD1132DB5054FF /* ecdsa_default_sign_raw.c in Sources */ = {isa = PBXBuildFile; fileRef = BE90144A978033AE8FEE4B4C /* ecdsa_default_sign_raw.c */; };
+		BE60455EF56B9A357C10A655 /* ecdsa_default_vrfy_asn1.c in Sources */ = {isa = PBXBuildFile; fileRef = BEAF9276EC48C86AEC55B46C /* ecdsa_default_vrfy_asn1.c */; };
+		BE9E65849C31D47FCBAB283A /* ecdsa_default_vrfy_raw.c in Sources */ = {isa = PBXBuildFile; fileRef = BEED099BFFDA25852178D53A /* ecdsa_default_vrfy_raw.c */; };
+		BECB07998D6792B9C122A7C9 /* ecdsa_i15_bits.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5D314313363D0C610C108E /* ecdsa_i15_bits.c */; };
+		BE509D40C6A6348D0196C065 /* ecdsa_i15_sign_asn1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6BA301C3E06D88706BE9C0 /* ecdsa_i15_sign_asn1.c */; };
+		BEB864BA155A65A928D10214 /* ecdsa_i15_sign_raw.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB02BC011A86B30504C536D /* ecdsa_i15_sign_raw.c */; };
+		BE3801955872A8093C332A1B /* ecdsa_i15_vrfy_asn1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2C48DA96762019E6FB8FF8 /* ecdsa_i15_vrfy_asn1.c */; };
+		BE983364BC707D75F9C2DE8E /* ecdsa_i15_vrfy_raw.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0F8AF2142CD2E6C4B63E38 /* ecdsa_i15_vrfy_raw.c */; };
+		BE2460EFD5AF2C097F0040DF /* ecdsa_i31_bits.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC6C24CC74092B2DEB3848B /* ecdsa_i31_bits.c */; };
+		BED54D86C1A2F8DD83B80F3A /* ecdsa_i31_sign_asn1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE942C03D5CE64BF7CDCC958 /* ecdsa_i31_sign_asn1.c */; };
+		BE1E8C45C2A12CE66C6FC91F /* ecdsa_i31_sign_raw.c in Sources */ = {isa = PBXBuildFile; fileRef = BE71E30F9860210A88D950CA /* ecdsa_i31_sign_raw.c */; };
+		BE3D37A83F277A8FF17411C2 /* ecdsa_i31_vrfy_asn1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE25FFAE65897771A0DF3718 /* ecdsa_i31_vrfy_asn1.c */; };
+		BE017B2672A2ADD26F5F150A /* ecdsa_i31_vrfy_raw.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0C728FC50FF1723ACA564D /* ecdsa_i31_vrfy_raw.c */; };
+		BE624FA577A9726D2CE96B2D /* ecdsa_rta.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC6DD3F3112934D9B9DE67A /* ecdsa_rta.c */; };
+		BE05EBBEEF6D2EAAB93A7866 /* enc16be.c in Sources */ = {isa = PBXBuildFile; fileRef = BE89320A95A3DA35AFD66A47 /* enc16be.c */; };
+		BE85C8AD564BA8E717898DC9 /* enc16le.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA7C91BA19A53458A17F419 /* enc16le.c */; };
+		BEDF86D3A517204E6889BFB9 /* enc32be.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6EA44C8EE6BD36729A370E /* enc32be.c */; };
+		BE6B06E551E4FEF80B7E5CD9 /* enc32le.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA83D4D5BA100C439780963 /* enc32le.c */; };
+		BE640731585C3FE1E2BF2B27 /* enc64be.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8D359DCF0CBE631B93D286 /* enc64be.c */; };
+		BEC7FE8B6DB12B9DB0059233 /* enc64le.c in Sources */ = {isa = PBXBuildFile; fileRef = BEBE7C2839868C92E06F053A /* enc64le.c */; };
+		BEF68634061AD90D5E21F526 /* encode_ec_pk8der.c in Sources */ = {isa = PBXBuildFile; fileRef = BE96396A84F83C918255FCC0 /* encode_ec_pk8der.c */; };
+		BE423EE040DB2F82F890C715 /* encode_ec_rawder.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF1049973F4A59841831710 /* encode_ec_rawder.c */; };
+		BE4F3642FD9D3135B46C8A94 /* encode_rsa_pk8der.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF075DB29E8B09995D55416 /* encode_rsa_pk8der.c */; };
+		BE95177F8247FA3045A30539 /* encode_rsa_rawder.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFC3A5F56282C15B4C19769 /* encode_rsa_rawder.c */; };
+		BE481A50FC946CD077DBC4B9 /* gcm.c in Sources */ = {isa = PBXBuildFile; fileRef = BE11B45F7FF903CFE6BAB943 /* gcm.c */; };
+		BEF24BD1FAFDB0D0CDF06D33 /* ghash_ctmul.c in Sources */ = {isa = PBXBuildFile; fileRef = BE605B4B16AF65BABCC59614 /* ghash_ctmul.c */; };
+		BE2EF1B6BB3C9B9ED2DE85B3 /* ghash_ctmul32.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3F33FD7723317C45EA1EB5 /* ghash_ctmul32.c */; };
+		BE08F2EB927EC079B29F8EC7 /* ghash_ctmul64.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE22FB79C211DC691E30529 /* ghash_ctmul64.c */; };
+		BE9DC38A3B8C0953DDEF952F /* ghash_pclmul.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE72B6C6C55D6A99FCE323D /* ghash_pclmul.c */; };
+		BE192889D24ADCB9D202C5C8 /* ghash_pwr8.c in Sources */ = {isa = PBXBuildFile; fileRef = BE260EF0DA9386A3AD37FC64 /* ghash_pwr8.c */; };
+		BE56B101B90AD336C089AC03 /* hkdf.c in Sources */ = {isa = PBXBuildFile; fileRef = BE375505D185D60305C30FCE /* hkdf.c */; };
+		BE060C933AA5C8FCDCD42C1D /* hmac.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5335B7D98D9FF8F035ADEB /* hmac.c */; };
+		BEB9238447BD76083E105792 /* hmac_ct.c in Sources */ = {isa = PBXBuildFile; fileRef = BE24836D12F1811C341EC930 /* hmac_ct.c */; };
+		BE6C18B00AFCBF42433357D5 /* hmac_drbg.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF86405D92F46B93758CF9A /* hmac_drbg.c */; };
+		BEA7088BEA6C8D565FBBE067 /* i15_add.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6F9299C39D7ED27C37E27F /* i15_add.c */; };
+		BEF2851C05A44740338E6C88 /* i15_bitlen.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8411EDA47836C0057980A6 /* i15_bitlen.c */; };
+		BEA537E3BE5B0763223DE19A /* i15_decmod.c in Sources */ = {isa = PBXBuildFile; fileRef = BE30ECFC66AC0D13696B2069 /* i15_decmod.c */; };
+		BE4539ECB7E94927E3A30F6E /* i15_decode.c in Sources */ = {isa = PBXBuildFile; fileRef = BE439C9FA009BE89E54983B1 /* i15_decode.c */; };
+		BE26BED5FB4D8EAE1EFBA37E /* i15_decred.c in Sources */ = {isa = PBXBuildFile; fileRef = BE1276A88C8D943EEBE242FF /* i15_decred.c */; };
+		BEB5F636F216AC7DD32E93FE /* i15_encode.c in Sources */ = {isa = PBXBuildFile; fileRef = BE51D624AD121691E906A105 /* i15_encode.c */; };
+		BE1E0902A3972255405C91DB /* i15_fmont.c in Sources */ = {isa = PBXBuildFile; fileRef = BED354642416100B82DFE75A /* i15_fmont.c */; };
+		BE5F17135A8FC542075F62B8 /* i15_iszero.c in Sources */ = {isa = PBXBuildFile; fileRef = BE127DC0D7913EFCD55CCEE7 /* i15_iszero.c */; };
+		BE3A60BA3F11AF3EEC6CE7F1 /* i15_moddiv.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5CDF00A342FBB8D6F30733 /* i15_moddiv.c */; };
+		BEB5439775C22D4331D4F0EE /* i15_modpow.c in Sources */ = {isa = PBXBuildFile; fileRef = BE413C5CA9C618ED2E02F771 /* i15_modpow.c */; };
+		BE8A90C4DE1DFF4381203318 /* i15_modpow2.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC4F193E37F875ADFCCB784 /* i15_modpow2.c */; };
+		BE63E4C4044B0DC7C34D8FF3 /* i15_montmul.c in Sources */ = {isa = PBXBuildFile; fileRef = BE80C6FADD9B0C5C7E80F560 /* i15_montmul.c */; };
+		BE69AE1A9D00D9FF29C79D02 /* i15_mulacc.c in Sources */ = {isa = PBXBuildFile; fileRef = BED862C7FB4DF2E62D43B902 /* i15_mulacc.c */; };
+		BEEAA08BE2FA8FFB6248CCB0 /* i15_muladd.c in Sources */ = {isa = PBXBuildFile; fileRef = BE74035C83CF65FD4BE7EF27 /* i15_muladd.c */; };
+		BEF3BA4CE7C01A697E561DCD /* i15_ninv15.c in Sources */ = {isa = PBXBuildFile; fileRef = BE675233E91E1806B52FB3A7 /* i15_ninv15.c */; };
+		BE2CDC9E776237ACF1E49C64 /* i15_reduce.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3D5396CCA4F628D19E8C2F /* i15_reduce.c */; };
+		BE8A4F41F4A67A86F2CCB518 /* i15_rshift.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC3FC3BC13B6C7A330129AB /* i15_rshift.c */; };
+		BE01D55379DFB2889AF0D817 /* i15_sub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE10F53A24F222902CA58D72 /* i15_sub.c */; };
+		BEDE178348E50C9E7B7A2A8A /* i15_tmont.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC98ADAAF769D610CFC911A /* i15_tmont.c */; };
+		BEC37B5D6FD3A87EA9E41AC6 /* i31_add.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6E5515278AB5994CA65372 /* i31_add.c */; };
+		BE8241E78E7D3C9BC5DABB68 /* i31_bitlen.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE57EA6FEF906D40D9C24E5 /* i31_bitlen.c */; };
+		BE844D24E79B28A983A5A79F /* i31_decmod.c in Sources */ = {isa = PBXBuildFile; fileRef = BE54341E1ACDF76AB2593D2E /* i31_decmod.c */; };
+		BEC18DB48DE868CF59D6677A /* i31_decode.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0B20380A8A75CCA8F87138 /* i31_decode.c */; };
+		BE30F30456ACF1AF136C5A60 /* i31_decred.c in Sources */ = {isa = PBXBuildFile; fileRef = BE42B679854049430D757E92 /* i31_decred.c */; };
+		BE5AD98CCCC25C5CF4FD94FB /* i31_encode.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4E1929CF6EB494F98DB9D8 /* i31_encode.c */; };
+		BE3198A7014C80915CB6AD7F /* i31_fmont.c in Sources */ = {isa = PBXBuildFile; fileRef = BECAC51113A9485BFD5837A5 /* i31_fmont.c */; };
+		BE5A5B2399865AEF90C14611 /* i31_iszero.c in Sources */ = {isa = PBXBuildFile; fileRef = BE69B1DCA1D2CEFC08D235A1 /* i31_iszero.c */; };
+		BE31168DC4F1FFA71EFAD639 /* i31_moddiv.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFDFA60E9EB7EFC568A8AC7 /* i31_moddiv.c */; };
+		BE84725B4CD46D5C331C92B9 /* i31_modpow.c in Sources */ = {isa = PBXBuildFile; fileRef = BED1A26DC6A303E6B6CBD943 /* i31_modpow.c */; };
+		BEA12BA1209D4C3625CA42DB /* i31_modpow2.c in Sources */ = {isa = PBXBuildFile; fileRef = BECC664AF1E2FB54847BC0BD /* i31_modpow2.c */; };
+		BEEEAB8D519716DAFA8ED727 /* i31_montmul.c in Sources */ = {isa = PBXBuildFile; fileRef = BE09AFE533D5065F0B208248 /* i31_montmul.c */; };
+		BEF2979CAF780632264D96C3 /* i31_mulacc.c in Sources */ = {isa = PBXBuildFile; fileRef = BED6E8061B34B812E762AD11 /* i31_mulacc.c */; };
+		BE955F8FCB9BA29D2F56003E /* i31_muladd.c in Sources */ = {isa = PBXBuildFile; fileRef = BE12EF7B9EBF8A58838043C5 /* i31_muladd.c */; };
+		BED28AD167C822D436102A3C /* i31_ninv31.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8EE0CA0881E64027EDDAAF /* i31_ninv31.c */; };
+		BE6E4EBE9645DFCF408C8943 /* i31_reduce.c in Sources */ = {isa = PBXBuildFile; fileRef = BE87A57142B234CDFCEB3042 /* i31_reduce.c */; };
+		BE62554F1B85CAF7BB05F863 /* i31_rshift.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB3240F6A19952F27EE6006 /* i31_rshift.c */; };
+		BE861A357B287520CB73F5D1 /* i31_sub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE53961212D58C0C185F8ECB /* i31_sub.c */; };
+		BE87E462A0BDEA030A39871F /* i31_tmont.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5B8AF3341B35EB50B52B11 /* i31_tmont.c */; };
+		BE049C81A2247463FB53189C /* i32_add.c in Sources */ = {isa = PBXBuildFile; fileRef = BED83568920FB3C51E00BE6D /* i32_add.c */; };
+		BEA01A091E27AA5C86DACE19 /* i32_bitlen.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9FDBDE2977AD156344FF0F /* i32_bitlen.c */; };
+		BEE6F430F0409CAA68A3DB04 /* i32_decmod.c in Sources */ = {isa = PBXBuildFile; fileRef = BE765799F8B7A1537E87FC11 /* i32_decmod.c */; };
+		BEA938351DC88B2F78C48007 /* i32_decode.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE779612BE31CFEA3743199 /* i32_decode.c */; };
+		BED2A5932F40B6C31DC13C2C /* i32_decred.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB28EE78CA485F958472132 /* i32_decred.c */; };
+		BE3EAFFE911423BA59CA7C51 /* i32_div32.c in Sources */ = {isa = PBXBuildFile; fileRef = BE757DBDD51E245679C53DE8 /* i32_div32.c */; };
+		BEAB812D4EFB3FB7EABD2E25 /* i32_encode.c in Sources */ = {isa = PBXBuildFile; fileRef = BE793A3356C524F3D343F9F3 /* i32_encode.c */; };
+		BEA976B7E59EAE63124F3A99 /* i32_fmont.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC2B7D01BF692F03179FF1E /* i32_fmont.c */; };
+		BE20E42C734317C178A54373 /* i32_iszero.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA73930E701CF9D724A635A /* i32_iszero.c */; };
+		BE0A4AE71B617B6785A03278 /* i32_modpow.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB811CDB44C94AF343186E6 /* i32_modpow.c */; };
+		BE8AC76A5DC07477A3DE065B /* i32_montmul.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6F7FC773000650F95733E1 /* i32_montmul.c */; };
+		BE92A02326E21EF674797D88 /* i32_mulacc.c in Sources */ = {isa = PBXBuildFile; fileRef = BECA22B3D48663FF45BFA0B6 /* i32_mulacc.c */; };
+		BE2AEB7A2AC9DC714EEA49BC /* i32_muladd.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0C2407D92F3C508CF7A5C4 /* i32_muladd.c */; };
+		BE8D9AC87CAB0358DF390825 /* i32_ninv32.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5E9D2DE2AB6BE491AAFB31 /* i32_ninv32.c */; };
+		BEBD41E69FD2A38B1768FC10 /* i32_reduce.c in Sources */ = {isa = PBXBuildFile; fileRef = BE145BBF219C391ABDBAAAAE /* i32_reduce.c */; };
+		BE56F060DAE0BF789AD03C6A /* i32_sub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE38C0D0A444F3FFC0D70CA0 /* i32_sub.c */; };
+		BEC2011523974AFE656C7EF9 /* i32_tmont.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB9F0002611E64AC1F33953 /* i32_tmont.c */; };
+		BE0FC92F19E57177950739A2 /* i62_modpow2.c in Sources */ = {isa = PBXBuildFile; fileRef = BE18E5AC55DC0E91431ED062 /* i62_modpow2.c */; };
+		BEBBA1BF29EB663D5F7D2A75 /* md5.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA6A27C53B8A9D1374A50ED /* md5.c */; };
+		BE034668CDFBA18CD2A2D139 /* md5sha1.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB480D42069FBA0D0ACBB5C /* md5sha1.c */; };
+		BE041CEF1B477B1F838F0CB6 /* mgf1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3F319CE31A8B5C9FB13514 /* mgf1.c */; };
+		BE3308DEB86729BA71285CB4 /* multihash.c in Sources */ = {isa = PBXBuildFile; fileRef = BE41917A67C951FC0C617E1C /* multihash.c */; };
+		BE5BDE3BFC0BF91C2C07B786 /* pemdec.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF3FFBBB71495A148E89013 /* pemdec.c */; };
+		BE6650946DDD7C90FB6D202E /* pemenc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE526D8E1C8405908ED35F2F /* pemenc.c */; };
+		BE8782EEED3D1BE89EA8E1FC /* poly1305_ctmul.c in Sources */ = {isa = PBXBuildFile; fileRef = BE67DAF290E29D6CA4616DF3 /* poly1305_ctmul.c */; };
+		BE8A989169BC15DCD56BAFD2 /* poly1305_ctmul32.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7F7FE12D413471FF8B1A98 /* poly1305_ctmul32.c */; };
+		BE359F354C52C09ACB27AC51 /* poly1305_ctmulq.c in Sources */ = {isa = PBXBuildFile; fileRef = BECC461D9DA5A7FF714A20FD /* poly1305_ctmulq.c */; };
+		BE3CD2DAC9F12E48141CC63A /* poly1305_i15.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE351C38A0FE6A7143BD734 /* poly1305_i15.c */; };
+		BE6DD2F5E8F397D123FFB725 /* prf.c in Sources */ = {isa = PBXBuildFile; fileRef = BE630EA5A0743A11F6FB0737 /* prf.c */; };
+		BE06A06C8CFF8C1252E12E61 /* prf_md5sha1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE69CF1B8C8AAB846F14866A /* prf_md5sha1.c */; };
+		BE397C05B40B78FE463533BE /* prf_sha256.c in Sources */ = {isa = PBXBuildFile; fileRef = BE136822750A380DC6FDA5E0 /* prf_sha256.c */; };
+		BE11504D3F1B9A7EC4C20BAC /* prf_sha384.c in Sources */ = {isa = PBXBuildFile; fileRef = BE96F20EF6876666A875C37D /* prf_sha384.c */; };
+		BEA59AF5712488F4B3A5A1CE /* rsa_default_keygen.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC209A49A3E2900E1E95EA9 /* rsa_default_keygen.c */; };
+		BEF624D512C9436F546633C9 /* rsa_default_modulus.c in Sources */ = {isa = PBXBuildFile; fileRef = BE282A3D7579E5B6C3D25861 /* rsa_default_modulus.c */; };
+		BE0FFD88BC41D8B3F99A9005 /* rsa_default_oaep_decrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7FBBFAF4E946E636F7220B /* rsa_default_oaep_decrypt.c */; };
+		BEB0A8EE135CB29DCEAC05B7 /* rsa_default_oaep_encrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9DDA75E8560F099DE75146 /* rsa_default_oaep_encrypt.c */; };
+		BE9DE62401F8E1EC39F12DF2 /* rsa_default_pkcs1_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5F26568F0E0E1D68E2F4B2 /* rsa_default_pkcs1_sign.c */; };
+		BEBBCAA57118B01A5CEB55EB /* rsa_default_pkcs1_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE484C319E86D56D99E22A35 /* rsa_default_pkcs1_vrfy.c */; };
+		BE6135E86366A0DE5C0A9745 /* rsa_default_priv.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5411A85A5DA4B562B3987E /* rsa_default_priv.c */; };
+		BE370D3279A6AA65F649B081 /* rsa_default_privexp.c in Sources */ = {isa = PBXBuildFile; fileRef = BEEC4C25279271760A23F2A9 /* rsa_default_privexp.c */; };
+		BE446C37EE7C6CDA329C11E6 /* rsa_default_pss_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BED7D2AE7A90E3E2D0EFD9CA /* rsa_default_pss_sign.c */; };
+		BE0CCEFA45147D98534CC4A9 /* rsa_default_pss_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BECECA8A9CF0BA1EED700D22 /* rsa_default_pss_vrfy.c */; };
+		BE07E11C7D637B558A63A4FC /* rsa_default_pub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE62948551B31454E4E41AC5 /* rsa_default_pub.c */; };
+		BE994DF34240EEAB9D66762E /* rsa_default_pubexp.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2D3FB3A00CC8B209FA1E2A /* rsa_default_pubexp.c */; };
+		BE0A720E3ABFCC476C72E2DC /* rsa_i15_keygen.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB0B239BA7837354F89CF3A /* rsa_i15_keygen.c */; };
+		BE604ED0429932DCEF1DE79F /* rsa_i15_modulus.c in Sources */ = {isa = PBXBuildFile; fileRef = BEFC6BFCC692F68A82D4B941 /* rsa_i15_modulus.c */; };
+		BE834A8A9373482E4FFFA442 /* rsa_i15_oaep_decrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BEAE7872F91817614BA24288 /* rsa_i15_oaep_decrypt.c */; };
+		BE6EC7A5053217DA015C7A06 /* rsa_i15_oaep_encrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE118F2379773F9000BBDBC4 /* rsa_i15_oaep_encrypt.c */; };
+		BE87E9A064BE4470D0F5AC49 /* rsa_i15_pkcs1_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA0D773813AC8E846D2E1A1 /* rsa_i15_pkcs1_sign.c */; };
+		BE62931D93CE5DF493E75850 /* rsa_i15_pkcs1_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE1B47352E17B15B3783A8FD /* rsa_i15_pkcs1_vrfy.c */; };
+		BE9133509AAEC514C302E5EC /* rsa_i15_priv.c in Sources */ = {isa = PBXBuildFile; fileRef = BE411C47CF4B8873D710E064 /* rsa_i15_priv.c */; };
+		BE1F66DA7AEA95A7AF7BA4AD /* rsa_i15_privexp.c in Sources */ = {isa = PBXBuildFile; fileRef = BE26E9E62B27C6DC2EF00DDE /* rsa_i15_privexp.c */; };
+		BE24510341DAA9BE1EF3A43C /* rsa_i15_pss_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BE6C4710D42C5BE30E0A0BA9 /* rsa_i15_pss_sign.c */; };
+		BEDDAA3F0DC51F87F06A7F4A /* rsa_i15_pss_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE67B97F9D81F2D3FCBF236B /* rsa_i15_pss_vrfy.c */; };
+		BEFCBE59F6609068E6EEAC70 /* rsa_i15_pub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE997F517687A3AA3899FB69 /* rsa_i15_pub.c */; };
+		BE6E353B243F1B92D5EA4982 /* rsa_i15_pubexp.c in Sources */ = {isa = PBXBuildFile; fileRef = BE058F24A9196F8C2939DCB0 /* rsa_i15_pubexp.c */; };
+		BE19A58E145A12E115AFF1AF /* rsa_i31_keygen.c in Sources */ = {isa = PBXBuildFile; fileRef = BE11A8E59C3AE1E13900AD83 /* rsa_i31_keygen.c */; };
+		BE830AEE3F233E213FEFAF86 /* rsa_i31_keygen_inner.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3EAC483CBB8E217F611B7E /* rsa_i31_keygen_inner.c */; };
+		BE1F99A6D221CC42542887D4 /* rsa_i31_modulus.c in Sources */ = {isa = PBXBuildFile; fileRef = BE10EC5185405D51559C2281 /* rsa_i31_modulus.c */; };
+		BE56BD607CE0E4EC8F411EDB /* rsa_i31_oaep_decrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE015B02D53A46FEBDBBF969 /* rsa_i31_oaep_decrypt.c */; };
+		BE3E501138389D629C93D043 /* rsa_i31_oaep_encrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB21A8D29348EBEC9CB4812 /* rsa_i31_oaep_encrypt.c */; };
+		BEF07A20D7776BB6A1E76680 /* rsa_i31_pkcs1_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BEBB7D5E580EF4EC22A7F4D2 /* rsa_i31_pkcs1_sign.c */; };
+		BE132AD38DBCA44DE6E85D08 /* rsa_i31_pkcs1_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0C3BC760B6AFEC235CA789 /* rsa_i31_pkcs1_vrfy.c */; };
+		BEDFC595AABFCDCD317F75AC /* rsa_i31_priv.c in Sources */ = {isa = PBXBuildFile; fileRef = BE940F37218A9BB2101F9480 /* rsa_i31_priv.c */; };
+		BEE159C58E2E6AD1DC6C7BBD /* rsa_i31_privexp.c in Sources */ = {isa = PBXBuildFile; fileRef = BE33FB9CE81951B01C66DBF6 /* rsa_i31_privexp.c */; };
+		BED5030229F4F70ED7298CB4 /* rsa_i31_pss_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BEB81F17731EA1BE53E54B11 /* rsa_i31_pss_sign.c */; };
+		BE08101A207C4B41FB8AED46 /* rsa_i31_pss_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC397BA2AC9F2843E015C4D /* rsa_i31_pss_vrfy.c */; };
+		BE754C9A710739795630E373 /* rsa_i31_pub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE1B2E1407B80FCD8F8DEBDC /* rsa_i31_pub.c */; };
+		BE8A8D79ECCD5D9A055D0CB8 /* rsa_i31_pubexp.c in Sources */ = {isa = PBXBuildFile; fileRef = BE869F19A43B1F734D6DCEAE /* rsa_i31_pubexp.c */; };
+		BE6FAB643E93FCF6DA5B979D /* rsa_i32_oaep_decrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA819C17411EE1C9FC7F9B2 /* rsa_i32_oaep_decrypt.c */; };
+		BED2986A8B9F3C92F9A80FD5 /* rsa_i32_oaep_encrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9CCA39CDFF24DE09FA5F89 /* rsa_i32_oaep_encrypt.c */; };
+		BE37946B7E76A3C14CB2BBC0 /* rsa_i32_pkcs1_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0BA35B59D52B3FE8DD5668 /* rsa_i32_pkcs1_sign.c */; };
+		BE40A34C79C1A7F0AA6E506F /* rsa_i32_pkcs1_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE843B9565BCB5868FBDD9B7 /* rsa_i32_pkcs1_vrfy.c */; };
+		BE59BA776A992B3F0406F2DD /* rsa_i32_priv.c in Sources */ = {isa = PBXBuildFile; fileRef = BE53A3E8E6FE839F8DADCD1B /* rsa_i32_priv.c */; };
+		BECDC0CFC768849F2B5F1B53 /* rsa_i32_pss_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BE042691C27F2048C8680CF9 /* rsa_i32_pss_sign.c */; };
+		BEB4F2CAFA1302B4A14957C1 /* rsa_i32_pss_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC101F92150B08933230096 /* rsa_i32_pss_vrfy.c */; };
+		BEFE72C36D838B7A67827844 /* rsa_i32_pub.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE902197FFF0641BFA75F33 /* rsa_i32_pub.c */; };
+		BE736C4F6C2B031C870CA128 /* rsa_i62_keygen.c in Sources */ = {isa = PBXBuildFile; fileRef = BEEFC65F58120D95DF9185D4 /* rsa_i62_keygen.c */; };
+		BE3089BD1E9379909E445384 /* rsa_i62_oaep_decrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3805ADF4DD65FEB44D6832 /* rsa_i62_oaep_decrypt.c */; };
+		BE7BE168CA068212B8D03B9E /* rsa_i62_oaep_encrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BEDE2EBDCD0885481D00099B /* rsa_i62_oaep_encrypt.c */; };
+		BEABBD74AD07B3B644EEB820 /* rsa_i62_pkcs1_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC42186745E9AECCDCA5D3E /* rsa_i62_pkcs1_sign.c */; };
+		BE352653BB269D8CEA82C98A /* rsa_i62_pkcs1_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE68C08C134935FC03AC445D /* rsa_i62_pkcs1_vrfy.c */; };
+		BE2FFF467F2AABC78E65B5D7 /* rsa_i62_priv.c in Sources */ = {isa = PBXBuildFile; fileRef = BE867D961E6E687C6BB1FB03 /* rsa_i62_priv.c */; };
+		BECE421D9F4C1646B7233AE5 /* rsa_i62_pss_sign.c in Sources */ = {isa = PBXBuildFile; fileRef = BE41B813A3089AD3A2FF41E1 /* rsa_i62_pss_sign.c */; };
+		BEC4218C70C759247CE48DC1 /* rsa_i62_pss_vrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE07153F85413749833EA170 /* rsa_i62_pss_vrfy.c */; };
+		BE71F986D8A0B12A76AEE394 /* rsa_i62_pub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2D24F6E6378616CB4E18FF /* rsa_i62_pub.c */; };
+		BE3C1D3B07D582B220CF6E30 /* rsa_oaep_pad.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7B1C893C8D4D32FB854649 /* rsa_oaep_pad.c */; };
+		BE983E3522D4FD074DD839A3 /* rsa_oaep_unpad.c in Sources */ = {isa = PBXBuildFile; fileRef = BE36EFC1454A9FB5FCA8AE4C /* rsa_oaep_unpad.c */; };
+		BE4F26CFC5C3888D1209EA29 /* rsa_pkcs1_sig_pad.c in Sources */ = {isa = PBXBuildFile; fileRef = BE634A2959328ABCAE0F6909 /* rsa_pkcs1_sig_pad.c */; };
+		BE5D14024F5F57699DDB435E /* rsa_pkcs1_sig_unpad.c in Sources */ = {isa = PBXBuildFile; fileRef = BE05732F66F235C0FE1A3E33 /* rsa_pkcs1_sig_unpad.c */; };
+		BE747248B299C82F66D0B1C3 /* rsa_pss_sig_pad.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8E54FD528CBF09D01BD236 /* rsa_pss_sig_pad.c */; };
+		BEF2B637C8610D754070AFD0 /* rsa_pss_sig_unpad.c in Sources */ = {isa = PBXBuildFile; fileRef = BE31073A8F92DDB8A993BF3C /* rsa_pss_sig_unpad.c */; };
+		BE503C71B7607C6D8452BE97 /* rsa_ssl_decrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5600FDC50E9ACDCB20AE26 /* rsa_ssl_decrypt.c */; };
+		BEB872260B1912E32EB747A8 /* settings.c in Sources */ = {isa = PBXBuildFile; fileRef = BED3A97F55C8ED717EF7FFC0 /* settings.c */; };
+		BED974720B539B3BE41EF9E9 /* sha1.c in Sources */ = {isa = PBXBuildFile; fileRef = BE43D9D449E0B439332A02BC /* sha1.c */; };
+		BE412A77E00434A73D940F05 /* sha2big.c in Sources */ = {isa = PBXBuildFile; fileRef = BE1144E3F4FED74D66898515 /* sha2big.c */; };
+		BE6DA3731A1ECF79A4CBD74D /* sha2small.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA2C47E90F29DA36DBD3907 /* sha2small.c */; };
+		BE7EF67339952243BFB8BA26 /* shake.c in Sources */ = {isa = PBXBuildFile; fileRef = BE13D42ED91E6D1B305C7F15 /* shake.c */; };
+		BECA2F1D45C8C9B00B8DB4B2 /* skey_decoder.c in Sources */ = {isa = PBXBuildFile; fileRef = BE34B977ECEE75ACC2213E57 /* skey_decoder.c */; };
+		BEDB5B7FD007B3466986B6D0 /* ssl_ccert_single_ec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7FF4DA22CD9082BC2D8CAC /* ssl_ccert_single_ec.c */; };
+		BE17ACF41981C2E89DF3FE51 /* ssl_ccert_single_rsa.c in Sources */ = {isa = PBXBuildFile; fileRef = BE98ACCB7A5A0FA71001262F /* ssl_ccert_single_rsa.c */; };
+		BEC3D07F4B2E7D248031014D /* ssl_client.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7D6FFADE3D07478D1820A6 /* ssl_client.c */; };
+		BE55100669446A2B236F6210 /* ssl_client_default_rsapub.c in Sources */ = {isa = PBXBuildFile; fileRef = BE51C429CBC3EBE3493A4103 /* ssl_client_default_rsapub.c */; };
+		BECFFE3D1EFBCAC107633B09 /* ssl_client_full.c in Sources */ = {isa = PBXBuildFile; fileRef = BECDFA73B361205A4F847F7F /* ssl_client_full.c */; };
+		BE9E450187324253CEBC0B9A /* ssl_engine.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC03454D1B3CE02EC93CEDA /* ssl_engine.c */; };
+		BE4C87211829DAF570B17352 /* ssl_engine_default_aescbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE89D762DF9392A16E3FE694 /* ssl_engine_default_aescbc.c */; };
+		BECC76CD3E7C72D8832E664C /* ssl_engine_default_aesccm.c in Sources */ = {isa = PBXBuildFile; fileRef = BE20F8643B67010D74ED2388 /* ssl_engine_default_aesccm.c */; };
+		BEB02810A3C4B6B98BBEBFA2 /* ssl_engine_default_aesgcm.c in Sources */ = {isa = PBXBuildFile; fileRef = BE142C3E0A9E68A5F6B31F37 /* ssl_engine_default_aesgcm.c */; };
+		BEF1FC592022D69EC46CCF62 /* ssl_engine_default_chapol.c in Sources */ = {isa = PBXBuildFile; fileRef = BE31100D4183B948C1F3B642 /* ssl_engine_default_chapol.c */; };
+		BE3D2CAEC82141B9FFCFA99C /* ssl_engine_default_descbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE21FBF736F31312B752597D /* ssl_engine_default_descbc.c */; };
+		BE9D6C9BDFD6ED8C2CA275ED /* ssl_engine_default_ec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE290024AC6FAC27DD7E9704 /* ssl_engine_default_ec.c */; };
+		BEF69832D3CEC6BFEAAC7F87 /* ssl_engine_default_ecdsa.c in Sources */ = {isa = PBXBuildFile; fileRef = BE3437D6CC0FDB1F1199E57A /* ssl_engine_default_ecdsa.c */; };
+		BE5D8F945663DA293EE62068 /* ssl_engine_default_rsavrfy.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9997E6674F257F10D409E4 /* ssl_engine_default_rsavrfy.c */; };
+		BE57CEFFBDF4E5A66F74640E /* ssl_hashes.c in Sources */ = {isa = PBXBuildFile; fileRef = BE7E4453AC2D4395208DFC8A /* ssl_hashes.c */; };
+		BECF3A189B10148EDFA83B54 /* ssl_hs_client.c in Sources */ = {isa = PBXBuildFile; fileRef = BE79AB1E2943B4C37D78CCDD /* ssl_hs_client.c */; };
+		BEA728E04F22B8C57625213B /* ssl_hs_server.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC9F2AD81E864C1943EBF1D /* ssl_hs_server.c */; };
+		BE4F7852CA9788844CA849F1 /* ssl_io.c in Sources */ = {isa = PBXBuildFile; fileRef = BE688AE23B0A309B79766C72 /* ssl_io.c */; };
+		BEE56C8B865630CA4EEE77C3 /* ssl_keyexport.c in Sources */ = {isa = PBXBuildFile; fileRef = BE89BCC6FADFDDBE4C5FD8D8 /* ssl_keyexport.c */; };
+		BEBC0D4D7B27D44E9DFEE4FF /* ssl_lru.c in Sources */ = {isa = PBXBuildFile; fileRef = BEF3B50832ADCD3DD2FC830C /* ssl_lru.c */; };
+		BEA573D940E429F3C10A0183 /* ssl_rec_cbc.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9040824E0413A4E0D4F0C0 /* ssl_rec_cbc.c */; };
+		BE272260CC8B08142C80DB1E /* ssl_rec_ccm.c in Sources */ = {isa = PBXBuildFile; fileRef = BE5DA1335B888123A2664CE9 /* ssl_rec_ccm.c */; };
+		BE50587A4CD30FC5F6F76460 /* ssl_rec_chapol.c in Sources */ = {isa = PBXBuildFile; fileRef = BE44CE130CB1DE77F3B4C7C4 /* ssl_rec_chapol.c */; };
+		BE7384B05F4C451E42902D40 /* ssl_rec_gcm.c in Sources */ = {isa = PBXBuildFile; fileRef = BE8914824766D3626E6CA938 /* ssl_rec_gcm.c */; };
+		BE1FB6168C7BA1A4910879A9 /* ssl_scert_single_ec.c in Sources */ = {isa = PBXBuildFile; fileRef = BE4083E70E46936BA8AC830A /* ssl_scert_single_ec.c */; };
+		BEFBC554D4B041B576A862D4 /* ssl_scert_single_rsa.c in Sources */ = {isa = PBXBuildFile; fileRef = BE613C87D941DE448BA2DB58 /* ssl_scert_single_rsa.c */; };
+		BED602645F03D26A40C81883 /* ssl_server.c in Sources */ = {isa = PBXBuildFile; fileRef = BE59D3E93128387B2D83485B /* ssl_server.c */; };
+		BEE0E25BBB01887D576C89C6 /* ssl_server_full_ec.c in Sources */ = {isa = PBXBuildFile; fileRef = BED824A7CAC98F79C72B057B /* ssl_server_full_ec.c */; };
+		BEBD4F9B87362E5990DDC262 /* ssl_server_full_rsa.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0691B6619092D3C3FD6D9C /* ssl_server_full_rsa.c */; };
+		BED55D2D04925FD8B9AB25D4 /* ssl_server_mine2c.c in Sources */ = {isa = PBXBuildFile; fileRef = BEEE6BCA0B95CF92B3E6BA71 /* ssl_server_mine2c.c */; };
+		BE9E36D70719526A96D16FC2 /* ssl_server_mine2g.c in Sources */ = {isa = PBXBuildFile; fileRef = BE9CAD564ED56BD5475A03F9 /* ssl_server_mine2g.c */; };
+		BE42321CB4BAB2A67502DBD7 /* ssl_server_minf2c.c in Sources */ = {isa = PBXBuildFile; fileRef = BE20F7BD6D585F460FB0FA3F /* ssl_server_minf2c.c */; };
+		BE664CEB8345AD2E88973EAC /* ssl_server_minf2g.c in Sources */ = {isa = PBXBuildFile; fileRef = BE0F7B994F66EDE83B032A6F /* ssl_server_minf2g.c */; };
+		BE74BAC067A6A5276C3E9893 /* ssl_server_minr2g.c in Sources */ = {isa = PBXBuildFile; fileRef = BEAE4539FBF02A42FD1A6CB3 /* ssl_server_minr2g.c */; };
+		BEAAFEB1E9B9EF0DA794B2C9 /* ssl_server_minu2g.c in Sources */ = {isa = PBXBuildFile; fileRef = BEC5415C6ACE25C979CDC638 /* ssl_server_minu2g.c */; };
+		BE363787E2DEAFFC5933EAFA /* ssl_server_minv2g.c in Sources */ = {isa = PBXBuildFile; fileRef = BE28B8A94809D288881CE3AF /* ssl_server_minv2g.c */; };
+		BED0FBFA7938443F7BF994D5 /* sysrng.c in Sources */ = {isa = PBXBuildFile; fileRef = BEA76E7450B87E9FE706AFC2 /* sysrng.c */; };
+		BEDEE5A9BFC23D5239FBFF57 /* x509_decoder.c in Sources */ = {isa = PBXBuildFile; fileRef = BE33BF8835DA277F87280646 /* x509_decoder.c */; };
+		BEEF17613D1237AADCE23679 /* x509_knownkey.c in Sources */ = {isa = PBXBuildFile; fileRef = BE85D5021FAC5C492DD7A946 /* x509_knownkey.c */; };
+		BE72E19C11304A60B34D545E /* x509_minimal.c in Sources */ = {isa = PBXBuildFile; fileRef = BE2FE6D67B9BCB4C5A219E48 /* x509_minimal.c */; };
+		BE0E0E1740A5343DE124925B /* x509_minimal_full.c in Sources */ = {isa = PBXBuildFile; fileRef = BEE87020909FCE8D4D276F11 /* x509_minimal_full.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -151,6 +448,321 @@
 		24CE8EBE2FFA8A8D004A4F69 /* LCSTheme.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSTheme.m; sourceTree = "<group>"; };
 		24CE8EC02FFA8A9A004A4F69 /* LCSHelpers.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSHelpers.h; sourceTree = "<group>"; };
 		24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSHelpers.m; sourceTree = "<group>"; };
+		BE02E507EF605EFCF66B52EE /* LCSHTTPS.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "LCSHTTPS.c"; path = "lichess-client-legacy/LCSHTTPS.c"; sourceTree = SOURCE_ROOT; };
+		BEE0A8AA1CD202EF39FF2BA1 /* LCSHTTPS.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSHTTPS.h"; path = "lichess-client-legacy/LCSHTTPS.h"; sourceTree = SOURCE_ROOT; };
+		BEE65C4960CDAA2E84B8DFA6 /* LCSTLSProtocol.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSTLSProtocol.m"; path = "lichess-client-legacy/LCSTLSProtocol.m"; sourceTree = SOURCE_ROOT; };
+		BEB8CD0A91C320E6A1E3A8F6 /* LCSTLSProtocol.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSTLSProtocol.h"; path = "lichess-client-legacy/LCSTLSProtocol.h"; sourceTree = SOURCE_ROOT; };
+		BEFC049005D38A043F014959 /* cacert.pem */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = "cacert.pem"; path = "lichess-client-legacy/cacert.pem"; sourceTree = SOURCE_ROOT; };
+		BE49591D0CCD84F0AEA0DCB0 /* aes_big_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_big_cbcdec.c"; path = "lichess-client-legacy/bearssl/aes_big_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BEB19BAAD847268373A1A935 /* aes_big_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_big_cbcenc.c"; path = "lichess-client-legacy/bearssl/aes_big_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BECA844ED9C375F4BA1121EC /* aes_big_ctr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_big_ctr.c"; path = "lichess-client-legacy/bearssl/aes_big_ctr.c"; sourceTree = SOURCE_ROOT; };
+		BE2ACF66FD7E618BAAF1FF68 /* aes_big_ctrcbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_big_ctrcbc.c"; path = "lichess-client-legacy/bearssl/aes_big_ctrcbc.c"; sourceTree = SOURCE_ROOT; };
+		BEFC8DCDE6AED2050150FFD3 /* aes_big_dec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_big_dec.c"; path = "lichess-client-legacy/bearssl/aes_big_dec.c"; sourceTree = SOURCE_ROOT; };
+		BEC92E24809B81562F93369D /* aes_big_enc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_big_enc.c"; path = "lichess-client-legacy/bearssl/aes_big_enc.c"; sourceTree = SOURCE_ROOT; };
+		BE9F037C64E7E427607564E1 /* aes_common.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_common.c"; path = "lichess-client-legacy/bearssl/aes_common.c"; sourceTree = SOURCE_ROOT; };
+		BEFC42F4D356222FB5549C6E /* aes_ct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct.c"; path = "lichess-client-legacy/bearssl/aes_ct.c"; sourceTree = SOURCE_ROOT; };
+		BED00BD6EEA62A6A9368196F /* aes_ct64.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64.c"; path = "lichess-client-legacy/bearssl/aes_ct64.c"; sourceTree = SOURCE_ROOT; };
+		BEF7F0FC0C5C7186699B391A /* aes_ct64_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64_cbcdec.c"; path = "lichess-client-legacy/bearssl/aes_ct64_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE4C4AB7AA3DDFF7CC078968 /* aes_ct64_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64_cbcenc.c"; path = "lichess-client-legacy/bearssl/aes_ct64_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BEB309EAE3B9EB3E49ED0EC9 /* aes_ct64_ctr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64_ctr.c"; path = "lichess-client-legacy/bearssl/aes_ct64_ctr.c"; sourceTree = SOURCE_ROOT; };
+		BE24FD4FF3FF865FFF6F4D28 /* aes_ct64_ctrcbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64_ctrcbc.c"; path = "lichess-client-legacy/bearssl/aes_ct64_ctrcbc.c"; sourceTree = SOURCE_ROOT; };
+		BE2BC87C5FD267599D08E512 /* aes_ct64_dec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64_dec.c"; path = "lichess-client-legacy/bearssl/aes_ct64_dec.c"; sourceTree = SOURCE_ROOT; };
+		BE451A39086B325087DBB915 /* aes_ct64_enc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct64_enc.c"; path = "lichess-client-legacy/bearssl/aes_ct64_enc.c"; sourceTree = SOURCE_ROOT; };
+		BE8D5FF8B6D97A9DDA197A6C /* aes_ct_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct_cbcdec.c"; path = "lichess-client-legacy/bearssl/aes_ct_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE388EB9F91025D5EFB716AD /* aes_ct_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct_cbcenc.c"; path = "lichess-client-legacy/bearssl/aes_ct_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BE8F01C5BCE4D73947EFE423 /* aes_ct_ctr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct_ctr.c"; path = "lichess-client-legacy/bearssl/aes_ct_ctr.c"; sourceTree = SOURCE_ROOT; };
+		BE86C599D3DEF4512B939E68 /* aes_ct_ctrcbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct_ctrcbc.c"; path = "lichess-client-legacy/bearssl/aes_ct_ctrcbc.c"; sourceTree = SOURCE_ROOT; };
+		BE3B78D9284EF39C65FF7D51 /* aes_ct_dec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct_dec.c"; path = "lichess-client-legacy/bearssl/aes_ct_dec.c"; sourceTree = SOURCE_ROOT; };
+		BE5321F122660D8F531B7EE4 /* aes_ct_enc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_ct_enc.c"; path = "lichess-client-legacy/bearssl/aes_ct_enc.c"; sourceTree = SOURCE_ROOT; };
+		BEFD82D9F9F116DEA81E0298 /* aes_pwr8.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_pwr8.c"; path = "lichess-client-legacy/bearssl/aes_pwr8.c"; sourceTree = SOURCE_ROOT; };
+		BEB27767BE76B210BC214200 /* aes_pwr8_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_pwr8_cbcdec.c"; path = "lichess-client-legacy/bearssl/aes_pwr8_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE47FB1A1807D169D9C7A295 /* aes_pwr8_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_pwr8_cbcenc.c"; path = "lichess-client-legacy/bearssl/aes_pwr8_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BECA7F92F1408D7438D53D55 /* aes_pwr8_ctr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_pwr8_ctr.c"; path = "lichess-client-legacy/bearssl/aes_pwr8_ctr.c"; sourceTree = SOURCE_ROOT; };
+		BEF8491ED12CB6B16D72150A /* aes_pwr8_ctrcbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_pwr8_ctrcbc.c"; path = "lichess-client-legacy/bearssl/aes_pwr8_ctrcbc.c"; sourceTree = SOURCE_ROOT; };
+		BE7ABB08C093A557937AE735 /* aes_small_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_small_cbcdec.c"; path = "lichess-client-legacy/bearssl/aes_small_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE75E41DE793225618AD098C /* aes_small_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_small_cbcenc.c"; path = "lichess-client-legacy/bearssl/aes_small_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BE65B340B37AF55D9CF775F4 /* aes_small_ctr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_small_ctr.c"; path = "lichess-client-legacy/bearssl/aes_small_ctr.c"; sourceTree = SOURCE_ROOT; };
+		BE34A2D79AEDCC1787423453 /* aes_small_ctrcbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_small_ctrcbc.c"; path = "lichess-client-legacy/bearssl/aes_small_ctrcbc.c"; sourceTree = SOURCE_ROOT; };
+		BE266CD8A53D8844D7B4EBEB /* aes_small_dec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_small_dec.c"; path = "lichess-client-legacy/bearssl/aes_small_dec.c"; sourceTree = SOURCE_ROOT; };
+		BE7B5927F9353BFDA6F503B3 /* aes_small_enc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_small_enc.c"; path = "lichess-client-legacy/bearssl/aes_small_enc.c"; sourceTree = SOURCE_ROOT; };
+		BEEC9950E92B26A3084684D0 /* aes_x86ni.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_x86ni.c"; path = "lichess-client-legacy/bearssl/aes_x86ni.c"; sourceTree = SOURCE_ROOT; };
+		BE4FDC09F5297C9367A88FB3 /* aes_x86ni_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_x86ni_cbcdec.c"; path = "lichess-client-legacy/bearssl/aes_x86ni_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE371A463061C836D3D1B409 /* aes_x86ni_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_x86ni_cbcenc.c"; path = "lichess-client-legacy/bearssl/aes_x86ni_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BE4EA84A93B7028C04647792 /* aes_x86ni_ctr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_x86ni_ctr.c"; path = "lichess-client-legacy/bearssl/aes_x86ni_ctr.c"; sourceTree = SOURCE_ROOT; };
+		BE85F9DEB7E58D8783175110 /* aes_x86ni_ctrcbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aes_x86ni_ctrcbc.c"; path = "lichess-client-legacy/bearssl/aes_x86ni_ctrcbc.c"; sourceTree = SOURCE_ROOT; };
+		BE0F717776AE24B4F28B0454 /* aesctr_drbg.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "aesctr_drbg.c"; path = "lichess-client-legacy/bearssl/aesctr_drbg.c"; sourceTree = SOURCE_ROOT; };
+		BE88DEB9947E065008759B78 /* asn1enc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "asn1enc.c"; path = "lichess-client-legacy/bearssl/asn1enc.c"; sourceTree = SOURCE_ROOT; };
+		BE40C92B609CDECEC6A9339F /* ccm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ccm.c"; path = "lichess-client-legacy/bearssl/ccm.c"; sourceTree = SOURCE_ROOT; };
+		BE2F474E92C02B7320B7F4E2 /* ccopy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ccopy.c"; path = "lichess-client-legacy/bearssl/ccopy.c"; sourceTree = SOURCE_ROOT; };
+		BE8E45838DEBD5E3456A6746 /* chacha20_ct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "chacha20_ct.c"; path = "lichess-client-legacy/bearssl/chacha20_ct.c"; sourceTree = SOURCE_ROOT; };
+		BE03484CDF1999C7D5CEF7DE /* chacha20_sse2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "chacha20_sse2.c"; path = "lichess-client-legacy/bearssl/chacha20_sse2.c"; sourceTree = SOURCE_ROOT; };
+		BE375E8516E0A65255C79DAD /* dec16be.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dec16be.c"; path = "lichess-client-legacy/bearssl/dec16be.c"; sourceTree = SOURCE_ROOT; };
+		BE7341947C1DA44FE800178E /* dec16le.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dec16le.c"; path = "lichess-client-legacy/bearssl/dec16le.c"; sourceTree = SOURCE_ROOT; };
+		BE09FC9AF6C9E57386BE9A41 /* dec32be.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dec32be.c"; path = "lichess-client-legacy/bearssl/dec32be.c"; sourceTree = SOURCE_ROOT; };
+		BE4CB4345C389EBB2C077897 /* dec32le.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dec32le.c"; path = "lichess-client-legacy/bearssl/dec32le.c"; sourceTree = SOURCE_ROOT; };
+		BE91F886D9C00792FA2B21FE /* dec64be.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dec64be.c"; path = "lichess-client-legacy/bearssl/dec64be.c"; sourceTree = SOURCE_ROOT; };
+		BE08E45E3577BE6D77D7AC4A /* dec64le.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dec64le.c"; path = "lichess-client-legacy/bearssl/dec64le.c"; sourceTree = SOURCE_ROOT; };
+		BE3585C86DD9C8C80BB19106 /* des_ct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_ct.c"; path = "lichess-client-legacy/bearssl/des_ct.c"; sourceTree = SOURCE_ROOT; };
+		BE03CD9BB2E17F4455E8AA36 /* des_ct_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_ct_cbcdec.c"; path = "lichess-client-legacy/bearssl/des_ct_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE4DD0280F0A6D0224934961 /* des_ct_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_ct_cbcenc.c"; path = "lichess-client-legacy/bearssl/des_ct_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BEEB934D75940255CB737710 /* des_support.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_support.c"; path = "lichess-client-legacy/bearssl/des_support.c"; sourceTree = SOURCE_ROOT; };
+		BE383954F7A5CC29A06B013D /* des_tab.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_tab.c"; path = "lichess-client-legacy/bearssl/des_tab.c"; sourceTree = SOURCE_ROOT; };
+		BEDFF4FFE69771EFA51E177A /* des_tab_cbcdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_tab_cbcdec.c"; path = "lichess-client-legacy/bearssl/des_tab_cbcdec.c"; sourceTree = SOURCE_ROOT; };
+		BE6F0DE5DDEFD7D3093FCBAB /* des_tab_cbcenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "des_tab_cbcenc.c"; path = "lichess-client-legacy/bearssl/des_tab_cbcenc.c"; sourceTree = SOURCE_ROOT; };
+		BEAA4DE158F70A9AC8222CDD /* dig_oid.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dig_oid.c"; path = "lichess-client-legacy/bearssl/dig_oid.c"; sourceTree = SOURCE_ROOT; };
+		BEB6DB9E7344280ABF2B91F2 /* dig_size.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "dig_size.c"; path = "lichess-client-legacy/bearssl/dig_size.c"; sourceTree = SOURCE_ROOT; };
+		BEC3C4F40CED24B19A02FBB5 /* eax.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "eax.c"; path = "lichess-client-legacy/bearssl/eax.c"; sourceTree = SOURCE_ROOT; };
+		BE3854FA806B356FD1CBBE2A /* ec_all_m15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_all_m15.c"; path = "lichess-client-legacy/bearssl/ec_all_m15.c"; sourceTree = SOURCE_ROOT; };
+		BE5470248EAE7A81370D0686 /* ec_all_m31.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_all_m31.c"; path = "lichess-client-legacy/bearssl/ec_all_m31.c"; sourceTree = SOURCE_ROOT; };
+		BE930F8DB478F5C99ED9C024 /* ec_c25519_i15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_c25519_i15.c"; path = "lichess-client-legacy/bearssl/ec_c25519_i15.c"; sourceTree = SOURCE_ROOT; };
+		BE22C32049C9C1625383E68A /* ec_c25519_i31.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_c25519_i31.c"; path = "lichess-client-legacy/bearssl/ec_c25519_i31.c"; sourceTree = SOURCE_ROOT; };
+		BED55D605562F76F1D86E2B1 /* ec_c25519_m15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_c25519_m15.c"; path = "lichess-client-legacy/bearssl/ec_c25519_m15.c"; sourceTree = SOURCE_ROOT; };
+		BED626517291AE4CB1E87EE2 /* ec_c25519_m31.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_c25519_m31.c"; path = "lichess-client-legacy/bearssl/ec_c25519_m31.c"; sourceTree = SOURCE_ROOT; };
+		BE606ED15D6426ECAFB2AC2D /* ec_c25519_m62.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_c25519_m62.c"; path = "lichess-client-legacy/bearssl/ec_c25519_m62.c"; sourceTree = SOURCE_ROOT; };
+		BED540C14E43D0C7CD477F02 /* ec_c25519_m64.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_c25519_m64.c"; path = "lichess-client-legacy/bearssl/ec_c25519_m64.c"; sourceTree = SOURCE_ROOT; };
+		BED9A9D0EF8FB78E6F4E983D /* ec_curve25519.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_curve25519.c"; path = "lichess-client-legacy/bearssl/ec_curve25519.c"; sourceTree = SOURCE_ROOT; };
+		BE7A96844F6CBDA7D5D1F379 /* ec_default.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_default.c"; path = "lichess-client-legacy/bearssl/ec_default.c"; sourceTree = SOURCE_ROOT; };
+		BE1FA70DF2A1B09DF0BF59D3 /* ec_keygen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_keygen.c"; path = "lichess-client-legacy/bearssl/ec_keygen.c"; sourceTree = SOURCE_ROOT; };
+		BE3D263F312EE49263287A3B /* ec_p256_m15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_p256_m15.c"; path = "lichess-client-legacy/bearssl/ec_p256_m15.c"; sourceTree = SOURCE_ROOT; };
+		BE6CF2AF4A30D1D9444E2B7A /* ec_p256_m31.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_p256_m31.c"; path = "lichess-client-legacy/bearssl/ec_p256_m31.c"; sourceTree = SOURCE_ROOT; };
+		BEE6FF1FA6143383B90759F5 /* ec_p256_m62.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_p256_m62.c"; path = "lichess-client-legacy/bearssl/ec_p256_m62.c"; sourceTree = SOURCE_ROOT; };
+		BEF1A0B3153C90B735DC5990 /* ec_p256_m64.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_p256_m64.c"; path = "lichess-client-legacy/bearssl/ec_p256_m64.c"; sourceTree = SOURCE_ROOT; };
+		BE2A6D7EFA5C116DCB2F3B08 /* ec_prime_i15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_prime_i15.c"; path = "lichess-client-legacy/bearssl/ec_prime_i15.c"; sourceTree = SOURCE_ROOT; };
+		BEBB7264839B7AFCE5EA7BEC /* ec_prime_i31.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_prime_i31.c"; path = "lichess-client-legacy/bearssl/ec_prime_i31.c"; sourceTree = SOURCE_ROOT; };
+		BEECEF550A3B179128023183 /* ec_pubkey.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_pubkey.c"; path = "lichess-client-legacy/bearssl/ec_pubkey.c"; sourceTree = SOURCE_ROOT; };
+		BE4DB70A76D133AE261820F0 /* ec_secp256r1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_secp256r1.c"; path = "lichess-client-legacy/bearssl/ec_secp256r1.c"; sourceTree = SOURCE_ROOT; };
+		BEC8816BEF160745F9FBCA7A /* ec_secp384r1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_secp384r1.c"; path = "lichess-client-legacy/bearssl/ec_secp384r1.c"; sourceTree = SOURCE_ROOT; };
+		BEFE1A262ED42923A0DCEC63 /* ec_secp521r1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ec_secp521r1.c"; path = "lichess-client-legacy/bearssl/ec_secp521r1.c"; sourceTree = SOURCE_ROOT; };
+		BE36675CB6D5D45A69D96D02 /* ecdsa_atr.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_atr.c"; path = "lichess-client-legacy/bearssl/ecdsa_atr.c"; sourceTree = SOURCE_ROOT; };
+		BEE6AE99433A6F38EA3609FB /* ecdsa_default_sign_asn1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_default_sign_asn1.c"; path = "lichess-client-legacy/bearssl/ecdsa_default_sign_asn1.c"; sourceTree = SOURCE_ROOT; };
+		BE90144A978033AE8FEE4B4C /* ecdsa_default_sign_raw.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_default_sign_raw.c"; path = "lichess-client-legacy/bearssl/ecdsa_default_sign_raw.c"; sourceTree = SOURCE_ROOT; };
+		BEAF9276EC48C86AEC55B46C /* ecdsa_default_vrfy_asn1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_default_vrfy_asn1.c"; path = "lichess-client-legacy/bearssl/ecdsa_default_vrfy_asn1.c"; sourceTree = SOURCE_ROOT; };
+		BEED099BFFDA25852178D53A /* ecdsa_default_vrfy_raw.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_default_vrfy_raw.c"; path = "lichess-client-legacy/bearssl/ecdsa_default_vrfy_raw.c"; sourceTree = SOURCE_ROOT; };
+		BE5D314313363D0C610C108E /* ecdsa_i15_bits.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i15_bits.c"; path = "lichess-client-legacy/bearssl/ecdsa_i15_bits.c"; sourceTree = SOURCE_ROOT; };
+		BE6BA301C3E06D88706BE9C0 /* ecdsa_i15_sign_asn1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i15_sign_asn1.c"; path = "lichess-client-legacy/bearssl/ecdsa_i15_sign_asn1.c"; sourceTree = SOURCE_ROOT; };
+		BEB02BC011A86B30504C536D /* ecdsa_i15_sign_raw.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i15_sign_raw.c"; path = "lichess-client-legacy/bearssl/ecdsa_i15_sign_raw.c"; sourceTree = SOURCE_ROOT; };
+		BE2C48DA96762019E6FB8FF8 /* ecdsa_i15_vrfy_asn1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i15_vrfy_asn1.c"; path = "lichess-client-legacy/bearssl/ecdsa_i15_vrfy_asn1.c"; sourceTree = SOURCE_ROOT; };
+		BE0F8AF2142CD2E6C4B63E38 /* ecdsa_i15_vrfy_raw.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i15_vrfy_raw.c"; path = "lichess-client-legacy/bearssl/ecdsa_i15_vrfy_raw.c"; sourceTree = SOURCE_ROOT; };
+		BEC6C24CC74092B2DEB3848B /* ecdsa_i31_bits.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i31_bits.c"; path = "lichess-client-legacy/bearssl/ecdsa_i31_bits.c"; sourceTree = SOURCE_ROOT; };
+		BE942C03D5CE64BF7CDCC958 /* ecdsa_i31_sign_asn1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i31_sign_asn1.c"; path = "lichess-client-legacy/bearssl/ecdsa_i31_sign_asn1.c"; sourceTree = SOURCE_ROOT; };
+		BE71E30F9860210A88D950CA /* ecdsa_i31_sign_raw.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i31_sign_raw.c"; path = "lichess-client-legacy/bearssl/ecdsa_i31_sign_raw.c"; sourceTree = SOURCE_ROOT; };
+		BE25FFAE65897771A0DF3718 /* ecdsa_i31_vrfy_asn1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i31_vrfy_asn1.c"; path = "lichess-client-legacy/bearssl/ecdsa_i31_vrfy_asn1.c"; sourceTree = SOURCE_ROOT; };
+		BE0C728FC50FF1723ACA564D /* ecdsa_i31_vrfy_raw.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_i31_vrfy_raw.c"; path = "lichess-client-legacy/bearssl/ecdsa_i31_vrfy_raw.c"; sourceTree = SOURCE_ROOT; };
+		BEC6DD3F3112934D9B9DE67A /* ecdsa_rta.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ecdsa_rta.c"; path = "lichess-client-legacy/bearssl/ecdsa_rta.c"; sourceTree = SOURCE_ROOT; };
+		BE89320A95A3DA35AFD66A47 /* enc16be.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "enc16be.c"; path = "lichess-client-legacy/bearssl/enc16be.c"; sourceTree = SOURCE_ROOT; };
+		BEA7C91BA19A53458A17F419 /* enc16le.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "enc16le.c"; path = "lichess-client-legacy/bearssl/enc16le.c"; sourceTree = SOURCE_ROOT; };
+		BE6EA44C8EE6BD36729A370E /* enc32be.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "enc32be.c"; path = "lichess-client-legacy/bearssl/enc32be.c"; sourceTree = SOURCE_ROOT; };
+		BEA83D4D5BA100C439780963 /* enc32le.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "enc32le.c"; path = "lichess-client-legacy/bearssl/enc32le.c"; sourceTree = SOURCE_ROOT; };
+		BE8D359DCF0CBE631B93D286 /* enc64be.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "enc64be.c"; path = "lichess-client-legacy/bearssl/enc64be.c"; sourceTree = SOURCE_ROOT; };
+		BEBE7C2839868C92E06F053A /* enc64le.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "enc64le.c"; path = "lichess-client-legacy/bearssl/enc64le.c"; sourceTree = SOURCE_ROOT; };
+		BE96396A84F83C918255FCC0 /* encode_ec_pk8der.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "encode_ec_pk8der.c"; path = "lichess-client-legacy/bearssl/encode_ec_pk8der.c"; sourceTree = SOURCE_ROOT; };
+		BEF1049973F4A59841831710 /* encode_ec_rawder.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "encode_ec_rawder.c"; path = "lichess-client-legacy/bearssl/encode_ec_rawder.c"; sourceTree = SOURCE_ROOT; };
+		BEF075DB29E8B09995D55416 /* encode_rsa_pk8der.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "encode_rsa_pk8der.c"; path = "lichess-client-legacy/bearssl/encode_rsa_pk8der.c"; sourceTree = SOURCE_ROOT; };
+		BEFC3A5F56282C15B4C19769 /* encode_rsa_rawder.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "encode_rsa_rawder.c"; path = "lichess-client-legacy/bearssl/encode_rsa_rawder.c"; sourceTree = SOURCE_ROOT; };
+		BE11B45F7FF903CFE6BAB943 /* gcm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "gcm.c"; path = "lichess-client-legacy/bearssl/gcm.c"; sourceTree = SOURCE_ROOT; };
+		BE605B4B16AF65BABCC59614 /* ghash_ctmul.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ghash_ctmul.c"; path = "lichess-client-legacy/bearssl/ghash_ctmul.c"; sourceTree = SOURCE_ROOT; };
+		BE3F33FD7723317C45EA1EB5 /* ghash_ctmul32.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ghash_ctmul32.c"; path = "lichess-client-legacy/bearssl/ghash_ctmul32.c"; sourceTree = SOURCE_ROOT; };
+		BEE22FB79C211DC691E30529 /* ghash_ctmul64.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ghash_ctmul64.c"; path = "lichess-client-legacy/bearssl/ghash_ctmul64.c"; sourceTree = SOURCE_ROOT; };
+		BEE72B6C6C55D6A99FCE323D /* ghash_pclmul.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ghash_pclmul.c"; path = "lichess-client-legacy/bearssl/ghash_pclmul.c"; sourceTree = SOURCE_ROOT; };
+		BE260EF0DA9386A3AD37FC64 /* ghash_pwr8.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ghash_pwr8.c"; path = "lichess-client-legacy/bearssl/ghash_pwr8.c"; sourceTree = SOURCE_ROOT; };
+		BE375505D185D60305C30FCE /* hkdf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "hkdf.c"; path = "lichess-client-legacy/bearssl/hkdf.c"; sourceTree = SOURCE_ROOT; };
+		BE5335B7D98D9FF8F035ADEB /* hmac.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "hmac.c"; path = "lichess-client-legacy/bearssl/hmac.c"; sourceTree = SOURCE_ROOT; };
+		BE24836D12F1811C341EC930 /* hmac_ct.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "hmac_ct.c"; path = "lichess-client-legacy/bearssl/hmac_ct.c"; sourceTree = SOURCE_ROOT; };
+		BEF86405D92F46B93758CF9A /* hmac_drbg.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "hmac_drbg.c"; path = "lichess-client-legacy/bearssl/hmac_drbg.c"; sourceTree = SOURCE_ROOT; };
+		BE6F9299C39D7ED27C37E27F /* i15_add.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_add.c"; path = "lichess-client-legacy/bearssl/i15_add.c"; sourceTree = SOURCE_ROOT; };
+		BE8411EDA47836C0057980A6 /* i15_bitlen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_bitlen.c"; path = "lichess-client-legacy/bearssl/i15_bitlen.c"; sourceTree = SOURCE_ROOT; };
+		BE30ECFC66AC0D13696B2069 /* i15_decmod.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_decmod.c"; path = "lichess-client-legacy/bearssl/i15_decmod.c"; sourceTree = SOURCE_ROOT; };
+		BE439C9FA009BE89E54983B1 /* i15_decode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_decode.c"; path = "lichess-client-legacy/bearssl/i15_decode.c"; sourceTree = SOURCE_ROOT; };
+		BE1276A88C8D943EEBE242FF /* i15_decred.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_decred.c"; path = "lichess-client-legacy/bearssl/i15_decred.c"; sourceTree = SOURCE_ROOT; };
+		BE51D624AD121691E906A105 /* i15_encode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_encode.c"; path = "lichess-client-legacy/bearssl/i15_encode.c"; sourceTree = SOURCE_ROOT; };
+		BED354642416100B82DFE75A /* i15_fmont.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_fmont.c"; path = "lichess-client-legacy/bearssl/i15_fmont.c"; sourceTree = SOURCE_ROOT; };
+		BE127DC0D7913EFCD55CCEE7 /* i15_iszero.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_iszero.c"; path = "lichess-client-legacy/bearssl/i15_iszero.c"; sourceTree = SOURCE_ROOT; };
+		BE5CDF00A342FBB8D6F30733 /* i15_moddiv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_moddiv.c"; path = "lichess-client-legacy/bearssl/i15_moddiv.c"; sourceTree = SOURCE_ROOT; };
+		BE413C5CA9C618ED2E02F771 /* i15_modpow.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_modpow.c"; path = "lichess-client-legacy/bearssl/i15_modpow.c"; sourceTree = SOURCE_ROOT; };
+		BEC4F193E37F875ADFCCB784 /* i15_modpow2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_modpow2.c"; path = "lichess-client-legacy/bearssl/i15_modpow2.c"; sourceTree = SOURCE_ROOT; };
+		BE80C6FADD9B0C5C7E80F560 /* i15_montmul.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_montmul.c"; path = "lichess-client-legacy/bearssl/i15_montmul.c"; sourceTree = SOURCE_ROOT; };
+		BED862C7FB4DF2E62D43B902 /* i15_mulacc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_mulacc.c"; path = "lichess-client-legacy/bearssl/i15_mulacc.c"; sourceTree = SOURCE_ROOT; };
+		BE74035C83CF65FD4BE7EF27 /* i15_muladd.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_muladd.c"; path = "lichess-client-legacy/bearssl/i15_muladd.c"; sourceTree = SOURCE_ROOT; };
+		BE675233E91E1806B52FB3A7 /* i15_ninv15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_ninv15.c"; path = "lichess-client-legacy/bearssl/i15_ninv15.c"; sourceTree = SOURCE_ROOT; };
+		BE3D5396CCA4F628D19E8C2F /* i15_reduce.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_reduce.c"; path = "lichess-client-legacy/bearssl/i15_reduce.c"; sourceTree = SOURCE_ROOT; };
+		BEC3FC3BC13B6C7A330129AB /* i15_rshift.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_rshift.c"; path = "lichess-client-legacy/bearssl/i15_rshift.c"; sourceTree = SOURCE_ROOT; };
+		BE10F53A24F222902CA58D72 /* i15_sub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_sub.c"; path = "lichess-client-legacy/bearssl/i15_sub.c"; sourceTree = SOURCE_ROOT; };
+		BEC98ADAAF769D610CFC911A /* i15_tmont.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i15_tmont.c"; path = "lichess-client-legacy/bearssl/i15_tmont.c"; sourceTree = SOURCE_ROOT; };
+		BE6E5515278AB5994CA65372 /* i31_add.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_add.c"; path = "lichess-client-legacy/bearssl/i31_add.c"; sourceTree = SOURCE_ROOT; };
+		BEE57EA6FEF906D40D9C24E5 /* i31_bitlen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_bitlen.c"; path = "lichess-client-legacy/bearssl/i31_bitlen.c"; sourceTree = SOURCE_ROOT; };
+		BE54341E1ACDF76AB2593D2E /* i31_decmod.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_decmod.c"; path = "lichess-client-legacy/bearssl/i31_decmod.c"; sourceTree = SOURCE_ROOT; };
+		BE0B20380A8A75CCA8F87138 /* i31_decode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_decode.c"; path = "lichess-client-legacy/bearssl/i31_decode.c"; sourceTree = SOURCE_ROOT; };
+		BE42B679854049430D757E92 /* i31_decred.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_decred.c"; path = "lichess-client-legacy/bearssl/i31_decred.c"; sourceTree = SOURCE_ROOT; };
+		BE4E1929CF6EB494F98DB9D8 /* i31_encode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_encode.c"; path = "lichess-client-legacy/bearssl/i31_encode.c"; sourceTree = SOURCE_ROOT; };
+		BECAC51113A9485BFD5837A5 /* i31_fmont.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_fmont.c"; path = "lichess-client-legacy/bearssl/i31_fmont.c"; sourceTree = SOURCE_ROOT; };
+		BE69B1DCA1D2CEFC08D235A1 /* i31_iszero.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_iszero.c"; path = "lichess-client-legacy/bearssl/i31_iszero.c"; sourceTree = SOURCE_ROOT; };
+		BEFDFA60E9EB7EFC568A8AC7 /* i31_moddiv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_moddiv.c"; path = "lichess-client-legacy/bearssl/i31_moddiv.c"; sourceTree = SOURCE_ROOT; };
+		BED1A26DC6A303E6B6CBD943 /* i31_modpow.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_modpow.c"; path = "lichess-client-legacy/bearssl/i31_modpow.c"; sourceTree = SOURCE_ROOT; };
+		BECC664AF1E2FB54847BC0BD /* i31_modpow2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_modpow2.c"; path = "lichess-client-legacy/bearssl/i31_modpow2.c"; sourceTree = SOURCE_ROOT; };
+		BE09AFE533D5065F0B208248 /* i31_montmul.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_montmul.c"; path = "lichess-client-legacy/bearssl/i31_montmul.c"; sourceTree = SOURCE_ROOT; };
+		BED6E8061B34B812E762AD11 /* i31_mulacc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_mulacc.c"; path = "lichess-client-legacy/bearssl/i31_mulacc.c"; sourceTree = SOURCE_ROOT; };
+		BE12EF7B9EBF8A58838043C5 /* i31_muladd.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_muladd.c"; path = "lichess-client-legacy/bearssl/i31_muladd.c"; sourceTree = SOURCE_ROOT; };
+		BE8EE0CA0881E64027EDDAAF /* i31_ninv31.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_ninv31.c"; path = "lichess-client-legacy/bearssl/i31_ninv31.c"; sourceTree = SOURCE_ROOT; };
+		BE87A57142B234CDFCEB3042 /* i31_reduce.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_reduce.c"; path = "lichess-client-legacy/bearssl/i31_reduce.c"; sourceTree = SOURCE_ROOT; };
+		BEB3240F6A19952F27EE6006 /* i31_rshift.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_rshift.c"; path = "lichess-client-legacy/bearssl/i31_rshift.c"; sourceTree = SOURCE_ROOT; };
+		BE53961212D58C0C185F8ECB /* i31_sub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_sub.c"; path = "lichess-client-legacy/bearssl/i31_sub.c"; sourceTree = SOURCE_ROOT; };
+		BE5B8AF3341B35EB50B52B11 /* i31_tmont.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i31_tmont.c"; path = "lichess-client-legacy/bearssl/i31_tmont.c"; sourceTree = SOURCE_ROOT; };
+		BED83568920FB3C51E00BE6D /* i32_add.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_add.c"; path = "lichess-client-legacy/bearssl/i32_add.c"; sourceTree = SOURCE_ROOT; };
+		BE9FDBDE2977AD156344FF0F /* i32_bitlen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_bitlen.c"; path = "lichess-client-legacy/bearssl/i32_bitlen.c"; sourceTree = SOURCE_ROOT; };
+		BE765799F8B7A1537E87FC11 /* i32_decmod.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_decmod.c"; path = "lichess-client-legacy/bearssl/i32_decmod.c"; sourceTree = SOURCE_ROOT; };
+		BEE779612BE31CFEA3743199 /* i32_decode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_decode.c"; path = "lichess-client-legacy/bearssl/i32_decode.c"; sourceTree = SOURCE_ROOT; };
+		BEB28EE78CA485F958472132 /* i32_decred.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_decred.c"; path = "lichess-client-legacy/bearssl/i32_decred.c"; sourceTree = SOURCE_ROOT; };
+		BE757DBDD51E245679C53DE8 /* i32_div32.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_div32.c"; path = "lichess-client-legacy/bearssl/i32_div32.c"; sourceTree = SOURCE_ROOT; };
+		BE793A3356C524F3D343F9F3 /* i32_encode.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_encode.c"; path = "lichess-client-legacy/bearssl/i32_encode.c"; sourceTree = SOURCE_ROOT; };
+		BEC2B7D01BF692F03179FF1E /* i32_fmont.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_fmont.c"; path = "lichess-client-legacy/bearssl/i32_fmont.c"; sourceTree = SOURCE_ROOT; };
+		BEA73930E701CF9D724A635A /* i32_iszero.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_iszero.c"; path = "lichess-client-legacy/bearssl/i32_iszero.c"; sourceTree = SOURCE_ROOT; };
+		BEB811CDB44C94AF343186E6 /* i32_modpow.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_modpow.c"; path = "lichess-client-legacy/bearssl/i32_modpow.c"; sourceTree = SOURCE_ROOT; };
+		BE6F7FC773000650F95733E1 /* i32_montmul.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_montmul.c"; path = "lichess-client-legacy/bearssl/i32_montmul.c"; sourceTree = SOURCE_ROOT; };
+		BECA22B3D48663FF45BFA0B6 /* i32_mulacc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_mulacc.c"; path = "lichess-client-legacy/bearssl/i32_mulacc.c"; sourceTree = SOURCE_ROOT; };
+		BE0C2407D92F3C508CF7A5C4 /* i32_muladd.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_muladd.c"; path = "lichess-client-legacy/bearssl/i32_muladd.c"; sourceTree = SOURCE_ROOT; };
+		BE5E9D2DE2AB6BE491AAFB31 /* i32_ninv32.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_ninv32.c"; path = "lichess-client-legacy/bearssl/i32_ninv32.c"; sourceTree = SOURCE_ROOT; };
+		BE145BBF219C391ABDBAAAAE /* i32_reduce.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_reduce.c"; path = "lichess-client-legacy/bearssl/i32_reduce.c"; sourceTree = SOURCE_ROOT; };
+		BE38C0D0A444F3FFC0D70CA0 /* i32_sub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_sub.c"; path = "lichess-client-legacy/bearssl/i32_sub.c"; sourceTree = SOURCE_ROOT; };
+		BEB9F0002611E64AC1F33953 /* i32_tmont.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i32_tmont.c"; path = "lichess-client-legacy/bearssl/i32_tmont.c"; sourceTree = SOURCE_ROOT; };
+		BE18E5AC55DC0E91431ED062 /* i62_modpow2.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "i62_modpow2.c"; path = "lichess-client-legacy/bearssl/i62_modpow2.c"; sourceTree = SOURCE_ROOT; };
+		BEA6A27C53B8A9D1374A50ED /* md5.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "md5.c"; path = "lichess-client-legacy/bearssl/md5.c"; sourceTree = SOURCE_ROOT; };
+		BEB480D42069FBA0D0ACBB5C /* md5sha1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "md5sha1.c"; path = "lichess-client-legacy/bearssl/md5sha1.c"; sourceTree = SOURCE_ROOT; };
+		BE3F319CE31A8B5C9FB13514 /* mgf1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "mgf1.c"; path = "lichess-client-legacy/bearssl/mgf1.c"; sourceTree = SOURCE_ROOT; };
+		BE41917A67C951FC0C617E1C /* multihash.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "multihash.c"; path = "lichess-client-legacy/bearssl/multihash.c"; sourceTree = SOURCE_ROOT; };
+		BEF3FFBBB71495A148E89013 /* pemdec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "pemdec.c"; path = "lichess-client-legacy/bearssl/pemdec.c"; sourceTree = SOURCE_ROOT; };
+		BE526D8E1C8405908ED35F2F /* pemenc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "pemenc.c"; path = "lichess-client-legacy/bearssl/pemenc.c"; sourceTree = SOURCE_ROOT; };
+		BE67DAF290E29D6CA4616DF3 /* poly1305_ctmul.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "poly1305_ctmul.c"; path = "lichess-client-legacy/bearssl/poly1305_ctmul.c"; sourceTree = SOURCE_ROOT; };
+		BE7F7FE12D413471FF8B1A98 /* poly1305_ctmul32.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "poly1305_ctmul32.c"; path = "lichess-client-legacy/bearssl/poly1305_ctmul32.c"; sourceTree = SOURCE_ROOT; };
+		BECC461D9DA5A7FF714A20FD /* poly1305_ctmulq.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "poly1305_ctmulq.c"; path = "lichess-client-legacy/bearssl/poly1305_ctmulq.c"; sourceTree = SOURCE_ROOT; };
+		BEE351C38A0FE6A7143BD734 /* poly1305_i15.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "poly1305_i15.c"; path = "lichess-client-legacy/bearssl/poly1305_i15.c"; sourceTree = SOURCE_ROOT; };
+		BE630EA5A0743A11F6FB0737 /* prf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "prf.c"; path = "lichess-client-legacy/bearssl/prf.c"; sourceTree = SOURCE_ROOT; };
+		BE69CF1B8C8AAB846F14866A /* prf_md5sha1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "prf_md5sha1.c"; path = "lichess-client-legacy/bearssl/prf_md5sha1.c"; sourceTree = SOURCE_ROOT; };
+		BE136822750A380DC6FDA5E0 /* prf_sha256.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "prf_sha256.c"; path = "lichess-client-legacy/bearssl/prf_sha256.c"; sourceTree = SOURCE_ROOT; };
+		BE96F20EF6876666A875C37D /* prf_sha384.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "prf_sha384.c"; path = "lichess-client-legacy/bearssl/prf_sha384.c"; sourceTree = SOURCE_ROOT; };
+		BEC209A49A3E2900E1E95EA9 /* rsa_default_keygen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_keygen.c"; path = "lichess-client-legacy/bearssl/rsa_default_keygen.c"; sourceTree = SOURCE_ROOT; };
+		BE282A3D7579E5B6C3D25861 /* rsa_default_modulus.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_modulus.c"; path = "lichess-client-legacy/bearssl/rsa_default_modulus.c"; sourceTree = SOURCE_ROOT; };
+		BE7FBBFAF4E946E636F7220B /* rsa_default_oaep_decrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_oaep_decrypt.c"; path = "lichess-client-legacy/bearssl/rsa_default_oaep_decrypt.c"; sourceTree = SOURCE_ROOT; };
+		BE9DDA75E8560F099DE75146 /* rsa_default_oaep_encrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_oaep_encrypt.c"; path = "lichess-client-legacy/bearssl/rsa_default_oaep_encrypt.c"; sourceTree = SOURCE_ROOT; };
+		BE5F26568F0E0E1D68E2F4B2 /* rsa_default_pkcs1_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_pkcs1_sign.c"; path = "lichess-client-legacy/bearssl/rsa_default_pkcs1_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE484C319E86D56D99E22A35 /* rsa_default_pkcs1_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_pkcs1_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_default_pkcs1_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE5411A85A5DA4B562B3987E /* rsa_default_priv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_priv.c"; path = "lichess-client-legacy/bearssl/rsa_default_priv.c"; sourceTree = SOURCE_ROOT; };
+		BEEC4C25279271760A23F2A9 /* rsa_default_privexp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_privexp.c"; path = "lichess-client-legacy/bearssl/rsa_default_privexp.c"; sourceTree = SOURCE_ROOT; };
+		BED7D2AE7A90E3E2D0EFD9CA /* rsa_default_pss_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_pss_sign.c"; path = "lichess-client-legacy/bearssl/rsa_default_pss_sign.c"; sourceTree = SOURCE_ROOT; };
+		BECECA8A9CF0BA1EED700D22 /* rsa_default_pss_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_pss_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_default_pss_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE62948551B31454E4E41AC5 /* rsa_default_pub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_pub.c"; path = "lichess-client-legacy/bearssl/rsa_default_pub.c"; sourceTree = SOURCE_ROOT; };
+		BE2D3FB3A00CC8B209FA1E2A /* rsa_default_pubexp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_default_pubexp.c"; path = "lichess-client-legacy/bearssl/rsa_default_pubexp.c"; sourceTree = SOURCE_ROOT; };
+		BEB0B239BA7837354F89CF3A /* rsa_i15_keygen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_keygen.c"; path = "lichess-client-legacy/bearssl/rsa_i15_keygen.c"; sourceTree = SOURCE_ROOT; };
+		BEFC6BFCC692F68A82D4B941 /* rsa_i15_modulus.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_modulus.c"; path = "lichess-client-legacy/bearssl/rsa_i15_modulus.c"; sourceTree = SOURCE_ROOT; };
+		BEAE7872F91817614BA24288 /* rsa_i15_oaep_decrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_oaep_decrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i15_oaep_decrypt.c"; sourceTree = SOURCE_ROOT; };
+		BE118F2379773F9000BBDBC4 /* rsa_i15_oaep_encrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_oaep_encrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i15_oaep_encrypt.c"; sourceTree = SOURCE_ROOT; };
+		BEA0D773813AC8E846D2E1A1 /* rsa_i15_pkcs1_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_pkcs1_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i15_pkcs1_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE1B47352E17B15B3783A8FD /* rsa_i15_pkcs1_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_pkcs1_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i15_pkcs1_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE411C47CF4B8873D710E064 /* rsa_i15_priv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_priv.c"; path = "lichess-client-legacy/bearssl/rsa_i15_priv.c"; sourceTree = SOURCE_ROOT; };
+		BE26E9E62B27C6DC2EF00DDE /* rsa_i15_privexp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_privexp.c"; path = "lichess-client-legacy/bearssl/rsa_i15_privexp.c"; sourceTree = SOURCE_ROOT; };
+		BE6C4710D42C5BE30E0A0BA9 /* rsa_i15_pss_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_pss_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i15_pss_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE67B97F9D81F2D3FCBF236B /* rsa_i15_pss_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_pss_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i15_pss_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE997F517687A3AA3899FB69 /* rsa_i15_pub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_pub.c"; path = "lichess-client-legacy/bearssl/rsa_i15_pub.c"; sourceTree = SOURCE_ROOT; };
+		BE058F24A9196F8C2939DCB0 /* rsa_i15_pubexp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i15_pubexp.c"; path = "lichess-client-legacy/bearssl/rsa_i15_pubexp.c"; sourceTree = SOURCE_ROOT; };
+		BE11A8E59C3AE1E13900AD83 /* rsa_i31_keygen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_keygen.c"; path = "lichess-client-legacy/bearssl/rsa_i31_keygen.c"; sourceTree = SOURCE_ROOT; };
+		BE3EAC483CBB8E217F611B7E /* rsa_i31_keygen_inner.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_keygen_inner.c"; path = "lichess-client-legacy/bearssl/rsa_i31_keygen_inner.c"; sourceTree = SOURCE_ROOT; };
+		BE10EC5185405D51559C2281 /* rsa_i31_modulus.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_modulus.c"; path = "lichess-client-legacy/bearssl/rsa_i31_modulus.c"; sourceTree = SOURCE_ROOT; };
+		BE015B02D53A46FEBDBBF969 /* rsa_i31_oaep_decrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_oaep_decrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i31_oaep_decrypt.c"; sourceTree = SOURCE_ROOT; };
+		BEB21A8D29348EBEC9CB4812 /* rsa_i31_oaep_encrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_oaep_encrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i31_oaep_encrypt.c"; sourceTree = SOURCE_ROOT; };
+		BEBB7D5E580EF4EC22A7F4D2 /* rsa_i31_pkcs1_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_pkcs1_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i31_pkcs1_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE0C3BC760B6AFEC235CA789 /* rsa_i31_pkcs1_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_pkcs1_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i31_pkcs1_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE940F37218A9BB2101F9480 /* rsa_i31_priv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_priv.c"; path = "lichess-client-legacy/bearssl/rsa_i31_priv.c"; sourceTree = SOURCE_ROOT; };
+		BE33FB9CE81951B01C66DBF6 /* rsa_i31_privexp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_privexp.c"; path = "lichess-client-legacy/bearssl/rsa_i31_privexp.c"; sourceTree = SOURCE_ROOT; };
+		BEB81F17731EA1BE53E54B11 /* rsa_i31_pss_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_pss_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i31_pss_sign.c"; sourceTree = SOURCE_ROOT; };
+		BEC397BA2AC9F2843E015C4D /* rsa_i31_pss_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_pss_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i31_pss_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE1B2E1407B80FCD8F8DEBDC /* rsa_i31_pub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_pub.c"; path = "lichess-client-legacy/bearssl/rsa_i31_pub.c"; sourceTree = SOURCE_ROOT; };
+		BE869F19A43B1F734D6DCEAE /* rsa_i31_pubexp.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i31_pubexp.c"; path = "lichess-client-legacy/bearssl/rsa_i31_pubexp.c"; sourceTree = SOURCE_ROOT; };
+		BEA819C17411EE1C9FC7F9B2 /* rsa_i32_oaep_decrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_oaep_decrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i32_oaep_decrypt.c"; sourceTree = SOURCE_ROOT; };
+		BE9CCA39CDFF24DE09FA5F89 /* rsa_i32_oaep_encrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_oaep_encrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i32_oaep_encrypt.c"; sourceTree = SOURCE_ROOT; };
+		BE0BA35B59D52B3FE8DD5668 /* rsa_i32_pkcs1_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_pkcs1_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i32_pkcs1_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE843B9565BCB5868FBDD9B7 /* rsa_i32_pkcs1_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_pkcs1_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i32_pkcs1_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE53A3E8E6FE839F8DADCD1B /* rsa_i32_priv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_priv.c"; path = "lichess-client-legacy/bearssl/rsa_i32_priv.c"; sourceTree = SOURCE_ROOT; };
+		BE042691C27F2048C8680CF9 /* rsa_i32_pss_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_pss_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i32_pss_sign.c"; sourceTree = SOURCE_ROOT; };
+		BEC101F92150B08933230096 /* rsa_i32_pss_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_pss_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i32_pss_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BEE902197FFF0641BFA75F33 /* rsa_i32_pub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i32_pub.c"; path = "lichess-client-legacy/bearssl/rsa_i32_pub.c"; sourceTree = SOURCE_ROOT; };
+		BEEFC65F58120D95DF9185D4 /* rsa_i62_keygen.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_keygen.c"; path = "lichess-client-legacy/bearssl/rsa_i62_keygen.c"; sourceTree = SOURCE_ROOT; };
+		BE3805ADF4DD65FEB44D6832 /* rsa_i62_oaep_decrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_oaep_decrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i62_oaep_decrypt.c"; sourceTree = SOURCE_ROOT; };
+		BEDE2EBDCD0885481D00099B /* rsa_i62_oaep_encrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_oaep_encrypt.c"; path = "lichess-client-legacy/bearssl/rsa_i62_oaep_encrypt.c"; sourceTree = SOURCE_ROOT; };
+		BEC42186745E9AECCDCA5D3E /* rsa_i62_pkcs1_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_pkcs1_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i62_pkcs1_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE68C08C134935FC03AC445D /* rsa_i62_pkcs1_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_pkcs1_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i62_pkcs1_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE867D961E6E687C6BB1FB03 /* rsa_i62_priv.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_priv.c"; path = "lichess-client-legacy/bearssl/rsa_i62_priv.c"; sourceTree = SOURCE_ROOT; };
+		BE41B813A3089AD3A2FF41E1 /* rsa_i62_pss_sign.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_pss_sign.c"; path = "lichess-client-legacy/bearssl/rsa_i62_pss_sign.c"; sourceTree = SOURCE_ROOT; };
+		BE07153F85413749833EA170 /* rsa_i62_pss_vrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_pss_vrfy.c"; path = "lichess-client-legacy/bearssl/rsa_i62_pss_vrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE2D24F6E6378616CB4E18FF /* rsa_i62_pub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_i62_pub.c"; path = "lichess-client-legacy/bearssl/rsa_i62_pub.c"; sourceTree = SOURCE_ROOT; };
+		BE7B1C893C8D4D32FB854649 /* rsa_oaep_pad.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_oaep_pad.c"; path = "lichess-client-legacy/bearssl/rsa_oaep_pad.c"; sourceTree = SOURCE_ROOT; };
+		BE36EFC1454A9FB5FCA8AE4C /* rsa_oaep_unpad.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_oaep_unpad.c"; path = "lichess-client-legacy/bearssl/rsa_oaep_unpad.c"; sourceTree = SOURCE_ROOT; };
+		BE634A2959328ABCAE0F6909 /* rsa_pkcs1_sig_pad.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_pkcs1_sig_pad.c"; path = "lichess-client-legacy/bearssl/rsa_pkcs1_sig_pad.c"; sourceTree = SOURCE_ROOT; };
+		BE05732F66F235C0FE1A3E33 /* rsa_pkcs1_sig_unpad.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_pkcs1_sig_unpad.c"; path = "lichess-client-legacy/bearssl/rsa_pkcs1_sig_unpad.c"; sourceTree = SOURCE_ROOT; };
+		BE8E54FD528CBF09D01BD236 /* rsa_pss_sig_pad.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_pss_sig_pad.c"; path = "lichess-client-legacy/bearssl/rsa_pss_sig_pad.c"; sourceTree = SOURCE_ROOT; };
+		BE31073A8F92DDB8A993BF3C /* rsa_pss_sig_unpad.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_pss_sig_unpad.c"; path = "lichess-client-legacy/bearssl/rsa_pss_sig_unpad.c"; sourceTree = SOURCE_ROOT; };
+		BE5600FDC50E9ACDCB20AE26 /* rsa_ssl_decrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "rsa_ssl_decrypt.c"; path = "lichess-client-legacy/bearssl/rsa_ssl_decrypt.c"; sourceTree = SOURCE_ROOT; };
+		BED3A97F55C8ED717EF7FFC0 /* settings.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "settings.c"; path = "lichess-client-legacy/bearssl/settings.c"; sourceTree = SOURCE_ROOT; };
+		BE43D9D449E0B439332A02BC /* sha1.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "sha1.c"; path = "lichess-client-legacy/bearssl/sha1.c"; sourceTree = SOURCE_ROOT; };
+		BE1144E3F4FED74D66898515 /* sha2big.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "sha2big.c"; path = "lichess-client-legacy/bearssl/sha2big.c"; sourceTree = SOURCE_ROOT; };
+		BEA2C47E90F29DA36DBD3907 /* sha2small.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "sha2small.c"; path = "lichess-client-legacy/bearssl/sha2small.c"; sourceTree = SOURCE_ROOT; };
+		BE13D42ED91E6D1B305C7F15 /* shake.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "shake.c"; path = "lichess-client-legacy/bearssl/shake.c"; sourceTree = SOURCE_ROOT; };
+		BE34B977ECEE75ACC2213E57 /* skey_decoder.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "skey_decoder.c"; path = "lichess-client-legacy/bearssl/skey_decoder.c"; sourceTree = SOURCE_ROOT; };
+		BE7FF4DA22CD9082BC2D8CAC /* ssl_ccert_single_ec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_ccert_single_ec.c"; path = "lichess-client-legacy/bearssl/ssl_ccert_single_ec.c"; sourceTree = SOURCE_ROOT; };
+		BE98ACCB7A5A0FA71001262F /* ssl_ccert_single_rsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_ccert_single_rsa.c"; path = "lichess-client-legacy/bearssl/ssl_ccert_single_rsa.c"; sourceTree = SOURCE_ROOT; };
+		BE7D6FFADE3D07478D1820A6 /* ssl_client.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_client.c"; path = "lichess-client-legacy/bearssl/ssl_client.c"; sourceTree = SOURCE_ROOT; };
+		BE51C429CBC3EBE3493A4103 /* ssl_client_default_rsapub.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_client_default_rsapub.c"; path = "lichess-client-legacy/bearssl/ssl_client_default_rsapub.c"; sourceTree = SOURCE_ROOT; };
+		BECDFA73B361205A4F847F7F /* ssl_client_full.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_client_full.c"; path = "lichess-client-legacy/bearssl/ssl_client_full.c"; sourceTree = SOURCE_ROOT; };
+		BEC03454D1B3CE02EC93CEDA /* ssl_engine.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine.c"; path = "lichess-client-legacy/bearssl/ssl_engine.c"; sourceTree = SOURCE_ROOT; };
+		BE89D762DF9392A16E3FE694 /* ssl_engine_default_aescbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_aescbc.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_aescbc.c"; sourceTree = SOURCE_ROOT; };
+		BE20F8643B67010D74ED2388 /* ssl_engine_default_aesccm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_aesccm.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_aesccm.c"; sourceTree = SOURCE_ROOT; };
+		BE142C3E0A9E68A5F6B31F37 /* ssl_engine_default_aesgcm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_aesgcm.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_aesgcm.c"; sourceTree = SOURCE_ROOT; };
+		BE31100D4183B948C1F3B642 /* ssl_engine_default_chapol.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_chapol.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_chapol.c"; sourceTree = SOURCE_ROOT; };
+		BE21FBF736F31312B752597D /* ssl_engine_default_descbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_descbc.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_descbc.c"; sourceTree = SOURCE_ROOT; };
+		BE290024AC6FAC27DD7E9704 /* ssl_engine_default_ec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_ec.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_ec.c"; sourceTree = SOURCE_ROOT; };
+		BE3437D6CC0FDB1F1199E57A /* ssl_engine_default_ecdsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_ecdsa.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_ecdsa.c"; sourceTree = SOURCE_ROOT; };
+		BE9997E6674F257F10D409E4 /* ssl_engine_default_rsavrfy.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_engine_default_rsavrfy.c"; path = "lichess-client-legacy/bearssl/ssl_engine_default_rsavrfy.c"; sourceTree = SOURCE_ROOT; };
+		BE7E4453AC2D4395208DFC8A /* ssl_hashes.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_hashes.c"; path = "lichess-client-legacy/bearssl/ssl_hashes.c"; sourceTree = SOURCE_ROOT; };
+		BE79AB1E2943B4C37D78CCDD /* ssl_hs_client.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_hs_client.c"; path = "lichess-client-legacy/bearssl/ssl_hs_client.c"; sourceTree = SOURCE_ROOT; };
+		BEC9F2AD81E864C1943EBF1D /* ssl_hs_server.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_hs_server.c"; path = "lichess-client-legacy/bearssl/ssl_hs_server.c"; sourceTree = SOURCE_ROOT; };
+		BE688AE23B0A309B79766C72 /* ssl_io.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_io.c"; path = "lichess-client-legacy/bearssl/ssl_io.c"; sourceTree = SOURCE_ROOT; };
+		BE89BCC6FADFDDBE4C5FD8D8 /* ssl_keyexport.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_keyexport.c"; path = "lichess-client-legacy/bearssl/ssl_keyexport.c"; sourceTree = SOURCE_ROOT; };
+		BEF3B50832ADCD3DD2FC830C /* ssl_lru.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_lru.c"; path = "lichess-client-legacy/bearssl/ssl_lru.c"; sourceTree = SOURCE_ROOT; };
+		BE9040824E0413A4E0D4F0C0 /* ssl_rec_cbc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_rec_cbc.c"; path = "lichess-client-legacy/bearssl/ssl_rec_cbc.c"; sourceTree = SOURCE_ROOT; };
+		BE5DA1335B888123A2664CE9 /* ssl_rec_ccm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_rec_ccm.c"; path = "lichess-client-legacy/bearssl/ssl_rec_ccm.c"; sourceTree = SOURCE_ROOT; };
+		BE44CE130CB1DE77F3B4C7C4 /* ssl_rec_chapol.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_rec_chapol.c"; path = "lichess-client-legacy/bearssl/ssl_rec_chapol.c"; sourceTree = SOURCE_ROOT; };
+		BE8914824766D3626E6CA938 /* ssl_rec_gcm.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_rec_gcm.c"; path = "lichess-client-legacy/bearssl/ssl_rec_gcm.c"; sourceTree = SOURCE_ROOT; };
+		BE4083E70E46936BA8AC830A /* ssl_scert_single_ec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_scert_single_ec.c"; path = "lichess-client-legacy/bearssl/ssl_scert_single_ec.c"; sourceTree = SOURCE_ROOT; };
+		BE613C87D941DE448BA2DB58 /* ssl_scert_single_rsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_scert_single_rsa.c"; path = "lichess-client-legacy/bearssl/ssl_scert_single_rsa.c"; sourceTree = SOURCE_ROOT; };
+		BE59D3E93128387B2D83485B /* ssl_server.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server.c"; path = "lichess-client-legacy/bearssl/ssl_server.c"; sourceTree = SOURCE_ROOT; };
+		BED824A7CAC98F79C72B057B /* ssl_server_full_ec.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_full_ec.c"; path = "lichess-client-legacy/bearssl/ssl_server_full_ec.c"; sourceTree = SOURCE_ROOT; };
+		BE0691B6619092D3C3FD6D9C /* ssl_server_full_rsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_full_rsa.c"; path = "lichess-client-legacy/bearssl/ssl_server_full_rsa.c"; sourceTree = SOURCE_ROOT; };
+		BEEE6BCA0B95CF92B3E6BA71 /* ssl_server_mine2c.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_mine2c.c"; path = "lichess-client-legacy/bearssl/ssl_server_mine2c.c"; sourceTree = SOURCE_ROOT; };
+		BE9CAD564ED56BD5475A03F9 /* ssl_server_mine2g.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_mine2g.c"; path = "lichess-client-legacy/bearssl/ssl_server_mine2g.c"; sourceTree = SOURCE_ROOT; };
+		BE20F7BD6D585F460FB0FA3F /* ssl_server_minf2c.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_minf2c.c"; path = "lichess-client-legacy/bearssl/ssl_server_minf2c.c"; sourceTree = SOURCE_ROOT; };
+		BE0F7B994F66EDE83B032A6F /* ssl_server_minf2g.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_minf2g.c"; path = "lichess-client-legacy/bearssl/ssl_server_minf2g.c"; sourceTree = SOURCE_ROOT; };
+		BEAE4539FBF02A42FD1A6CB3 /* ssl_server_minr2g.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_minr2g.c"; path = "lichess-client-legacy/bearssl/ssl_server_minr2g.c"; sourceTree = SOURCE_ROOT; };
+		BEC5415C6ACE25C979CDC638 /* ssl_server_minu2g.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_minu2g.c"; path = "lichess-client-legacy/bearssl/ssl_server_minu2g.c"; sourceTree = SOURCE_ROOT; };
+		BE28B8A94809D288881CE3AF /* ssl_server_minv2g.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "ssl_server_minv2g.c"; path = "lichess-client-legacy/bearssl/ssl_server_minv2g.c"; sourceTree = SOURCE_ROOT; };
+		BEA76E7450B87E9FE706AFC2 /* sysrng.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "sysrng.c"; path = "lichess-client-legacy/bearssl/sysrng.c"; sourceTree = SOURCE_ROOT; };
+		BE33BF8835DA277F87280646 /* x509_decoder.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "x509_decoder.c"; path = "lichess-client-legacy/bearssl/x509_decoder.c"; sourceTree = SOURCE_ROOT; };
+		BE85D5021FAC5C492DD7A946 /* x509_knownkey.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "x509_knownkey.c"; path = "lichess-client-legacy/bearssl/x509_knownkey.c"; sourceTree = SOURCE_ROOT; };
+		BE2FE6D67B9BCB4C5A219E48 /* x509_minimal.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "x509_minimal.c"; path = "lichess-client-legacy/bearssl/x509_minimal.c"; sourceTree = SOURCE_ROOT; };
+		BEE87020909FCE8D4D276F11 /* x509_minimal_full.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = "x509_minimal_full.c"; path = "lichess-client-legacy/bearssl/x509_minimal_full.c"; sourceTree = SOURCE_ROOT; };
+		BEBC172E35CB9441710CBB1A /* bearssl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl.h"; path = "lichess-client-legacy/bearssl/bearssl.h"; sourceTree = SOURCE_ROOT; };
+		BECC0731861A985567A35410 /* bearssl_aead.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_aead.h"; path = "lichess-client-legacy/bearssl/bearssl_aead.h"; sourceTree = SOURCE_ROOT; };
+		BE86AE8527B57E9F52A32F77 /* bearssl_block.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_block.h"; path = "lichess-client-legacy/bearssl/bearssl_block.h"; sourceTree = SOURCE_ROOT; };
+		BE04DFB85FF9914C6582D44E /* bearssl_ec.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_ec.h"; path = "lichess-client-legacy/bearssl/bearssl_ec.h"; sourceTree = SOURCE_ROOT; };
+		BE379B8B481085D21DB9CFCF /* bearssl_hash.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_hash.h"; path = "lichess-client-legacy/bearssl/bearssl_hash.h"; sourceTree = SOURCE_ROOT; };
+		BE3102A1A1026CB1F4F7AA9B /* bearssl_hmac.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_hmac.h"; path = "lichess-client-legacy/bearssl/bearssl_hmac.h"; sourceTree = SOURCE_ROOT; };
+		BEFFC86FA1AD854CB4F5D83A /* bearssl_kdf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_kdf.h"; path = "lichess-client-legacy/bearssl/bearssl_kdf.h"; sourceTree = SOURCE_ROOT; };
+		BE819DCB05B7964BAEA1BE79 /* bearssl_pem.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_pem.h"; path = "lichess-client-legacy/bearssl/bearssl_pem.h"; sourceTree = SOURCE_ROOT; };
+		BEB9B2BFFF8CF9166D6E332A /* bearssl_prf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_prf.h"; path = "lichess-client-legacy/bearssl/bearssl_prf.h"; sourceTree = SOURCE_ROOT; };
+		BED9BCC88162340FAD035E9A /* bearssl_rand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_rand.h"; path = "lichess-client-legacy/bearssl/bearssl_rand.h"; sourceTree = SOURCE_ROOT; };
+		BE7C256C817793133E0C27EA /* bearssl_rsa.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_rsa.h"; path = "lichess-client-legacy/bearssl/bearssl_rsa.h"; sourceTree = SOURCE_ROOT; };
+		BE9341B616ADB7C77F5CEA1F /* bearssl_ssl.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_ssl.h"; path = "lichess-client-legacy/bearssl/bearssl_ssl.h"; sourceTree = SOURCE_ROOT; };
+		BEF080A186E7FCBE3E3D4C6D /* bearssl_x509.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "bearssl_x509.h"; path = "lichess-client-legacy/bearssl/bearssl_x509.h"; sourceTree = SOURCE_ROOT; };
+		BEDE346E3B315EE01D6C9E57 /* config.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "config.h"; path = "lichess-client-legacy/bearssl/config.h"; sourceTree = SOURCE_ROOT; };
+		BEFC446038126D8DFA21CB40 /* inner.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "inner.h"; path = "lichess-client-legacy/bearssl/inner.h"; sourceTree = SOURCE_ROOT; };
+		BE3BA33CA91637693D19070D /* LICENSE.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = "LICENSE.txt"; path = "lichess-client-legacy/bearssl/LICENSE.txt"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -181,6 +793,8 @@
 		241D34CA2FF9D00F002E1482 = {
 			isa = PBXGroup;
 			children = (
+				BEAEE76E7451D2D9FB149FEC /* Network (TLS) */,
+				BEBBB11633BE9A352F332F01 /* BearSSL */,
 				248690E92FFEAAF900A9C7D4 /* AVFoundation.framework */,
 				241D34DC2FF9D00F002E1482 /* lichess-client-legacy */,
 				241D34FA2FF9D00F002E1482 /* lichess-client-legacyTests */,
@@ -389,6 +1003,335 @@
 			name = Resources;
 			sourceTree = "<group>";
 		};
+		BEAEE76E7451D2D9FB149FEC /* Network (TLS) */ = {
+			isa = PBXGroup;
+			children = (
+				BE02E507EF605EFCF66B52EE /* LCSHTTPS.c */,
+				BEE0A8AA1CD202EF39FF2BA1 /* LCSHTTPS.h */,
+				BEE65C4960CDAA2E84B8DFA6 /* LCSTLSProtocol.m */,
+				BEB8CD0A91C320E6A1E3A8F6 /* LCSTLSProtocol.h */,
+				BEFC049005D38A043F014959 /* cacert.pem */,
+			);
+			name = "Network (TLS)";
+			sourceTree = "<group>";
+		};
+		BEBBB11633BE9A352F332F01 /* BearSSL */ = {
+			isa = PBXGroup;
+			children = (
+				BE49591D0CCD84F0AEA0DCB0 /* aes_big_cbcdec.c */,
+				BEB19BAAD847268373A1A935 /* aes_big_cbcenc.c */,
+				BECA844ED9C375F4BA1121EC /* aes_big_ctr.c */,
+				BE2ACF66FD7E618BAAF1FF68 /* aes_big_ctrcbc.c */,
+				BEFC8DCDE6AED2050150FFD3 /* aes_big_dec.c */,
+				BEC92E24809B81562F93369D /* aes_big_enc.c */,
+				BE9F037C64E7E427607564E1 /* aes_common.c */,
+				BEFC42F4D356222FB5549C6E /* aes_ct.c */,
+				BED00BD6EEA62A6A9368196F /* aes_ct64.c */,
+				BEF7F0FC0C5C7186699B391A /* aes_ct64_cbcdec.c */,
+				BE4C4AB7AA3DDFF7CC078968 /* aes_ct64_cbcenc.c */,
+				BEB309EAE3B9EB3E49ED0EC9 /* aes_ct64_ctr.c */,
+				BE24FD4FF3FF865FFF6F4D28 /* aes_ct64_ctrcbc.c */,
+				BE2BC87C5FD267599D08E512 /* aes_ct64_dec.c */,
+				BE451A39086B325087DBB915 /* aes_ct64_enc.c */,
+				BE8D5FF8B6D97A9DDA197A6C /* aes_ct_cbcdec.c */,
+				BE388EB9F91025D5EFB716AD /* aes_ct_cbcenc.c */,
+				BE8F01C5BCE4D73947EFE423 /* aes_ct_ctr.c */,
+				BE86C599D3DEF4512B939E68 /* aes_ct_ctrcbc.c */,
+				BE3B78D9284EF39C65FF7D51 /* aes_ct_dec.c */,
+				BE5321F122660D8F531B7EE4 /* aes_ct_enc.c */,
+				BEFD82D9F9F116DEA81E0298 /* aes_pwr8.c */,
+				BEB27767BE76B210BC214200 /* aes_pwr8_cbcdec.c */,
+				BE47FB1A1807D169D9C7A295 /* aes_pwr8_cbcenc.c */,
+				BECA7F92F1408D7438D53D55 /* aes_pwr8_ctr.c */,
+				BEF8491ED12CB6B16D72150A /* aes_pwr8_ctrcbc.c */,
+				BE7ABB08C093A557937AE735 /* aes_small_cbcdec.c */,
+				BE75E41DE793225618AD098C /* aes_small_cbcenc.c */,
+				BE65B340B37AF55D9CF775F4 /* aes_small_ctr.c */,
+				BE34A2D79AEDCC1787423453 /* aes_small_ctrcbc.c */,
+				BE266CD8A53D8844D7B4EBEB /* aes_small_dec.c */,
+				BE7B5927F9353BFDA6F503B3 /* aes_small_enc.c */,
+				BEEC9950E92B26A3084684D0 /* aes_x86ni.c */,
+				BE4FDC09F5297C9367A88FB3 /* aes_x86ni_cbcdec.c */,
+				BE371A463061C836D3D1B409 /* aes_x86ni_cbcenc.c */,
+				BE4EA84A93B7028C04647792 /* aes_x86ni_ctr.c */,
+				BE85F9DEB7E58D8783175110 /* aes_x86ni_ctrcbc.c */,
+				BE0F717776AE24B4F28B0454 /* aesctr_drbg.c */,
+				BE88DEB9947E065008759B78 /* asn1enc.c */,
+				BE40C92B609CDECEC6A9339F /* ccm.c */,
+				BE2F474E92C02B7320B7F4E2 /* ccopy.c */,
+				BE8E45838DEBD5E3456A6746 /* chacha20_ct.c */,
+				BE03484CDF1999C7D5CEF7DE /* chacha20_sse2.c */,
+				BE375E8516E0A65255C79DAD /* dec16be.c */,
+				BE7341947C1DA44FE800178E /* dec16le.c */,
+				BE09FC9AF6C9E57386BE9A41 /* dec32be.c */,
+				BE4CB4345C389EBB2C077897 /* dec32le.c */,
+				BE91F886D9C00792FA2B21FE /* dec64be.c */,
+				BE08E45E3577BE6D77D7AC4A /* dec64le.c */,
+				BE3585C86DD9C8C80BB19106 /* des_ct.c */,
+				BE03CD9BB2E17F4455E8AA36 /* des_ct_cbcdec.c */,
+				BE4DD0280F0A6D0224934961 /* des_ct_cbcenc.c */,
+				BEEB934D75940255CB737710 /* des_support.c */,
+				BE383954F7A5CC29A06B013D /* des_tab.c */,
+				BEDFF4FFE69771EFA51E177A /* des_tab_cbcdec.c */,
+				BE6F0DE5DDEFD7D3093FCBAB /* des_tab_cbcenc.c */,
+				BEAA4DE158F70A9AC8222CDD /* dig_oid.c */,
+				BEB6DB9E7344280ABF2B91F2 /* dig_size.c */,
+				BEC3C4F40CED24B19A02FBB5 /* eax.c */,
+				BE3854FA806B356FD1CBBE2A /* ec_all_m15.c */,
+				BE5470248EAE7A81370D0686 /* ec_all_m31.c */,
+				BE930F8DB478F5C99ED9C024 /* ec_c25519_i15.c */,
+				BE22C32049C9C1625383E68A /* ec_c25519_i31.c */,
+				BED55D605562F76F1D86E2B1 /* ec_c25519_m15.c */,
+				BED626517291AE4CB1E87EE2 /* ec_c25519_m31.c */,
+				BE606ED15D6426ECAFB2AC2D /* ec_c25519_m62.c */,
+				BED540C14E43D0C7CD477F02 /* ec_c25519_m64.c */,
+				BED9A9D0EF8FB78E6F4E983D /* ec_curve25519.c */,
+				BE7A96844F6CBDA7D5D1F379 /* ec_default.c */,
+				BE1FA70DF2A1B09DF0BF59D3 /* ec_keygen.c */,
+				BE3D263F312EE49263287A3B /* ec_p256_m15.c */,
+				BE6CF2AF4A30D1D9444E2B7A /* ec_p256_m31.c */,
+				BEE6FF1FA6143383B90759F5 /* ec_p256_m62.c */,
+				BEF1A0B3153C90B735DC5990 /* ec_p256_m64.c */,
+				BE2A6D7EFA5C116DCB2F3B08 /* ec_prime_i15.c */,
+				BEBB7264839B7AFCE5EA7BEC /* ec_prime_i31.c */,
+				BEECEF550A3B179128023183 /* ec_pubkey.c */,
+				BE4DB70A76D133AE261820F0 /* ec_secp256r1.c */,
+				BEC8816BEF160745F9FBCA7A /* ec_secp384r1.c */,
+				BEFE1A262ED42923A0DCEC63 /* ec_secp521r1.c */,
+				BE36675CB6D5D45A69D96D02 /* ecdsa_atr.c */,
+				BEE6AE99433A6F38EA3609FB /* ecdsa_default_sign_asn1.c */,
+				BE90144A978033AE8FEE4B4C /* ecdsa_default_sign_raw.c */,
+				BEAF9276EC48C86AEC55B46C /* ecdsa_default_vrfy_asn1.c */,
+				BEED099BFFDA25852178D53A /* ecdsa_default_vrfy_raw.c */,
+				BE5D314313363D0C610C108E /* ecdsa_i15_bits.c */,
+				BE6BA301C3E06D88706BE9C0 /* ecdsa_i15_sign_asn1.c */,
+				BEB02BC011A86B30504C536D /* ecdsa_i15_sign_raw.c */,
+				BE2C48DA96762019E6FB8FF8 /* ecdsa_i15_vrfy_asn1.c */,
+				BE0F8AF2142CD2E6C4B63E38 /* ecdsa_i15_vrfy_raw.c */,
+				BEC6C24CC74092B2DEB3848B /* ecdsa_i31_bits.c */,
+				BE942C03D5CE64BF7CDCC958 /* ecdsa_i31_sign_asn1.c */,
+				BE71E30F9860210A88D950CA /* ecdsa_i31_sign_raw.c */,
+				BE25FFAE65897771A0DF3718 /* ecdsa_i31_vrfy_asn1.c */,
+				BE0C728FC50FF1723ACA564D /* ecdsa_i31_vrfy_raw.c */,
+				BEC6DD3F3112934D9B9DE67A /* ecdsa_rta.c */,
+				BE89320A95A3DA35AFD66A47 /* enc16be.c */,
+				BEA7C91BA19A53458A17F419 /* enc16le.c */,
+				BE6EA44C8EE6BD36729A370E /* enc32be.c */,
+				BEA83D4D5BA100C439780963 /* enc32le.c */,
+				BE8D359DCF0CBE631B93D286 /* enc64be.c */,
+				BEBE7C2839868C92E06F053A /* enc64le.c */,
+				BE96396A84F83C918255FCC0 /* encode_ec_pk8der.c */,
+				BEF1049973F4A59841831710 /* encode_ec_rawder.c */,
+				BEF075DB29E8B09995D55416 /* encode_rsa_pk8der.c */,
+				BEFC3A5F56282C15B4C19769 /* encode_rsa_rawder.c */,
+				BE11B45F7FF903CFE6BAB943 /* gcm.c */,
+				BE605B4B16AF65BABCC59614 /* ghash_ctmul.c */,
+				BE3F33FD7723317C45EA1EB5 /* ghash_ctmul32.c */,
+				BEE22FB79C211DC691E30529 /* ghash_ctmul64.c */,
+				BEE72B6C6C55D6A99FCE323D /* ghash_pclmul.c */,
+				BE260EF0DA9386A3AD37FC64 /* ghash_pwr8.c */,
+				BE375505D185D60305C30FCE /* hkdf.c */,
+				BE5335B7D98D9FF8F035ADEB /* hmac.c */,
+				BE24836D12F1811C341EC930 /* hmac_ct.c */,
+				BEF86405D92F46B93758CF9A /* hmac_drbg.c */,
+				BE6F9299C39D7ED27C37E27F /* i15_add.c */,
+				BE8411EDA47836C0057980A6 /* i15_bitlen.c */,
+				BE30ECFC66AC0D13696B2069 /* i15_decmod.c */,
+				BE439C9FA009BE89E54983B1 /* i15_decode.c */,
+				BE1276A88C8D943EEBE242FF /* i15_decred.c */,
+				BE51D624AD121691E906A105 /* i15_encode.c */,
+				BED354642416100B82DFE75A /* i15_fmont.c */,
+				BE127DC0D7913EFCD55CCEE7 /* i15_iszero.c */,
+				BE5CDF00A342FBB8D6F30733 /* i15_moddiv.c */,
+				BE413C5CA9C618ED2E02F771 /* i15_modpow.c */,
+				BEC4F193E37F875ADFCCB784 /* i15_modpow2.c */,
+				BE80C6FADD9B0C5C7E80F560 /* i15_montmul.c */,
+				BED862C7FB4DF2E62D43B902 /* i15_mulacc.c */,
+				BE74035C83CF65FD4BE7EF27 /* i15_muladd.c */,
+				BE675233E91E1806B52FB3A7 /* i15_ninv15.c */,
+				BE3D5396CCA4F628D19E8C2F /* i15_reduce.c */,
+				BEC3FC3BC13B6C7A330129AB /* i15_rshift.c */,
+				BE10F53A24F222902CA58D72 /* i15_sub.c */,
+				BEC98ADAAF769D610CFC911A /* i15_tmont.c */,
+				BE6E5515278AB5994CA65372 /* i31_add.c */,
+				BEE57EA6FEF906D40D9C24E5 /* i31_bitlen.c */,
+				BE54341E1ACDF76AB2593D2E /* i31_decmod.c */,
+				BE0B20380A8A75CCA8F87138 /* i31_decode.c */,
+				BE42B679854049430D757E92 /* i31_decred.c */,
+				BE4E1929CF6EB494F98DB9D8 /* i31_encode.c */,
+				BECAC51113A9485BFD5837A5 /* i31_fmont.c */,
+				BE69B1DCA1D2CEFC08D235A1 /* i31_iszero.c */,
+				BEFDFA60E9EB7EFC568A8AC7 /* i31_moddiv.c */,
+				BED1A26DC6A303E6B6CBD943 /* i31_modpow.c */,
+				BECC664AF1E2FB54847BC0BD /* i31_modpow2.c */,
+				BE09AFE533D5065F0B208248 /* i31_montmul.c */,
+				BED6E8061B34B812E762AD11 /* i31_mulacc.c */,
+				BE12EF7B9EBF8A58838043C5 /* i31_muladd.c */,
+				BE8EE0CA0881E64027EDDAAF /* i31_ninv31.c */,
+				BE87A57142B234CDFCEB3042 /* i31_reduce.c */,
+				BEB3240F6A19952F27EE6006 /* i31_rshift.c */,
+				BE53961212D58C0C185F8ECB /* i31_sub.c */,
+				BE5B8AF3341B35EB50B52B11 /* i31_tmont.c */,
+				BED83568920FB3C51E00BE6D /* i32_add.c */,
+				BE9FDBDE2977AD156344FF0F /* i32_bitlen.c */,
+				BE765799F8B7A1537E87FC11 /* i32_decmod.c */,
+				BEE779612BE31CFEA3743199 /* i32_decode.c */,
+				BEB28EE78CA485F958472132 /* i32_decred.c */,
+				BE757DBDD51E245679C53DE8 /* i32_div32.c */,
+				BE793A3356C524F3D343F9F3 /* i32_encode.c */,
+				BEC2B7D01BF692F03179FF1E /* i32_fmont.c */,
+				BEA73930E701CF9D724A635A /* i32_iszero.c */,
+				BEB811CDB44C94AF343186E6 /* i32_modpow.c */,
+				BE6F7FC773000650F95733E1 /* i32_montmul.c */,
+				BECA22B3D48663FF45BFA0B6 /* i32_mulacc.c */,
+				BE0C2407D92F3C508CF7A5C4 /* i32_muladd.c */,
+				BE5E9D2DE2AB6BE491AAFB31 /* i32_ninv32.c */,
+				BE145BBF219C391ABDBAAAAE /* i32_reduce.c */,
+				BE38C0D0A444F3FFC0D70CA0 /* i32_sub.c */,
+				BEB9F0002611E64AC1F33953 /* i32_tmont.c */,
+				BE18E5AC55DC0E91431ED062 /* i62_modpow2.c */,
+				BEA6A27C53B8A9D1374A50ED /* md5.c */,
+				BEB480D42069FBA0D0ACBB5C /* md5sha1.c */,
+				BE3F319CE31A8B5C9FB13514 /* mgf1.c */,
+				BE41917A67C951FC0C617E1C /* multihash.c */,
+				BEF3FFBBB71495A148E89013 /* pemdec.c */,
+				BE526D8E1C8405908ED35F2F /* pemenc.c */,
+				BE67DAF290E29D6CA4616DF3 /* poly1305_ctmul.c */,
+				BE7F7FE12D413471FF8B1A98 /* poly1305_ctmul32.c */,
+				BECC461D9DA5A7FF714A20FD /* poly1305_ctmulq.c */,
+				BEE351C38A0FE6A7143BD734 /* poly1305_i15.c */,
+				BE630EA5A0743A11F6FB0737 /* prf.c */,
+				BE69CF1B8C8AAB846F14866A /* prf_md5sha1.c */,
+				BE136822750A380DC6FDA5E0 /* prf_sha256.c */,
+				BE96F20EF6876666A875C37D /* prf_sha384.c */,
+				BEC209A49A3E2900E1E95EA9 /* rsa_default_keygen.c */,
+				BE282A3D7579E5B6C3D25861 /* rsa_default_modulus.c */,
+				BE7FBBFAF4E946E636F7220B /* rsa_default_oaep_decrypt.c */,
+				BE9DDA75E8560F099DE75146 /* rsa_default_oaep_encrypt.c */,
+				BE5F26568F0E0E1D68E2F4B2 /* rsa_default_pkcs1_sign.c */,
+				BE484C319E86D56D99E22A35 /* rsa_default_pkcs1_vrfy.c */,
+				BE5411A85A5DA4B562B3987E /* rsa_default_priv.c */,
+				BEEC4C25279271760A23F2A9 /* rsa_default_privexp.c */,
+				BED7D2AE7A90E3E2D0EFD9CA /* rsa_default_pss_sign.c */,
+				BECECA8A9CF0BA1EED700D22 /* rsa_default_pss_vrfy.c */,
+				BE62948551B31454E4E41AC5 /* rsa_default_pub.c */,
+				BE2D3FB3A00CC8B209FA1E2A /* rsa_default_pubexp.c */,
+				BEB0B239BA7837354F89CF3A /* rsa_i15_keygen.c */,
+				BEFC6BFCC692F68A82D4B941 /* rsa_i15_modulus.c */,
+				BEAE7872F91817614BA24288 /* rsa_i15_oaep_decrypt.c */,
+				BE118F2379773F9000BBDBC4 /* rsa_i15_oaep_encrypt.c */,
+				BEA0D773813AC8E846D2E1A1 /* rsa_i15_pkcs1_sign.c */,
+				BE1B47352E17B15B3783A8FD /* rsa_i15_pkcs1_vrfy.c */,
+				BE411C47CF4B8873D710E064 /* rsa_i15_priv.c */,
+				BE26E9E62B27C6DC2EF00DDE /* rsa_i15_privexp.c */,
+				BE6C4710D42C5BE30E0A0BA9 /* rsa_i15_pss_sign.c */,
+				BE67B97F9D81F2D3FCBF236B /* rsa_i15_pss_vrfy.c */,
+				BE997F517687A3AA3899FB69 /* rsa_i15_pub.c */,
+				BE058F24A9196F8C2939DCB0 /* rsa_i15_pubexp.c */,
+				BE11A8E59C3AE1E13900AD83 /* rsa_i31_keygen.c */,
+				BE3EAC483CBB8E217F611B7E /* rsa_i31_keygen_inner.c */,
+				BE10EC5185405D51559C2281 /* rsa_i31_modulus.c */,
+				BE015B02D53A46FEBDBBF969 /* rsa_i31_oaep_decrypt.c */,
+				BEB21A8D29348EBEC9CB4812 /* rsa_i31_oaep_encrypt.c */,
+				BEBB7D5E580EF4EC22A7F4D2 /* rsa_i31_pkcs1_sign.c */,
+				BE0C3BC760B6AFEC235CA789 /* rsa_i31_pkcs1_vrfy.c */,
+				BE940F37218A9BB2101F9480 /* rsa_i31_priv.c */,
+				BE33FB9CE81951B01C66DBF6 /* rsa_i31_privexp.c */,
+				BEB81F17731EA1BE53E54B11 /* rsa_i31_pss_sign.c */,
+				BEC397BA2AC9F2843E015C4D /* rsa_i31_pss_vrfy.c */,
+				BE1B2E1407B80FCD8F8DEBDC /* rsa_i31_pub.c */,
+				BE869F19A43B1F734D6DCEAE /* rsa_i31_pubexp.c */,
+				BEA819C17411EE1C9FC7F9B2 /* rsa_i32_oaep_decrypt.c */,
+				BE9CCA39CDFF24DE09FA5F89 /* rsa_i32_oaep_encrypt.c */,
+				BE0BA35B59D52B3FE8DD5668 /* rsa_i32_pkcs1_sign.c */,
+				BE843B9565BCB5868FBDD9B7 /* rsa_i32_pkcs1_vrfy.c */,
+				BE53A3E8E6FE839F8DADCD1B /* rsa_i32_priv.c */,
+				BE042691C27F2048C8680CF9 /* rsa_i32_pss_sign.c */,
+				BEC101F92150B08933230096 /* rsa_i32_pss_vrfy.c */,
+				BEE902197FFF0641BFA75F33 /* rsa_i32_pub.c */,
+				BEEFC65F58120D95DF9185D4 /* rsa_i62_keygen.c */,
+				BE3805ADF4DD65FEB44D6832 /* rsa_i62_oaep_decrypt.c */,
+				BEDE2EBDCD0885481D00099B /* rsa_i62_oaep_encrypt.c */,
+				BEC42186745E9AECCDCA5D3E /* rsa_i62_pkcs1_sign.c */,
+				BE68C08C134935FC03AC445D /* rsa_i62_pkcs1_vrfy.c */,
+				BE867D961E6E687C6BB1FB03 /* rsa_i62_priv.c */,
+				BE41B813A3089AD3A2FF41E1 /* rsa_i62_pss_sign.c */,
+				BE07153F85413749833EA170 /* rsa_i62_pss_vrfy.c */,
+				BE2D24F6E6378616CB4E18FF /* rsa_i62_pub.c */,
+				BE7B1C893C8D4D32FB854649 /* rsa_oaep_pad.c */,
+				BE36EFC1454A9FB5FCA8AE4C /* rsa_oaep_unpad.c */,
+				BE634A2959328ABCAE0F6909 /* rsa_pkcs1_sig_pad.c */,
+				BE05732F66F235C0FE1A3E33 /* rsa_pkcs1_sig_unpad.c */,
+				BE8E54FD528CBF09D01BD236 /* rsa_pss_sig_pad.c */,
+				BE31073A8F92DDB8A993BF3C /* rsa_pss_sig_unpad.c */,
+				BE5600FDC50E9ACDCB20AE26 /* rsa_ssl_decrypt.c */,
+				BED3A97F55C8ED717EF7FFC0 /* settings.c */,
+				BE43D9D449E0B439332A02BC /* sha1.c */,
+				BE1144E3F4FED74D66898515 /* sha2big.c */,
+				BEA2C47E90F29DA36DBD3907 /* sha2small.c */,
+				BE13D42ED91E6D1B305C7F15 /* shake.c */,
+				BE34B977ECEE75ACC2213E57 /* skey_decoder.c */,
+				BE7FF4DA22CD9082BC2D8CAC /* ssl_ccert_single_ec.c */,
+				BE98ACCB7A5A0FA71001262F /* ssl_ccert_single_rsa.c */,
+				BE7D6FFADE3D07478D1820A6 /* ssl_client.c */,
+				BE51C429CBC3EBE3493A4103 /* ssl_client_default_rsapub.c */,
+				BECDFA73B361205A4F847F7F /* ssl_client_full.c */,
+				BEC03454D1B3CE02EC93CEDA /* ssl_engine.c */,
+				BE89D762DF9392A16E3FE694 /* ssl_engine_default_aescbc.c */,
+				BE20F8643B67010D74ED2388 /* ssl_engine_default_aesccm.c */,
+				BE142C3E0A9E68A5F6B31F37 /* ssl_engine_default_aesgcm.c */,
+				BE31100D4183B948C1F3B642 /* ssl_engine_default_chapol.c */,
+				BE21FBF736F31312B752597D /* ssl_engine_default_descbc.c */,
+				BE290024AC6FAC27DD7E9704 /* ssl_engine_default_ec.c */,
+				BE3437D6CC0FDB1F1199E57A /* ssl_engine_default_ecdsa.c */,
+				BE9997E6674F257F10D409E4 /* ssl_engine_default_rsavrfy.c */,
+				BE7E4453AC2D4395208DFC8A /* ssl_hashes.c */,
+				BE79AB1E2943B4C37D78CCDD /* ssl_hs_client.c */,
+				BEC9F2AD81E864C1943EBF1D /* ssl_hs_server.c */,
+				BE688AE23B0A309B79766C72 /* ssl_io.c */,
+				BE89BCC6FADFDDBE4C5FD8D8 /* ssl_keyexport.c */,
+				BEF3B50832ADCD3DD2FC830C /* ssl_lru.c */,
+				BE9040824E0413A4E0D4F0C0 /* ssl_rec_cbc.c */,
+				BE5DA1335B888123A2664CE9 /* ssl_rec_ccm.c */,
+				BE44CE130CB1DE77F3B4C7C4 /* ssl_rec_chapol.c */,
+				BE8914824766D3626E6CA938 /* ssl_rec_gcm.c */,
+				BE4083E70E46936BA8AC830A /* ssl_scert_single_ec.c */,
+				BE613C87D941DE448BA2DB58 /* ssl_scert_single_rsa.c */,
+				BE59D3E93128387B2D83485B /* ssl_server.c */,
+				BED824A7CAC98F79C72B057B /* ssl_server_full_ec.c */,
+				BE0691B6619092D3C3FD6D9C /* ssl_server_full_rsa.c */,
+				BEEE6BCA0B95CF92B3E6BA71 /* ssl_server_mine2c.c */,
+				BE9CAD564ED56BD5475A03F9 /* ssl_server_mine2g.c */,
+				BE20F7BD6D585F460FB0FA3F /* ssl_server_minf2c.c */,
+				BE0F7B994F66EDE83B032A6F /* ssl_server_minf2g.c */,
+				BEAE4539FBF02A42FD1A6CB3 /* ssl_server_minr2g.c */,
+				BEC5415C6ACE25C979CDC638 /* ssl_server_minu2g.c */,
+				BE28B8A94809D288881CE3AF /* ssl_server_minv2g.c */,
+				BEA76E7450B87E9FE706AFC2 /* sysrng.c */,
+				BE33BF8835DA277F87280646 /* x509_decoder.c */,
+				BE85D5021FAC5C492DD7A946 /* x509_knownkey.c */,
+				BE2FE6D67B9BCB4C5A219E48 /* x509_minimal.c */,
+				BEE87020909FCE8D4D276F11 /* x509_minimal_full.c */,
+				BEBC172E35CB9441710CBB1A /* bearssl.h */,
+				BECC0731861A985567A35410 /* bearssl_aead.h */,
+				BE86AE8527B57E9F52A32F77 /* bearssl_block.h */,
+				BE04DFB85FF9914C6582D44E /* bearssl_ec.h */,
+				BE379B8B481085D21DB9CFCF /* bearssl_hash.h */,
+				BE3102A1A1026CB1F4F7AA9B /* bearssl_hmac.h */,
+				BEFFC86FA1AD854CB4F5D83A /* bearssl_kdf.h */,
+				BE819DCB05B7964BAEA1BE79 /* bearssl_pem.h */,
+				BEB9B2BFFF8CF9166D6E332A /* bearssl_prf.h */,
+				BED9BCC88162340FAD035E9A /* bearssl_rand.h */,
+				BE7C256C817793133E0C27EA /* bearssl_rsa.h */,
+				BE9341B616ADB7C77F5CEA1F /* bearssl_ssl.h */,
+				BEF080A186E7FCBE3E3D4C6D /* bearssl_x509.h */,
+				BEDE346E3B315EE01D6C9E57 /* config.h */,
+				BEFC446038126D8DFA21CB40 /* inner.h */,
+				BE3BA33CA91637693D19070D /* LICENSE.txt */,
+			);
+			name = "BearSSL";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -461,6 +1404,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BE626D20F211934AD6AA5828 /* cacert.pem in Resources */,
 				241D34E12FF9D00F002E1482 /* InfoPlist.strings in Resources */,
 				241D34E92FF9D00F002E1482 /* Default.png in Resources */,
 				241D34EB2FF9D00F002E1482 /* Default@2x.png in Resources */,
@@ -520,6 +1464,302 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BE8F808E7A84F7157DC94273 /* LCSHTTPS.c in Sources */,
+				BE49459EF28C1C19A1D9F955 /* LCSTLSProtocol.m in Sources */,
+				BE86C553189DE522B0CD30AF /* aes_big_cbcdec.c in Sources */,
+				BE747A0504F292C9DF76AC92 /* aes_big_cbcenc.c in Sources */,
+				BECDFE83F02FE9947DBC7FFF /* aes_big_ctr.c in Sources */,
+				BE609FCCD8C271DB50946FAF /* aes_big_ctrcbc.c in Sources */,
+				BEEB682176429EECD785DE45 /* aes_big_dec.c in Sources */,
+				BED954D0FEF04CA2CA9C8C0B /* aes_big_enc.c in Sources */,
+				BE78CA51449011F2B0EFE143 /* aes_common.c in Sources */,
+				BE8B16607963F12EB272E251 /* aes_ct.c in Sources */,
+				BE063EE485ED601E1603C831 /* aes_ct64.c in Sources */,
+				BE1CE759C55D2C7480309A25 /* aes_ct64_cbcdec.c in Sources */,
+				BE554ECD4752F9204955EB85 /* aes_ct64_cbcenc.c in Sources */,
+				BE312B10DDED7B4C8B5A63B3 /* aes_ct64_ctr.c in Sources */,
+				BE1646B966DC8BF5EC2C301B /* aes_ct64_ctrcbc.c in Sources */,
+				BE41195112A14493B070029B /* aes_ct64_dec.c in Sources */,
+				BEC1FAAAF0778F8055D984E2 /* aes_ct64_enc.c in Sources */,
+				BEA591A0BA28FDCEA3F6BA7B /* aes_ct_cbcdec.c in Sources */,
+				BE01ADCA372F785C343858EB /* aes_ct_cbcenc.c in Sources */,
+				BEBFE708DD2AFA682970A361 /* aes_ct_ctr.c in Sources */,
+				BED799218C1C48AF7F4CCF18 /* aes_ct_ctrcbc.c in Sources */,
+				BEF11DF3F8DD91481036451D /* aes_ct_dec.c in Sources */,
+				BEAE4531D1CA6D94A874AE5B /* aes_ct_enc.c in Sources */,
+				BEB87FBEFC3E04EA457A740C /* aes_pwr8.c in Sources */,
+				BE08B82F129496EC51FB470F /* aes_pwr8_cbcdec.c in Sources */,
+				BED2791CFEE62E2F38BB7C81 /* aes_pwr8_cbcenc.c in Sources */,
+				BE88E44BD56C650814F869AB /* aes_pwr8_ctr.c in Sources */,
+				BE485BFABEA0E40E5EAE222B /* aes_pwr8_ctrcbc.c in Sources */,
+				BEFE110E03541D78D6671529 /* aes_small_cbcdec.c in Sources */,
+				BE05E16B63F50A3AD7F20969 /* aes_small_cbcenc.c in Sources */,
+				BEC31FB41661337E2538AE2F /* aes_small_ctr.c in Sources */,
+				BECFCFFFD6EDB4F986E44FA9 /* aes_small_ctrcbc.c in Sources */,
+				BEE81CE058AD57ABAE474116 /* aes_small_dec.c in Sources */,
+				BE446E20CBEEF883E9721C9B /* aes_small_enc.c in Sources */,
+				BEEE7E4487732C365C01DA68 /* aes_x86ni.c in Sources */,
+				BEC58708494DD36B25F225AC /* aes_x86ni_cbcdec.c in Sources */,
+				BE08C7331912FFD4C5988DB6 /* aes_x86ni_cbcenc.c in Sources */,
+				BE526F7C8E58AB950D201AA0 /* aes_x86ni_ctr.c in Sources */,
+				BE316076BB0EE41B5C7DD07E /* aes_x86ni_ctrcbc.c in Sources */,
+				BE780C02F5265ECEE0FF94DF /* aesctr_drbg.c in Sources */,
+				BEF33C15C91A61B6C46527AA /* asn1enc.c in Sources */,
+				BEB34ED5665B872C143C66B5 /* ccm.c in Sources */,
+				BEE824FAEF72683CE47DE7C0 /* ccopy.c in Sources */,
+				BE0F5D3AB55B9204E298CB8C /* chacha20_ct.c in Sources */,
+				BEE6FA570145AC8C543D8B7F /* chacha20_sse2.c in Sources */,
+				BE9A328A3A46F439B4807CF0 /* dec16be.c in Sources */,
+				BED9CF1126C5ACB6E3458D0C /* dec16le.c in Sources */,
+				BEC0BD4CD627EEEA731D8BEB /* dec32be.c in Sources */,
+				BE5B3329B8C63A6EE41226A4 /* dec32le.c in Sources */,
+				BEF0FFC9EE36422ECEEFB614 /* dec64be.c in Sources */,
+				BE9F27759B131C99A0A0B02A /* dec64le.c in Sources */,
+				BE57849B6A82FBF3C91EB215 /* des_ct.c in Sources */,
+				BE3F420FCD828B9BEEDF6A34 /* des_ct_cbcdec.c in Sources */,
+				BEAEDA1321FC9CAEA5A769F2 /* des_ct_cbcenc.c in Sources */,
+				BEE74D8F8E88224546394325 /* des_support.c in Sources */,
+				BEC6C63BB5737FA84910C69D /* des_tab.c in Sources */,
+				BE1EA7BE5D76DEAAF9F03335 /* des_tab_cbcdec.c in Sources */,
+				BE398767AD3B5DD2BE5F6879 /* des_tab_cbcenc.c in Sources */,
+				BE72A29C4AFFBAA4BBE836D8 /* dig_oid.c in Sources */,
+				BE7B147D37526818ECA338F8 /* dig_size.c in Sources */,
+				BED54274CC84691523082060 /* eax.c in Sources */,
+				BE02D8D2DE209467799638CE /* ec_all_m15.c in Sources */,
+				BECCDD0B3DE910060F7AF1E3 /* ec_all_m31.c in Sources */,
+				BE331D011EC1B7B3730C6F20 /* ec_c25519_i15.c in Sources */,
+				BE2ED6962DF06C6E1501140C /* ec_c25519_i31.c in Sources */,
+				BE3F0136903630AACF4EF83F /* ec_c25519_m15.c in Sources */,
+				BE49AB4043D0F6527B1BA9F7 /* ec_c25519_m31.c in Sources */,
+				BE1423A439295F1107075147 /* ec_c25519_m62.c in Sources */,
+				BE4CCA80B1EFCEC3A0F2FAF8 /* ec_c25519_m64.c in Sources */,
+				BE6000DBAC45F881EDEFF387 /* ec_curve25519.c in Sources */,
+				BEF3B572A5E9D640B7963B4E /* ec_default.c in Sources */,
+				BE8DAF31B5EF5D5945D3FBD5 /* ec_keygen.c in Sources */,
+				BED1B40B8E0D3A92E0C0A291 /* ec_p256_m15.c in Sources */,
+				BEC58A59D663675CB87EBD3E /* ec_p256_m31.c in Sources */,
+				BE794E00148CBBD273E6BBA1 /* ec_p256_m62.c in Sources */,
+				BE1452EE53ED1F3C664E92CE /* ec_p256_m64.c in Sources */,
+				BEF262C979A310CD564A713D /* ec_prime_i15.c in Sources */,
+				BE1710E0755B6FBBFE9CF027 /* ec_prime_i31.c in Sources */,
+				BE6F55C8D23B270BC81B4114 /* ec_pubkey.c in Sources */,
+				BEBCD0F63B69C75011C440CE /* ec_secp256r1.c in Sources */,
+				BE729DEA4FE380DEB297349E /* ec_secp384r1.c in Sources */,
+				BE0CB96EECB8E394ED002839 /* ec_secp521r1.c in Sources */,
+				BE779B767CA958DEFDC13966 /* ecdsa_atr.c in Sources */,
+				BED5D1818195EBE3B08DE301 /* ecdsa_default_sign_asn1.c in Sources */,
+				BE20FE5B1EAD1132DB5054FF /* ecdsa_default_sign_raw.c in Sources */,
+				BE60455EF56B9A357C10A655 /* ecdsa_default_vrfy_asn1.c in Sources */,
+				BE9E65849C31D47FCBAB283A /* ecdsa_default_vrfy_raw.c in Sources */,
+				BECB07998D6792B9C122A7C9 /* ecdsa_i15_bits.c in Sources */,
+				BE509D40C6A6348D0196C065 /* ecdsa_i15_sign_asn1.c in Sources */,
+				BEB864BA155A65A928D10214 /* ecdsa_i15_sign_raw.c in Sources */,
+				BE3801955872A8093C332A1B /* ecdsa_i15_vrfy_asn1.c in Sources */,
+				BE983364BC707D75F9C2DE8E /* ecdsa_i15_vrfy_raw.c in Sources */,
+				BE2460EFD5AF2C097F0040DF /* ecdsa_i31_bits.c in Sources */,
+				BED54D86C1A2F8DD83B80F3A /* ecdsa_i31_sign_asn1.c in Sources */,
+				BE1E8C45C2A12CE66C6FC91F /* ecdsa_i31_sign_raw.c in Sources */,
+				BE3D37A83F277A8FF17411C2 /* ecdsa_i31_vrfy_asn1.c in Sources */,
+				BE017B2672A2ADD26F5F150A /* ecdsa_i31_vrfy_raw.c in Sources */,
+				BE624FA577A9726D2CE96B2D /* ecdsa_rta.c in Sources */,
+				BE05EBBEEF6D2EAAB93A7866 /* enc16be.c in Sources */,
+				BE85C8AD564BA8E717898DC9 /* enc16le.c in Sources */,
+				BEDF86D3A517204E6889BFB9 /* enc32be.c in Sources */,
+				BE6B06E551E4FEF80B7E5CD9 /* enc32le.c in Sources */,
+				BE640731585C3FE1E2BF2B27 /* enc64be.c in Sources */,
+				BEC7FE8B6DB12B9DB0059233 /* enc64le.c in Sources */,
+				BEF68634061AD90D5E21F526 /* encode_ec_pk8der.c in Sources */,
+				BE423EE040DB2F82F890C715 /* encode_ec_rawder.c in Sources */,
+				BE4F3642FD9D3135B46C8A94 /* encode_rsa_pk8der.c in Sources */,
+				BE95177F8247FA3045A30539 /* encode_rsa_rawder.c in Sources */,
+				BE481A50FC946CD077DBC4B9 /* gcm.c in Sources */,
+				BEF24BD1FAFDB0D0CDF06D33 /* ghash_ctmul.c in Sources */,
+				BE2EF1B6BB3C9B9ED2DE85B3 /* ghash_ctmul32.c in Sources */,
+				BE08F2EB927EC079B29F8EC7 /* ghash_ctmul64.c in Sources */,
+				BE9DC38A3B8C0953DDEF952F /* ghash_pclmul.c in Sources */,
+				BE192889D24ADCB9D202C5C8 /* ghash_pwr8.c in Sources */,
+				BE56B101B90AD336C089AC03 /* hkdf.c in Sources */,
+				BE060C933AA5C8FCDCD42C1D /* hmac.c in Sources */,
+				BEB9238447BD76083E105792 /* hmac_ct.c in Sources */,
+				BE6C18B00AFCBF42433357D5 /* hmac_drbg.c in Sources */,
+				BEA7088BEA6C8D565FBBE067 /* i15_add.c in Sources */,
+				BEF2851C05A44740338E6C88 /* i15_bitlen.c in Sources */,
+				BEA537E3BE5B0763223DE19A /* i15_decmod.c in Sources */,
+				BE4539ECB7E94927E3A30F6E /* i15_decode.c in Sources */,
+				BE26BED5FB4D8EAE1EFBA37E /* i15_decred.c in Sources */,
+				BEB5F636F216AC7DD32E93FE /* i15_encode.c in Sources */,
+				BE1E0902A3972255405C91DB /* i15_fmont.c in Sources */,
+				BE5F17135A8FC542075F62B8 /* i15_iszero.c in Sources */,
+				BE3A60BA3F11AF3EEC6CE7F1 /* i15_moddiv.c in Sources */,
+				BEB5439775C22D4331D4F0EE /* i15_modpow.c in Sources */,
+				BE8A90C4DE1DFF4381203318 /* i15_modpow2.c in Sources */,
+				BE63E4C4044B0DC7C34D8FF3 /* i15_montmul.c in Sources */,
+				BE69AE1A9D00D9FF29C79D02 /* i15_mulacc.c in Sources */,
+				BEEAA08BE2FA8FFB6248CCB0 /* i15_muladd.c in Sources */,
+				BEF3BA4CE7C01A697E561DCD /* i15_ninv15.c in Sources */,
+				BE2CDC9E776237ACF1E49C64 /* i15_reduce.c in Sources */,
+				BE8A4F41F4A67A86F2CCB518 /* i15_rshift.c in Sources */,
+				BE01D55379DFB2889AF0D817 /* i15_sub.c in Sources */,
+				BEDE178348E50C9E7B7A2A8A /* i15_tmont.c in Sources */,
+				BEC37B5D6FD3A87EA9E41AC6 /* i31_add.c in Sources */,
+				BE8241E78E7D3C9BC5DABB68 /* i31_bitlen.c in Sources */,
+				BE844D24E79B28A983A5A79F /* i31_decmod.c in Sources */,
+				BEC18DB48DE868CF59D6677A /* i31_decode.c in Sources */,
+				BE30F30456ACF1AF136C5A60 /* i31_decred.c in Sources */,
+				BE5AD98CCCC25C5CF4FD94FB /* i31_encode.c in Sources */,
+				BE3198A7014C80915CB6AD7F /* i31_fmont.c in Sources */,
+				BE5A5B2399865AEF90C14611 /* i31_iszero.c in Sources */,
+				BE31168DC4F1FFA71EFAD639 /* i31_moddiv.c in Sources */,
+				BE84725B4CD46D5C331C92B9 /* i31_modpow.c in Sources */,
+				BEA12BA1209D4C3625CA42DB /* i31_modpow2.c in Sources */,
+				BEEEAB8D519716DAFA8ED727 /* i31_montmul.c in Sources */,
+				BEF2979CAF780632264D96C3 /* i31_mulacc.c in Sources */,
+				BE955F8FCB9BA29D2F56003E /* i31_muladd.c in Sources */,
+				BED28AD167C822D436102A3C /* i31_ninv31.c in Sources */,
+				BE6E4EBE9645DFCF408C8943 /* i31_reduce.c in Sources */,
+				BE62554F1B85CAF7BB05F863 /* i31_rshift.c in Sources */,
+				BE861A357B287520CB73F5D1 /* i31_sub.c in Sources */,
+				BE87E462A0BDEA030A39871F /* i31_tmont.c in Sources */,
+				BE049C81A2247463FB53189C /* i32_add.c in Sources */,
+				BEA01A091E27AA5C86DACE19 /* i32_bitlen.c in Sources */,
+				BEE6F430F0409CAA68A3DB04 /* i32_decmod.c in Sources */,
+				BEA938351DC88B2F78C48007 /* i32_decode.c in Sources */,
+				BED2A5932F40B6C31DC13C2C /* i32_decred.c in Sources */,
+				BE3EAFFE911423BA59CA7C51 /* i32_div32.c in Sources */,
+				BEAB812D4EFB3FB7EABD2E25 /* i32_encode.c in Sources */,
+				BEA976B7E59EAE63124F3A99 /* i32_fmont.c in Sources */,
+				BE20E42C734317C178A54373 /* i32_iszero.c in Sources */,
+				BE0A4AE71B617B6785A03278 /* i32_modpow.c in Sources */,
+				BE8AC76A5DC07477A3DE065B /* i32_montmul.c in Sources */,
+				BE92A02326E21EF674797D88 /* i32_mulacc.c in Sources */,
+				BE2AEB7A2AC9DC714EEA49BC /* i32_muladd.c in Sources */,
+				BE8D9AC87CAB0358DF390825 /* i32_ninv32.c in Sources */,
+				BEBD41E69FD2A38B1768FC10 /* i32_reduce.c in Sources */,
+				BE56F060DAE0BF789AD03C6A /* i32_sub.c in Sources */,
+				BEC2011523974AFE656C7EF9 /* i32_tmont.c in Sources */,
+				BE0FC92F19E57177950739A2 /* i62_modpow2.c in Sources */,
+				BEBBA1BF29EB663D5F7D2A75 /* md5.c in Sources */,
+				BE034668CDFBA18CD2A2D139 /* md5sha1.c in Sources */,
+				BE041CEF1B477B1F838F0CB6 /* mgf1.c in Sources */,
+				BE3308DEB86729BA71285CB4 /* multihash.c in Sources */,
+				BE5BDE3BFC0BF91C2C07B786 /* pemdec.c in Sources */,
+				BE6650946DDD7C90FB6D202E /* pemenc.c in Sources */,
+				BE8782EEED3D1BE89EA8E1FC /* poly1305_ctmul.c in Sources */,
+				BE8A989169BC15DCD56BAFD2 /* poly1305_ctmul32.c in Sources */,
+				BE359F354C52C09ACB27AC51 /* poly1305_ctmulq.c in Sources */,
+				BE3CD2DAC9F12E48141CC63A /* poly1305_i15.c in Sources */,
+				BE6DD2F5E8F397D123FFB725 /* prf.c in Sources */,
+				BE06A06C8CFF8C1252E12E61 /* prf_md5sha1.c in Sources */,
+				BE397C05B40B78FE463533BE /* prf_sha256.c in Sources */,
+				BE11504D3F1B9A7EC4C20BAC /* prf_sha384.c in Sources */,
+				BEA59AF5712488F4B3A5A1CE /* rsa_default_keygen.c in Sources */,
+				BEF624D512C9436F546633C9 /* rsa_default_modulus.c in Sources */,
+				BE0FFD88BC41D8B3F99A9005 /* rsa_default_oaep_decrypt.c in Sources */,
+				BEB0A8EE135CB29DCEAC05B7 /* rsa_default_oaep_encrypt.c in Sources */,
+				BE9DE62401F8E1EC39F12DF2 /* rsa_default_pkcs1_sign.c in Sources */,
+				BEBBCAA57118B01A5CEB55EB /* rsa_default_pkcs1_vrfy.c in Sources */,
+				BE6135E86366A0DE5C0A9745 /* rsa_default_priv.c in Sources */,
+				BE370D3279A6AA65F649B081 /* rsa_default_privexp.c in Sources */,
+				BE446C37EE7C6CDA329C11E6 /* rsa_default_pss_sign.c in Sources */,
+				BE0CCEFA45147D98534CC4A9 /* rsa_default_pss_vrfy.c in Sources */,
+				BE07E11C7D637B558A63A4FC /* rsa_default_pub.c in Sources */,
+				BE994DF34240EEAB9D66762E /* rsa_default_pubexp.c in Sources */,
+				BE0A720E3ABFCC476C72E2DC /* rsa_i15_keygen.c in Sources */,
+				BE604ED0429932DCEF1DE79F /* rsa_i15_modulus.c in Sources */,
+				BE834A8A9373482E4FFFA442 /* rsa_i15_oaep_decrypt.c in Sources */,
+				BE6EC7A5053217DA015C7A06 /* rsa_i15_oaep_encrypt.c in Sources */,
+				BE87E9A064BE4470D0F5AC49 /* rsa_i15_pkcs1_sign.c in Sources */,
+				BE62931D93CE5DF493E75850 /* rsa_i15_pkcs1_vrfy.c in Sources */,
+				BE9133509AAEC514C302E5EC /* rsa_i15_priv.c in Sources */,
+				BE1F66DA7AEA95A7AF7BA4AD /* rsa_i15_privexp.c in Sources */,
+				BE24510341DAA9BE1EF3A43C /* rsa_i15_pss_sign.c in Sources */,
+				BEDDAA3F0DC51F87F06A7F4A /* rsa_i15_pss_vrfy.c in Sources */,
+				BEFCBE59F6609068E6EEAC70 /* rsa_i15_pub.c in Sources */,
+				BE6E353B243F1B92D5EA4982 /* rsa_i15_pubexp.c in Sources */,
+				BE19A58E145A12E115AFF1AF /* rsa_i31_keygen.c in Sources */,
+				BE830AEE3F233E213FEFAF86 /* rsa_i31_keygen_inner.c in Sources */,
+				BE1F99A6D221CC42542887D4 /* rsa_i31_modulus.c in Sources */,
+				BE56BD607CE0E4EC8F411EDB /* rsa_i31_oaep_decrypt.c in Sources */,
+				BE3E501138389D629C93D043 /* rsa_i31_oaep_encrypt.c in Sources */,
+				BEF07A20D7776BB6A1E76680 /* rsa_i31_pkcs1_sign.c in Sources */,
+				BE132AD38DBCA44DE6E85D08 /* rsa_i31_pkcs1_vrfy.c in Sources */,
+				BEDFC595AABFCDCD317F75AC /* rsa_i31_priv.c in Sources */,
+				BEE159C58E2E6AD1DC6C7BBD /* rsa_i31_privexp.c in Sources */,
+				BED5030229F4F70ED7298CB4 /* rsa_i31_pss_sign.c in Sources */,
+				BE08101A207C4B41FB8AED46 /* rsa_i31_pss_vrfy.c in Sources */,
+				BE754C9A710739795630E373 /* rsa_i31_pub.c in Sources */,
+				BE8A8D79ECCD5D9A055D0CB8 /* rsa_i31_pubexp.c in Sources */,
+				BE6FAB643E93FCF6DA5B979D /* rsa_i32_oaep_decrypt.c in Sources */,
+				BED2986A8B9F3C92F9A80FD5 /* rsa_i32_oaep_encrypt.c in Sources */,
+				BE37946B7E76A3C14CB2BBC0 /* rsa_i32_pkcs1_sign.c in Sources */,
+				BE40A34C79C1A7F0AA6E506F /* rsa_i32_pkcs1_vrfy.c in Sources */,
+				BE59BA776A992B3F0406F2DD /* rsa_i32_priv.c in Sources */,
+				BECDC0CFC768849F2B5F1B53 /* rsa_i32_pss_sign.c in Sources */,
+				BEB4F2CAFA1302B4A14957C1 /* rsa_i32_pss_vrfy.c in Sources */,
+				BEFE72C36D838B7A67827844 /* rsa_i32_pub.c in Sources */,
+				BE736C4F6C2B031C870CA128 /* rsa_i62_keygen.c in Sources */,
+				BE3089BD1E9379909E445384 /* rsa_i62_oaep_decrypt.c in Sources */,
+				BE7BE168CA068212B8D03B9E /* rsa_i62_oaep_encrypt.c in Sources */,
+				BEABBD74AD07B3B644EEB820 /* rsa_i62_pkcs1_sign.c in Sources */,
+				BE352653BB269D8CEA82C98A /* rsa_i62_pkcs1_vrfy.c in Sources */,
+				BE2FFF467F2AABC78E65B5D7 /* rsa_i62_priv.c in Sources */,
+				BECE421D9F4C1646B7233AE5 /* rsa_i62_pss_sign.c in Sources */,
+				BEC4218C70C759247CE48DC1 /* rsa_i62_pss_vrfy.c in Sources */,
+				BE71F986D8A0B12A76AEE394 /* rsa_i62_pub.c in Sources */,
+				BE3C1D3B07D582B220CF6E30 /* rsa_oaep_pad.c in Sources */,
+				BE983E3522D4FD074DD839A3 /* rsa_oaep_unpad.c in Sources */,
+				BE4F26CFC5C3888D1209EA29 /* rsa_pkcs1_sig_pad.c in Sources */,
+				BE5D14024F5F57699DDB435E /* rsa_pkcs1_sig_unpad.c in Sources */,
+				BE747248B299C82F66D0B1C3 /* rsa_pss_sig_pad.c in Sources */,
+				BEF2B637C8610D754070AFD0 /* rsa_pss_sig_unpad.c in Sources */,
+				BE503C71B7607C6D8452BE97 /* rsa_ssl_decrypt.c in Sources */,
+				BEB872260B1912E32EB747A8 /* settings.c in Sources */,
+				BED974720B539B3BE41EF9E9 /* sha1.c in Sources */,
+				BE412A77E00434A73D940F05 /* sha2big.c in Sources */,
+				BE6DA3731A1ECF79A4CBD74D /* sha2small.c in Sources */,
+				BE7EF67339952243BFB8BA26 /* shake.c in Sources */,
+				BECA2F1D45C8C9B00B8DB4B2 /* skey_decoder.c in Sources */,
+				BEDB5B7FD007B3466986B6D0 /* ssl_ccert_single_ec.c in Sources */,
+				BE17ACF41981C2E89DF3FE51 /* ssl_ccert_single_rsa.c in Sources */,
+				BEC3D07F4B2E7D248031014D /* ssl_client.c in Sources */,
+				BE55100669446A2B236F6210 /* ssl_client_default_rsapub.c in Sources */,
+				BECFFE3D1EFBCAC107633B09 /* ssl_client_full.c in Sources */,
+				BE9E450187324253CEBC0B9A /* ssl_engine.c in Sources */,
+				BE4C87211829DAF570B17352 /* ssl_engine_default_aescbc.c in Sources */,
+				BECC76CD3E7C72D8832E664C /* ssl_engine_default_aesccm.c in Sources */,
+				BEB02810A3C4B6B98BBEBFA2 /* ssl_engine_default_aesgcm.c in Sources */,
+				BEF1FC592022D69EC46CCF62 /* ssl_engine_default_chapol.c in Sources */,
+				BE3D2CAEC82141B9FFCFA99C /* ssl_engine_default_descbc.c in Sources */,
+				BE9D6C9BDFD6ED8C2CA275ED /* ssl_engine_default_ec.c in Sources */,
+				BEF69832D3CEC6BFEAAC7F87 /* ssl_engine_default_ecdsa.c in Sources */,
+				BE5D8F945663DA293EE62068 /* ssl_engine_default_rsavrfy.c in Sources */,
+				BE57CEFFBDF4E5A66F74640E /* ssl_hashes.c in Sources */,
+				BECF3A189B10148EDFA83B54 /* ssl_hs_client.c in Sources */,
+				BEA728E04F22B8C57625213B /* ssl_hs_server.c in Sources */,
+				BE4F7852CA9788844CA849F1 /* ssl_io.c in Sources */,
+				BEE56C8B865630CA4EEE77C3 /* ssl_keyexport.c in Sources */,
+				BEBC0D4D7B27D44E9DFEE4FF /* ssl_lru.c in Sources */,
+				BEA573D940E429F3C10A0183 /* ssl_rec_cbc.c in Sources */,
+				BE272260CC8B08142C80DB1E /* ssl_rec_ccm.c in Sources */,
+				BE50587A4CD30FC5F6F76460 /* ssl_rec_chapol.c in Sources */,
+				BE7384B05F4C451E42902D40 /* ssl_rec_gcm.c in Sources */,
+				BE1FB6168C7BA1A4910879A9 /* ssl_scert_single_ec.c in Sources */,
+				BEFBC554D4B041B576A862D4 /* ssl_scert_single_rsa.c in Sources */,
+				BED602645F03D26A40C81883 /* ssl_server.c in Sources */,
+				BEE0E25BBB01887D576C89C6 /* ssl_server_full_ec.c in Sources */,
+				BEBD4F9B87362E5990DDC262 /* ssl_server_full_rsa.c in Sources */,
+				BED55D2D04925FD8B9AB25D4 /* ssl_server_mine2c.c in Sources */,
+				BE9E36D70719526A96D16FC2 /* ssl_server_mine2g.c in Sources */,
+				BE42321CB4BAB2A67502DBD7 /* ssl_server_minf2c.c in Sources */,
+				BE664CEB8345AD2E88973EAC /* ssl_server_minf2g.c in Sources */,
+				BE74BAC067A6A5276C3E9893 /* ssl_server_minr2g.c in Sources */,
+				BEAAFEB1E9B9EF0DA794B2C9 /* ssl_server_minu2g.c in Sources */,
+				BE363787E2DEAFFC5933EAFA /* ssl_server_minv2g.c in Sources */,
+				BED0FBFA7938443F7BF994D5 /* sysrng.c in Sources */,
+				BEDEE5A9BFC23D5239FBFF57 /* x509_decoder.c in Sources */,
+				BEEF17613D1237AADCE23679 /* x509_knownkey.c in Sources */,
+				BE72E19C11304A60B34D545E /* x509_minimal.c in Sources */,
+				BE0E0E1740A5343DE124925B /* x509_minimal_full.c in Sources */,
 				241D34E32FF9D00F002E1482 /* main.m in Sources */,
 				241D34E72FF9D00F002E1482 /* LCSAppDelegate.m in Sources */,
 				24CE8E922FFA88E2004A4F69 /* LCSHomeViewController.m in Sources */,
