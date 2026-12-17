@@ -12,7 +12,7 @@
 #import "LCSProfileViewController.h"
 #import "LCSSettingsViewController.h"
 #import "LCSLoginViewController.h"
-
+#import <AVFoundation/AVFoundation.h>
 
 @interface LCSHomeViewController () {
     UITableView *_tableView;
@@ -20,6 +20,9 @@
     NSArray *_activeGames;
 
     BOOL _loggedIn;
+    BOOL _isSeeking;
+    NSIndexPath *_seekingIndexPath;
+    AVAudioPlayer *_gameFoundSound;
 }
 @end
 
@@ -29,15 +32,23 @@
 clickedButtonAtIndex:(NSInteger)buttonIndex {
 
     if (_loggedIn) {
-
+        
         if (buttonIndex == 0) {
+            
+            [self signOut];
+            
+        } else if (buttonIndex == 1) {
+            
             LCSProfileViewController *vc = [LCSProfileViewController new];
             [self.navigationController pushViewController:vc animated:YES];
-        } else if (buttonIndex == 1) {
+            
+        } else if (buttonIndex == 2) {
+            
             LCSSettingsViewController *vc = [LCSSettingsViewController new];
             [self.navigationController pushViewController:vc animated:YES];
+            
         }
-
+        
     } else {
 
         if (buttonIndex == 0) {
@@ -54,16 +65,33 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 - (void)viewDidLoad {
     [super viewDidLoad];
 
-    self.title = @"Play";
+    self.title = @"Home";
 
     [[NSNotificationCenter defaultCenter]
      addObserver:self
      selector:@selector(loginChanged:)
      name:@"LCSLoginChanged"
      object:nil];
-
+    
+    [[NSNotificationCenter defaultCenter]
+     addObserver:self
+     selector:@selector(gameStarted:)
+     name:LCSAPIClientGameStartNotification
+     object:nil];
+    
     _quickTimes = @[@"1+0", @"2+1", @"3+0", @"3+2", @"5+0", @"10+0"];
     _activeGames = @[];
+    
+    NSString *soundPath = [[NSBundle mainBundle] pathForResource:@"bong"
+                                                          ofType:@"mp3"];
+    
+    if (soundPath) {
+        NSURL *soundURL = [NSURL fileURLWithPath:soundPath];
+        
+        _gameFoundSound = [[AVAudioPlayer alloc] initWithContentsOfURL:soundURL
+                                                                 error:nil];
+        [_gameFoundSound prepareToPlay];
+    }
 
     [self setupTable];
     [self checkAuthentication];
@@ -139,11 +167,11 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
                 initWithTitle:nil
                 delegate:self
                 cancelButtonTitle:@"Cancel"
-                destructiveButtonTitle:nil
+                destructiveButtonTitle:@"Sign Out"
                 otherButtonTitles:@"Profile",
-                                  @"Settings",
-                                  nil];
-
+                @"Settings",
+                nil];
+        
     } else {
 
         menu = [[UIActionSheet alloc]
@@ -229,10 +257,19 @@ titleForHeaderInSection:(NSInteger)section {
     }
     
     if (indexPath.section == 0) {
-        cell.textLabel.text = _quickTimes[indexPath.row];
-        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        
+        if (_isSeeking &&
+            [_seekingIndexPath isEqual:indexPath]) {
+            
+            cell.textLabel.text = @"Cancel Seek";
+            cell.accessoryType = UITableViewCellAccessoryNone;
+            
+        } else {
+            
+            cell.textLabel.text = _quickTimes[indexPath.row];
+            cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        }
     }
-    
     if (_loggedIn && indexPath.section == 1) {
         NSDictionary *game = _activeGames[indexPath.row];
 
@@ -246,7 +283,10 @@ titleForHeaderInSection:(NSInteger)section {
     }
     
     if (indexPath.section == 2) {
-        cell.textLabel.text = @"Browse Lobby";
+        // cell.textLabel.text = @"Browse Lobby";
+        cell.textLabel.text = @"Open Test Chess Board"; // temporary label for testing
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+    
     }
     
     return cell;
@@ -260,9 +300,35 @@ titleForHeaderInSection:(NSInteger)section {
     
 // Quick play
 if (indexPath.section == 0) {
+    if (_isSeeking) {
+        
+        if ([_seekingIndexPath isEqual:indexPath]) {
+            
+            NSLog(@"Cancelling seek");
+            
+            [[LCSAPIClient shared] cancelActiveSeek];
+            
+            _isSeeking = NO;
+            _seekingIndexPath = nil;
+            
+            [_tableView reloadData];
+            
+        }
+        
+        return;
+    }
+    
     NSString *tc = _quickTimes[indexPath.row];
+    
+    _isSeeking = YES;
+    _seekingIndexPath = indexPath;
+    
+    [_tableView reloadData];
+    
     [self createSeek:tc];
+    
     return;
+
 }
 
 // Active games (only when logged in)
@@ -284,13 +350,39 @@ if (_loggedIn && indexPath.section == 1) {
     return;
 }
 
-// Lobby
-NSLog(@"Lobby tapped"); 
+    // Temporary chess board test
+    if ((_loggedIn && indexPath.section == 2) ||
+        (!_loggedIn && indexPath.section == 1)) {
+        
+        LCSGameViewController *vc =
+        [[LCSGameViewController alloc] initWithGameId:@"test-game"];
+        
+        [self.navigationController pushViewController:vc animated:YES];
+        
+        return;
+    }
+}
+
+- (void)signOut {
+    
+    [[NSUserDefaults standardUserDefaults]
+     removeObjectForKey:@"lcs_access_token"];
+    
+    [[NSUserDefaults standardUserDefaults] synchronize];
+    
+    _loggedIn = NO;
+    _activeGames = @[];
+    
+    [self setupNavigationBarItems];
+    [_tableView reloadData];
+    
+    NSLog(@"Signed out successfully");
 }
 
 #pragma mark - Actions
 
 - (void)createSeek:(NSString *)tc {
+    
     if (!_loggedIn) {
         UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Sign In Required"
                         message:@"Please sign in before starting a game."
@@ -307,7 +399,6 @@ NSLog(@"Lobby tapped");
     NSInteger increment = (parts.count > 1) ? [[parts lastObject] integerValue] : 0;
     
     (void)minutes; // silence unused warning in legacy build
-    NSInteger seconds = minutes * 60;
     
     // Official Board API params:
     // - time: minutes
@@ -327,16 +418,47 @@ NSLog(@"Lobby tapped");
     // Legacy code path: still using POST directly for now; matchmaking result will be handled
     // by the authoritative /api/stream/event SSE in LCSAPIClient once the app starts the stream.
     // Prefer using -seekGameWithClock:... in LCSAPIClient for full real-time behavior.
-[[LCSAPIClient shared] seekGameWithClock:seconds
-                              increment:incrementSeconds
-                                  rated:NO
-                             completion:^(NSError *error) {
-
-    if (error) {
-        NSLog(@"SEEK ERROR: %@", error);
-    } else {
-        NSLog(@"Seek completed.");
-    }
-
+    [[LCSAPIClient shared] seekGameWithClock:minutes
+                                   increment:incrementSeconds
+                                       rated:NO
+                                  completion:^(NSError *error) {
+                                      
+                                      dispatch_async(dispatch_get_main_queue(), ^{
+                                          
+                                          if (error) {
+                                              
+                                              NSLog(@"SEEK ERROR: %@", error);
+                                              
+                                              _isSeeking = NO;
+                                              _seekingIndexPath = nil;
+                                              
+                                              [_tableView reloadData];
+                                              
+                                          }
+                                          
+                                      });
+                                      NSLog(@"Parsed TC %@ -> minutes=%ld increment=%ld",
+                                            tc,
+                                            (long)minutes,
+                                            (long)increment);
 }];}
+
+- (void)gameStarted:(NSNotification *)notification {
+    
+    dispatch_async(dispatch_get_main_queue(), ^{
+
+        if (_gameFoundSound) {
+            [_gameFoundSound stop];
+            _gameFoundSound.currentTime = 0;
+            [_gameFoundSound play];
+        }
+
+        _isSeeking = NO;
+        _seekingIndexPath = nil;
+        
+        [_tableView reloadData];
+        
+    });
+}
+
 @end

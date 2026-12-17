@@ -21,6 +21,20 @@
 		241D34F72FF9D00F002E1482 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D82FF9D00F002E1482 /* Foundation.framework */; };
 		241D34FF2FF9D00F002E1482 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 241D34FD2FF9D00F002E1482 /* InfoPlist.strings */; };
 		241D35022FF9D00F002E1482 /* lichess_client_legacyTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */; };
+		248690EA2FFEAAF900A9C7D4 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 248690E92FFEAAF900A9C7D4 /* AVFoundation.framework */; };
+		248DB4432FFEB1EA00E32D03 /* wR.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB4382FFEB1EA00E32D03 /* wR.png */; };
+		248DB4442FFEB1EA00E32D03 /* wQ.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB4392FFEB1EA00E32D03 /* wQ.png */; };
+		248DB4452FFEB1EA00E32D03 /* wP.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB43A2FFEB1EA00E32D03 /* wP.png */; };
+		248DB4462FFEB1EA00E32D03 /* wN.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB43B2FFEB1EA00E32D03 /* wN.png */; };
+		248DB4472FFEB1EA00E32D03 /* wK.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB43C2FFEB1EA00E32D03 /* wK.png */; };
+		248DB4482FFEB1EA00E32D03 /* wB.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB43D2FFEB1EA00E32D03 /* wB.png */; };
+		248DB4492FFEB1EA00E32D03 /* bQ.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB43E2FFEB1EA00E32D03 /* bQ.png */; };
+		248DB44A2FFEB1EA00E32D03 /* bP.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB43F2FFEB1EA00E32D03 /* bP.png */; };
+		248DB44B2FFEB1EA00E32D03 /* bN.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB4402FFEB1EA00E32D03 /* bN.png */; };
+		248DB44C2FFEB1EA00E32D03 /* bK.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB4412FFEB1EA00E32D03 /* bK.png */; };
+		248DB44D2FFEB1EA00E32D03 /* bB.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB4422FFEB1EA00E32D03 /* bB.png */; };
+		248DB44F2FFEB29700E32D03 /* bR.png in Resources */ = {isa = PBXBuildFile; fileRef = 248DB44E2FFEB29700E32D03 /* bR.png */; };
+		248DB4522FFF9AF400E32D03 /* LCSMoveChecker.m in Sources */ = {isa = PBXBuildFile; fileRef = 248DB4512FFF9AF400E32D03 /* LCSMoveChecker.m */; };
 		249096A92FFB9CA8005B27B4 /* LogoiPhoneRetina.png in Resources */ = {isa = PBXBuildFile; fileRef = 249096A82FFB9CA8005B27B4 /* LogoiPhoneRetina.png */; };
 		249096AB2FFB9CAD005B27B4 /* LogoiPhone.png in Resources */ = {isa = PBXBuildFile; fileRef = 249096AA2FFB9CAD005B27B4 /* LogoiPhone.png */; };
 		24AABB932FFADE4C00A38DBC /* capture.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 24AABB8D2FFADE4C00A38DBC /* capture.mp3 */; };
@@ -79,6 +93,21 @@
 		241D34FE2FF9D00F002E1482 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		241D35002FF9D00F002E1482 /* lichess_client_legacyTests.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = lichess_client_legacyTests.h; sourceTree = "<group>"; };
 		241D35012FF9D00F002E1482 /* lichess_client_legacyTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = lichess_client_legacyTests.m; sourceTree = "<group>"; };
+		248690E92FFEAAF900A9C7D4 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		248DB4382FFEB1EA00E32D03 /* wR.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wR.png; sourceTree = "<group>"; };
+		248DB4392FFEB1EA00E32D03 /* wQ.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wQ.png; sourceTree = "<group>"; };
+		248DB43A2FFEB1EA00E32D03 /* wP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wP.png; sourceTree = "<group>"; };
+		248DB43B2FFEB1EA00E32D03 /* wN.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wN.png; sourceTree = "<group>"; };
+		248DB43C2FFEB1EA00E32D03 /* wK.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wK.png; sourceTree = "<group>"; };
+		248DB43D2FFEB1EA00E32D03 /* wB.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wB.png; sourceTree = "<group>"; };
+		248DB43E2FFEB1EA00E32D03 /* bQ.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bQ.png; sourceTree = "<group>"; };
+		248DB43F2FFEB1EA00E32D03 /* bP.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bP.png; sourceTree = "<group>"; };
+		248DB4402FFEB1EA00E32D03 /* bN.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bN.png; sourceTree = "<group>"; };
+		248DB4412FFEB1EA00E32D03 /* bK.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bK.png; sourceTree = "<group>"; };
+		248DB4422FFEB1EA00E32D03 /* bB.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bB.png; sourceTree = "<group>"; };
+		248DB44E2FFEB29700E32D03 /* bR.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bR.png; sourceTree = "<group>"; };
+		248DB4502FFF9AF400E32D03 /* LCSMoveChecker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LCSMoveChecker.h; sourceTree = "<group>"; };
+		248DB4512FFF9AF400E32D03 /* LCSMoveChecker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LCSMoveChecker.m; sourceTree = "<group>"; };
 		249096A82FFB9CA8005B27B4 /* LogoiPhoneRetina.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = LogoiPhoneRetina.png; path = ../LogoiPhoneRetina.png; sourceTree = "<group>"; };
 		249096AA2FFB9CAD005B27B4 /* LogoiPhone.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = LogoiPhone.png; path = ../LogoiPhone.png; sourceTree = "<group>"; };
 		24AABB8D2FFADE4C00A38DBC /* capture.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = capture.mp3; sourceTree = "<group>"; };
@@ -129,6 +158,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				248690EA2FFEAAF900A9C7D4 /* AVFoundation.framework in Frameworks */,
 				241D34D72FF9D00F002E1482 /* UIKit.framework in Frameworks */,
 				241D34D92FF9D00F002E1482 /* Foundation.framework in Frameworks */,
 				241D34DB2FF9D00F002E1482 /* CoreGraphics.framework in Frameworks */,
@@ -151,6 +181,7 @@
 		241D34CA2FF9D00F002E1482 = {
 			isa = PBXGroup;
 			children = (
+				248690E92FFEAAF900A9C7D4 /* AVFoundation.framework */,
 				241D34DC2FF9D00F002E1482 /* lichess-client-legacy */,
 				241D34FA2FF9D00F002E1482 /* lichess-client-legacyTests */,
 				241D34D52FF9D00F002E1482 /* Frameworks */,
@@ -225,6 +256,25 @@
 				241D34FD2FF9D00F002E1482 /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		248DB4372FFEB12500E32D03 /* Chess */ = {
+			isa = PBXGroup;
+			children = (
+				248DB44E2FFEB29700E32D03 /* bR.png */,
+				248DB4382FFEB1EA00E32D03 /* wR.png */,
+				248DB4392FFEB1EA00E32D03 /* wQ.png */,
+				248DB43A2FFEB1EA00E32D03 /* wP.png */,
+				248DB43B2FFEB1EA00E32D03 /* wN.png */,
+				248DB43C2FFEB1EA00E32D03 /* wK.png */,
+				248DB43D2FFEB1EA00E32D03 /* wB.png */,
+				248DB43E2FFEB1EA00E32D03 /* bQ.png */,
+				248DB43F2FFEB1EA00E32D03 /* bP.png */,
+				248DB4402FFEB1EA00E32D03 /* bN.png */,
+				248DB4412FFEB1EA00E32D03 /* bK.png */,
+				248DB4422FFEB1EA00E32D03 /* bB.png */,
+			);
+			name = Chess;
 			sourceTree = "<group>";
 		};
 		24AABB992FFADE5200A38DBC /* Sounds */ = {
@@ -323,6 +373,8 @@
 				24CE8EBE2FFA8A8D004A4F69 /* LCSTheme.m */,
 				24CE8EC02FFA8A9A004A4F69 /* LCSHelpers.h */,
 				24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */,
+				248DB4502FFF9AF400E32D03 /* LCSMoveChecker.h */,
+				248DB4512FFF9AF400E32D03 /* LCSMoveChecker.m */,
 			);
 			name = Utilities;
 			sourceTree = "<group>";
@@ -330,6 +382,7 @@
 		24CE8E8F2FFA8837004A4F69 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				248DB4372FFEB12500E32D03 /* Chess */,
 				24AABB9A2FFADE6400A38DBC /* Images */,
 				24AABB992FFADE5200A38DBC /* Sounds */,
 			);
@@ -421,6 +474,18 @@
 				24AABB9C2FFAE14700A38DBC /* File in Resources */,
 				249096A92FFB9CA8005B27B4 /* LogoiPhoneRetina.png in Resources */,
 				249096AB2FFB9CAD005B27B4 /* LogoiPhone.png in Resources */,
+				248DB4432FFEB1EA00E32D03 /* wR.png in Resources */,
+				248DB4442FFEB1EA00E32D03 /* wQ.png in Resources */,
+				248DB4452FFEB1EA00E32D03 /* wP.png in Resources */,
+				248DB4462FFEB1EA00E32D03 /* wN.png in Resources */,
+				248DB4472FFEB1EA00E32D03 /* wK.png in Resources */,
+				248DB4482FFEB1EA00E32D03 /* wB.png in Resources */,
+				248DB4492FFEB1EA00E32D03 /* bQ.png in Resources */,
+				248DB44A2FFEB1EA00E32D03 /* bP.png in Resources */,
+				248DB44B2FFEB1EA00E32D03 /* bN.png in Resources */,
+				248DB44C2FFEB1EA00E32D03 /* bK.png in Resources */,
+				248DB44D2FFEB1EA00E32D03 /* bB.png in Resources */,
+				248DB44F2FFEB29700E32D03 /* bR.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -474,6 +539,7 @@
 				24CE8EBC2FFA8A7F004A4F69 /* LCSConstants.m in Sources */,
 				24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */,
 				24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */,
+				248DB4522FFF9AF400E32D03 /* LCSMoveChecker.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -576,6 +642,8 @@
 		241D35062FF9D00F002E1482 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
 				INFOPLIST_FILE = "lichess-client-legacy/lichess-client-legacy-Info.plist";
@@ -588,6 +656,8 @@
 		241D35072FF9D00F002E1482 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "lichess-client-legacy/lichess-client-legacy-Prefix.pch";
 				INFOPLIST_FILE = "lichess-client-legacy/lichess-client-legacy-Info.plist";

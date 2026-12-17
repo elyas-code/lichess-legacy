@@ -8,6 +8,34 @@
 
 #import <UIKit/UIKit.h>
 
+@class LCSChessBoardView;
+
+@protocol LCSChessBoardViewDelegate <NSObject>
+// The user played a legal move on the board (already applied locally).
+// uci is e.g. "e2e4" or "e7e8q". Send it to the server.
+- (void)boardView:(LCSChessBoardView *)boardView didMakeMove:(NSString *)uci;
+@end
+
 @interface LCSChessBoardView : UIView
+
+@property (nonatomic, assign) id<LCSChessBoardViewDelegate> delegate;
+
+// Draw from black's side (black at the bottom).
+@property (nonatomic, assign) BOOL flipped;
+
+// Which side the user controls. Taps only move pieces of this color,
+// and only on their turn. Set `interactive` to NO to make the board read-only.
+@property (nonatomic, assign) BOOL playerIsWhite;
+@property (nonatomic, assign) BOOL interactive;
+
+// Replace the position with start + the given space separated UCI moves
+// (the "moves" field of the lichess game stream). Returns NO if a move was illegal.
+- (BOOL)setMoves:(NSString *)uciMoves;
+- (void)setFEN:(NSString *)fen;
+- (void)resetBoard;
+
+- (BOOL)isWhiteToMove;
+- (BOOL)isCheckmate;
+- (BOOL)isStalemate;
 
 @end

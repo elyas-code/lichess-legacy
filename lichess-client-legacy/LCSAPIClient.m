@@ -286,23 +286,32 @@ forHTTPHeaderField:@"Accept"];
 
 - (void)cancelActiveSeek {
     NSLog(@"[SEEK] Cancel requested - closing SSE connection");
+    
     self.isSeeking = NO;
-
+    
     if (self.seekConnection) {
         [self.seekConnection cancel];
         self.seekConnection = nil;
     }
-
+    
+    [self stopBoardEventStream];
+    
+    self.boardEventSSETextBuffer = [NSMutableString string];
+    
     if (self.seekCompletion) {
         void (^completion)(NSError *) = self.seekCompletion;
         self.seekCompletion = nil;
-        NSError *canceled = [NSError errorWithDomain:@"API"
-                                               code:-999
-                                           userInfo:@{NSLocalizedDescriptionKey : @"Seek cancelled"}];
+        
+        NSError *canceled =
+        [NSError errorWithDomain:@"API"
+                            code:-999
+                        userInfo:@{
+      NSLocalizedDescriptionKey : @"Seek cancelled"
+         }];
+        
         completion(canceled);
     }
 }
-
 - (void)handleBoardEventFromSSE:(NSString *)eventType data:(NSString *)dataStr {
     if (!eventType) return;
 
@@ -364,7 +373,32 @@ if (gameId.length > 0) {
         [[NSNotificationCenter defaultCenter] postNotificationName:LCSAPIClientChallengeNotification
                                                             object:nil
                                                           userInfo:userInfo];
-    } else {
+    }
+    else if ([eventType isEqualToString:@"gameFinish"]) {
+        
+        NSLog(@"[SSE] Game finished, closing board event stream");
+        
+        NSDictionary *userInfo = @{
+                                   LCSAPIClientNotificationEventTypeKey : eventType,
+                                   LCSAPIClientNotificationPayloadKey : (json ? json : @{})
+                                   };
+        
+        [[NSNotificationCenter defaultCenter]
+         postNotificationName:LCSAPIClientStreamEventNotification
+         object:nil
+         userInfo:userInfo];
+        
+        // Close SSE connection
+        if (self.boardEventConnection) {
+            [self.boardEventConnection cancel];
+            self.boardEventConnection = nil;
+        }
+        
+        self.boardEventSSETextBuffer = [NSMutableString string];
+        
+        return;
+    }
+    else {
         userInfo = @{ LCSAPIClientNotificationEventTypeKey : (eventType ? eventType : @""),
                       LCSAPIClientNotificationPayloadKey : (json ? json : @{}),
                       LCSAPIClientNotificationGameIdKey : @"" };
@@ -399,7 +433,13 @@ NSLog(@"[SEEK] didReceiveResponse status=%ld", (long)((NSHTTPURLResponse *)respo
     if (connection == self.seekConnection) {
 
         self.seekHTTPStatusCode = http.statusCode;
-
+        if (http.statusCode != 200) {
+            
+            NSLog(@"[SEEK] rejected with status %ld, closing SSE",
+                  (long)http.statusCode);
+            
+            [self stopBoardEventStream];
+        }
         NSString *contentType =
             [[http allHeaderFields] objectForKey:@"Content-Type"];
 
@@ -530,7 +570,33 @@ if (connection == self.seekConnection) {
     }
 
     if (connection == self.seekConnection) {
+        if (self.seekHTTPStatusCode != 200) {
+            NSString *body =
+            [[NSString alloc] initWithData:self.seekNDJSONBufferData
+                                  encoding:NSUTF8StringEncoding];
+            
+            NSLog(@"[SEEK] rejected body: %@", body);
 
+            
+            NSError *error =
+            [NSError errorWithDomain:@"LCSAPI"
+                                code:self.seekHTTPStatusCode
+                            userInfo:@{
+           NSLocalizedDescriptionKey:
+             @"Seek request rejected"
+             }];
+            
+            if (self.seekCompletion) {
+                void (^completion)(NSError *) = self.seekCompletion;
+                self.seekCompletion = nil;
+                completion(error);
+            }
+            
+            self.seekNDJSONBufferData = nil;
+            return;
+            
+        }
+        
     NSLog(@"[SEEK] finished");
 
     self.seekConnection = nil;
@@ -602,6 +668,7 @@ if (connection == self.seekConnection) {
                                                           userInfo:@{LCSAPIClientNotificationPayloadKey : error ?: [NSNull null]}];
         self.boardEventConnection = nil;
     } else if (connection == self.seekConnection) {
+        [self stopBoardEventStream];
         NSLog(@"[SEEK] seekConnection failed: %@", error);
         self.seekConnection = nil;
         self.seekNDJSONBufferData = [NSMutableData data];
@@ -626,7 +693,10 @@ if (connection == self.seekConnection) {
 {
     [self refreshBaseURLFromProxySettings];
 
-    NSInteger timeMinutes = clock / 60;
+    if (rated) {
+        NSLog(@"[SEEK] rated seek requested - forcing casual (rated=false)");
+    }
+    NSInteger timeMinutes = clock;
 
     self.isSeeking = YES;
     self.seekCompletion = completion;
@@ -657,7 +727,7 @@ if (connection == self.seekConnection) {
 NSString *bodyString =
     [NSString stringWithFormat:
         @"rated=%@&variant=standard&ratingRange=&time=%ld&increment=%ld&color=random",
-        rated ? @"true" : @"false",
+        @"false",   // casual only: this client never creates rated games
         (long)timeMinutes,
         (long)increment];
     request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
@@ -668,6 +738,7 @@ NSString *bodyString =
     // Stream/parse the NDJSON directly from the seek endpoint.
     // connection callback should arrive when a match is accepted (or server closes).
     self.seekConnection = [[NSURLConnection alloc] initWithRequest:request delegate:self startImmediately:YES];
+    
 }
 
 
@@ -733,5 +804,16 @@ NSString *bodyString =
         }
     }];
 }
-
+- (void)stopBoardEventStream {
+    
+    if (self.boardEventConnection) {
+        NSLog(@"[SSE] Closing board event stream");
+        
+        [self.boardEventConnection cancel];
+        self.boardEventConnection = nil;
+    }
+    
+    self.boardEventSSETextBuffer = [NSMutableString string];
+    self.boardEventBuffer = [NSMutableData data];
+}
 @end
