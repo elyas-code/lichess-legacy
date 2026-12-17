@@ -135,6 +135,8 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
         }
 
         NSString *method = request.HTTPMethod.length ? request.HTTPMethod : @"GET";
+        NSLog(@"[TLS] %@ %@%@ body=%lu bytes (%@)", method, url.host, target,
+              (unsigned long)[body length], request.HTTPBody ? @"HTTPBody" : (request.HTTPBodyStream ? @"stream" : @"none"));
         NSNumber *port = url.port;
 
         _req.method = [method UTF8String];
