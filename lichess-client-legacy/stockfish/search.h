@@ -96,7 +96,7 @@ struct LimitsType {
 /// in an async fashion e.g. to stop the search by the GUI.
 
 struct SignalsType {
-  std::atomic_bool stop, stopOnPonderhit;
+  std::atomic<bool> stop, stopOnPonderhit;
 };
 
 extern SignalsType Signals;

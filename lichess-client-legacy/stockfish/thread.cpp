@@ -72,7 +72,7 @@ void Thread::wait_for_search_finished() {
 
 /// Thread::wait() waits on sleep condition until condition is true
 
-void Thread::wait(std::atomic_bool& condition) {
+void Thread::wait(std::atomic<bool>& condition) {
 
   std::unique_lock<Mutex> lk(mutex);
   sleepCondition.wait(lk, [&]{ return bool(condition); });

@@ -55,7 +55,7 @@ public:
   void idle_loop();
   void start_searching(bool resume = false);
   void wait_for_search_finished();
-  void wait(std::atomic_bool& b);
+  void wait(std::atomic<bool>& b);
 
   Pawns::Table pawnsTable;
   Material::Table materialTable;
@@ -68,7 +68,7 @@ public:
   Search::RootMoves rootMoves;
   Depth rootDepth;
   Depth completedDepth;
-  std::atomic_bool resetCalls;
+  std::atomic<bool> resetCalls;
   HistoryStats history;
   MoveStats counterMoves;
   FromToStats fromTo;
