@@ -7,6 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		EAF91FB5E5F395A5061AEA7A /* LCSImportViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 6A449AF7DF6DFB1345E90F98 /* LCSImportViewController.m */; };
+		6003C667F7275BA63D812148 /* LCSStudyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = A76810DD7219FFC6C962B04F /* LCSStudyViewController.m */; };
+		72A28481DD7A4814B0FA6065 /* LCSPuzzleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A799615C983B705576240C /* LCSPuzzleViewController.m */; };
+		DCC9391CA0A98290CDB95D00 /* LCSPGN.m in Sources */ = {isa = PBXBuildFile; fileRef = 1A4F405B4A09AC0A7BA20C5D /* LCSPGN.m */; };
 		241D34D72FF9D00F002E1482 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D62FF9D00F002E1482 /* UIKit.framework */; };
 		241D34D92FF9D00F002E1482 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34D82FF9D00F002E1482 /* Foundation.framework */; };
 		241D34DB2FF9D00F002E1482 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 241D34DA2FF9D00F002E1482 /* CoreGraphics.framework */; };
@@ -371,6 +375,14 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4076E4511E66D2ABE79EF29F /* LCSImportViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSImportViewController.h"; path = "lichess-client-legacy/LCSImportViewController.h"; sourceTree = SOURCE_ROOT; };
+		6A449AF7DF6DFB1345E90F98 /* LCSImportViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSImportViewController.m"; path = "lichess-client-legacy/LCSImportViewController.m"; sourceTree = SOURCE_ROOT; };
+		1A8DD46DF26098651151545E /* LCSStudyViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSStudyViewController.h"; path = "lichess-client-legacy/LCSStudyViewController.h"; sourceTree = SOURCE_ROOT; };
+		A76810DD7219FFC6C962B04F /* LCSStudyViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSStudyViewController.m"; path = "lichess-client-legacy/LCSStudyViewController.m"; sourceTree = SOURCE_ROOT; };
+		F970A404B55EF4318DCC41F8 /* LCSPuzzleViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSPuzzleViewController.h"; path = "lichess-client-legacy/LCSPuzzleViewController.h"; sourceTree = SOURCE_ROOT; };
+		06A799615C983B705576240C /* LCSPuzzleViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSPuzzleViewController.m"; path = "lichess-client-legacy/LCSPuzzleViewController.m"; sourceTree = SOURCE_ROOT; };
+		A61722F0A13C7626512A3923 /* LCSPGN.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSPGN.h"; path = "lichess-client-legacy/LCSPGN.h"; sourceTree = SOURCE_ROOT; };
+		1A4F405B4A09AC0A7BA20C5D /* LCSPGN.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSPGN.m"; path = "lichess-client-legacy/LCSPGN.m"; sourceTree = SOURCE_ROOT; };
 		241D34D32FF9D00F002E1482 /* lichess-client-legacy.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "lichess-client-legacy.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		241D34D62FF9D00F002E1482 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		241D34D82FF9D00F002E1482 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -989,6 +1001,14 @@
 				24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */,
 				248DB4502FFF9AF400E32D03 /* LCSMoveChecker.h */,
 				248DB4512FFF9AF400E32D03 /* LCSMoveChecker.m */,
+				4076E4511E66D2ABE79EF29F /* LCSImportViewController.h */,
+				6A449AF7DF6DFB1345E90F98 /* LCSImportViewController.m */,
+				1A8DD46DF26098651151545E /* LCSStudyViewController.h */,
+				A76810DD7219FFC6C962B04F /* LCSStudyViewController.m */,
+				F970A404B55EF4318DCC41F8 /* LCSPuzzleViewController.h */,
+				06A799615C983B705576240C /* LCSPuzzleViewController.m */,
+				A61722F0A13C7626512A3923 /* LCSPGN.h */,
+				1A4F405B4A09AC0A7BA20C5D /* LCSPGN.m */,
 			);
 			name = Utilities;
 			sourceTree = "<group>";
@@ -1780,6 +1800,10 @@
 				24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */,
 				24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */,
 				248DB4522FFF9AF400E32D03 /* LCSMoveChecker.m in Sources */,
+				EAF91FB5E5F395A5061AEA7A /* LCSImportViewController.m in Sources */,
+				6003C667F7275BA63D812148 /* LCSStudyViewController.m in Sources */,
+				72A28481DD7A4814B0FA6065 /* LCSPuzzleViewController.m in Sources */,
+				DCC9391CA0A98290CDB95D00 /* LCSPGN.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

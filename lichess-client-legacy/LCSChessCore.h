@@ -278,4 +278,110 @@ static inline unsigned long long lcs_perft(const LCSPos *p, int depth) {
     return total;
 }
 
+// ---- SAN ---------------------------------------------------------------
+
+// Writes standard algebraic notation of legal move m (e.g. "Nbd7", "exd5", "O-O", "e8=Q+").
+// buf >= 12 bytes.
+static inline void lcs_san(const LCSPos *p, LCSMove m, char *buf) {
+    char piece = p->b[m.from];
+    char up = (piece >= 'a' && piece <= 'z') ? (char)(piece - 32) : piece;
+    int n = 0;
+    int capture = (p->b[m.to] != '.') || (up == 'P' && m.from % 8 != m.to % 8);
+    if (up == 'K' && (m.to % 8 - m.from % 8 == 2 || m.from % 8 - m.to % 8 == 2)) {
+        const char *c = (m.to % 8 > m.from % 8) ? "O-O" : "O-O-O";
+        while (*c) buf[n++] = *c++;
+    } else {
+        if (up == 'P') {
+            if (capture) { buf[n++] = 'a' + m.from % 8; buf[n++] = 'x'; }
+        } else {
+            buf[n++] = up;
+            LCSMove all[256]; int cnt = lcs_legal_moves(p, all);
+            int clash = 0, sameFile = 0, sameRank = 0;
+            for (int i = 0; i < cnt; i++) {
+                if (all[i].to == m.to && all[i].from != m.from && p->b[all[i].from] == piece) {
+                    clash = 1;
+                    if (all[i].from % 8 == m.from % 8) sameFile = 1;
+                    if (all[i].from / 8 == m.from / 8) sameRank = 1;
+                }
+            }
+            if (clash) {
+                if (!sameFile) buf[n++] = 'a' + m.from % 8;
+                else if (!sameRank) buf[n++] = '0' + (8 - m.from / 8);
+                else { buf[n++] = 'a' + m.from % 8; buf[n++] = '0' + (8 - m.from / 8); }
+            }
+            if (capture) buf[n++] = 'x';
+        }
+        if (up == 'P' && !capture) { /* nothing */ }
+        buf[n++] = 'a' + m.to % 8;
+        buf[n++] = '0' + (8 - m.to / 8);
+        if (m.promo) { buf[n++] = '='; buf[n++] = (char)(m.promo - 32); }
+    }
+    LCSPos q = *p; lcs_make(&q, m);
+    if (lcs_in_check(&q, q.white)) buf[n++] = lcs_has_legal_move(&q) ? '+' : '#';
+    buf[n] = 0;
+}
+
+// Parses SAN (tolerates missing x/=, +/#/!/? suffixes, 0-0 for castling).
+// Returns 1 and sets *out if it names exactly one legal move.
+static inline int lcs_parse_san(const LCSPos *p, const char *s, LCSMove *out) {
+    char want[24]; int w = 0;
+    for (; *s && w < 20; s++) {
+        char c = *s;
+        if (c == '+' || c == '#' || c == '!' || c == '?' || c == 'x' || c == '=' || c == ':' || c == '-' ) {
+            if (c == '-') want[w++] = c;
+            continue;
+        }
+        if (c == '0') c = 'O';
+        want[w++] = c;
+    }
+    want[w] = 0;
+    // normalise "O-O" forms: keep dashes only for castling
+    if (!(want[0] == 'O')) { char t[24]; int k = 0; for (int i = 0; want[i]; i++) if (want[i] != '-') t[k++] = want[i]; t[k] = 0; strcpy(want, t); }
+    LCSMove all[256]; int cnt = lcs_legal_moves(p, all);
+    int found = -1;
+    for (int i = 0; i < cnt; i++) {
+        char san[16], norm[16]; int k = 0;
+        lcs_san(p, all[i], san);
+        for (int j = 0; san[j]; j++) {
+            char c = san[j];
+            if (c == '+' || c == '#' || c == 'x' || c == '=') continue;
+            norm[k++] = c;
+        }
+        norm[k] = 0;
+        if (strcmp(norm, want) == 0) { if (found >= 0) return 0; found = i; }
+    }
+    if (found < 0) return 0;
+    *out = all[found];
+    return 1;
+}
+
+// Writes the FEN of p (buf >= 100 bytes).
+static inline void lcs_fen(const LCSPos *p, char *buf) {
+    int n = 0;
+    for (int r = 0; r < 8; r++) {
+        int empty = 0;
+        for (int c = 0; c < 8; c++) {
+            char ch = p->b[r*8+c];
+            if (ch == '.') { empty++; continue; }
+            if (empty) { buf[n++] = '0' + empty; empty = 0; }
+            buf[n++] = ch;
+        }
+        if (empty) buf[n++] = '0' + empty;
+        if (r < 7) buf[n++] = '/';
+    }
+    buf[n++] = ' '; buf[n++] = p->white ? 'w' : 'b'; buf[n++] = ' ';
+    if (!p->castle) buf[n++] = '-';
+    else {
+        if (p->castle & LCS_WK) buf[n++] = 'K';
+        if (p->castle & LCS_WQ) buf[n++] = 'Q';
+        if (p->castle & LCS_BK) buf[n++] = 'k';
+        if (p->castle & LCS_BQ) buf[n++] = 'q';
+    }
+    buf[n++] = ' ';
+    if (p->ep >= 0) { buf[n++] = 'a' + p->ep % 8; buf[n++] = '0' + (8 - p->ep / 8); }
+    else buf[n++] = '-';
+    n += sprintf(buf + n, " %d %d", p->halfmove, p->fullmove);
+    buf[n] = 0;
+}
+
 #endif

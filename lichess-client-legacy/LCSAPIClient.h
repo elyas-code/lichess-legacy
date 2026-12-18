@@ -54,6 +54,20 @@ extern NSString * const LCSAPIClientNotificationGameIdKey;
   parameters:(NSDictionary *)params
   completion:(void(^)(NSDictionary *json, NSError *error))completion;
 
+// Plain-text GET (e.g. PGN export). Completion gets the body or an error message.
+- (void)GETText:(NSString *)endpoint
+     parameters:(NSDictionary *)params
+         accept:(NSString *)accept
+     completion:(void(^)(NSString *text, NSString *errorMessage))completion;
+
+// Challenge Lichess's Stockfish AI (casual). level 1-8, clock in seconds (0 = unlimited/correspondence-style not used).
+// Completion receives the new game id.
+- (void)challengeAIWithLevel:(NSInteger)level
+                       clock:(NSInteger)clockSeconds
+                   increment:(NSInteger)incrementSeconds
+                       color:(NSString *)color
+                  completion:(void(^)(NSString *gameId, NSString *errorMessage))completion;
+
 - (void)seekGameWithClock:(NSInteger)clock
                     increment:(NSInteger)increment
                     rated:(BOOL)rated

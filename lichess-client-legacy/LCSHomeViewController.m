@@ -12,6 +12,8 @@
 #import "LCSProfileViewController.h"
 #import "LCSSettingsViewController.h"
 #import "LCSLoginViewController.h"
+#import "LCSPuzzleViewController.h"
+#import "LCSImportViewController.h"
 #import <AVFoundation/AVFoundation.h>
 
 @interface LCSHomeViewController () {
@@ -30,6 +32,11 @@
 
 - (void)actionSheet:(UIActionSheet *)actionSheet
 clickedButtonAtIndex:(NSInteger)buttonIndex {
+
+    if (actionSheet.tag == 77) {
+        if (buttonIndex != actionSheet.cancelButtonIndex) [self startStockfishGameAtLevel:buttonIndex + 1];
+        return;
+    }
 
     if (_loggedIn) {
         
@@ -215,11 +222,25 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 
 #pragma mark - Table
 
+// Extra sections after the original ones: Puzzles, Play Stockfish (signed in only), Study.
+- (NSInteger)extraBase { return _loggedIn ? 3 : 2; }
+
+- (NSString *)extraKindForSection:(NSInteger)section {
+    NSInteger i = section - [self extraBase];
+    if (i < 0) return nil;
+    if (i == 0) return @"puzzles";
+    if (_loggedIn) return i == 1 ? @"stockfish" : (i == 2 ? @"study" : nil);
+    return i == 1 ? @"study" : nil;
+}
+
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return _loggedIn ? 3 : 2;
+    return [self extraBase] + (_loggedIn ? 3 : 2);
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
+
+    NSString *extra = [self extraKindForSection:section];
+    if (extra) return [extra isEqualToString:@"puzzles"] ? 2 : 1;
 
     if (section == 0)
         return _quickTimes.count;
@@ -236,6 +257,13 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 
 - (NSString *)tableView:(UITableView *)tableView
 titleForHeaderInSection:(NSInteger)section {
+
+    NSString *extra = [self extraKindForSection:section];
+    if (extra) {
+        if ([extra isEqualToString:@"puzzles"]) return @"Puzzles";
+        if ([extra isEqualToString:@"stockfish"]) return @"Play the Computer";
+        return @"Study";
+    }
 
     if (_loggedIn) {
         if (section == 0) return @"Quick Play";
@@ -256,6 +284,15 @@ titleForHeaderInSection:(NSInteger)section {
     
     if (!cell) {
         cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:cellId];
+    }
+
+    NSString *extra = [self extraKindForSection:indexPath.section];
+    if (extra) {
+        cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+        if ([extra isEqualToString:@"puzzles"]) cell.textLabel.text = indexPath.row == 0 ? @"Daily Puzzle" : @"Puzzle Trainer";
+        else if ([extra isEqualToString:@"stockfish"]) cell.textLabel.text = @"Play Stockfish (10+0, casual)";
+        else cell.textLabel.text = @"Analyze a Game";
+        return cell;
     }
     
     if (indexPath.section == 0) {
@@ -299,6 +336,26 @@ titleForHeaderInSection:(NSInteger)section {
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     
     [tableView deselectRowAtIndexPath:indexPath animated:YES];
+
+    NSString *extra = [self extraKindForSection:indexPath.section];
+    if (extra) {
+        if ([extra isEqualToString:@"puzzles"]) {
+            [self.navigationController pushViewController:[[LCSPuzzleViewController alloc] initWithDaily:indexPath.row == 0] animated:YES];
+        } else if ([extra isEqualToString:@"stockfish"]) {
+            UIActionSheet *sheet = [[UIActionSheet alloc] initWithTitle:@"Stockfish level (1 = easiest, 8 = hardest)"
+                                                               delegate:self
+                                                      cancelButtonTitle:nil
+                                                 destructiveButtonTitle:nil
+                                                      otherButtonTitles:@"Level 1", @"Level 2", @"Level 3", @"Level 4",
+                                                                        @"Level 5", @"Level 6", @"Level 7", @"Level 8", nil];
+            sheet.cancelButtonIndex = [sheet addButtonWithTitle:@"Cancel"];
+            sheet.tag = 77;
+            [sheet showInView:self.view];
+        } else {
+            [self.navigationController pushViewController:[[LCSImportViewController alloc] init] animated:YES];
+        }
+        return;
+    }
     
 // Quick play
 if (indexPath.section == 0) {
@@ -382,6 +439,20 @@ if (_loggedIn && indexPath.section == 1) {
 }
 
 #pragma mark - Actions
+
+// Lichess's Stockfish AI is always casual and never affects ratings.
+- (void)startStockfishGameAtLevel:(NSInteger)level {
+    [[LCSAPIClient shared] challengeAIWithLevel:level clock:600 increment:0 color:@"random"
+                                     completion:^(NSString *gameId, NSString *message) {
+        if (!gameId) {
+            [[[UIAlertView alloc] initWithTitle:@"Can't start game" message:message delegate:nil
+                              cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
+            return;
+        }
+        LCSGameViewController *vc = [[LCSGameViewController alloc] initWithGameId:gameId];
+        [self.navigationController pushViewController:vc animated:YES];
+    }];
+}
 
 - (void)createSeek:(NSString *)tc {
     

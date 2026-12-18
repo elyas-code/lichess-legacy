@@ -125,7 +125,7 @@ static NSString * const LCSProxyURLDefaultsKey = @"lcs_proxy_url";
         urlString = [urlString stringByAppendingFormat:@"?%@", query];
     }
     
-    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:[NSURL URLWithString:urlString]];   // includes the GET query
     
     [request setHTTPMethod:method];
     [request setValue:@"application/json"
@@ -189,6 +189,53 @@ forHTTPHeaderField:@"Accept"];
     [self requestWithEndpoint:endpoint method:@"POST" parameters:params];
     
     [self execute:request completion:completion];
+}
+
+#pragma mark - Text GET / AI challenge
+
+- (void)GETText:(NSString *)endpoint
+     parameters:(NSDictionary *)params
+         accept:(NSString *)accept
+     completion:(void(^)(NSString *text, NSString *errorMessage))completion
+{
+    NSMutableURLRequest *request = [self requestWithEndpoint:endpoint method:@"GET" parameters:params];
+    [request setValue:(accept ? accept : @"text/plain") forHTTPHeaderField:@"Accept"];
+
+    [NSURLConnection sendAsynchronousRequest:request
+                                       queue:[NSOperationQueue mainQueue]
+                           completionHandler:^(NSURLResponse *response, NSData *data, NSError *error) {
+        NSInteger status = [response isKindOfClass:[NSHTTPURLResponse class]] ? [(NSHTTPURLResponse *)response statusCode] : 0;
+        if (error || !data) {
+            completion(nil, @"Network error - check your connection");
+            return;
+        }
+        NSString *text = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+        if (status == 404) { completion(nil, @"Game not found"); return; }
+        if (status == 429) { completion(nil, @"Rate limited by Lichess - wait a minute and retry"); return; }
+        if (status < 200 || status >= 300 || !text) { completion(nil, [NSString stringWithFormat:@"Lichess returned HTTP %ld", (long)status]); return; }
+        completion(text, nil);
+    }];
+}
+
+- (void)challengeAIWithLevel:(NSInteger)level
+                       clock:(NSInteger)clockSeconds
+                   increment:(NSInteger)incrementSeconds
+                       color:(NSString *)color
+                  completion:(void(^)(NSString *gameId, NSString *errorMessage))completion
+{
+    NSMutableDictionary *p = [NSMutableDictionary dictionary];
+    [p setObject:[NSString stringWithFormat:@"%ld", (long)MAX(1, MIN(8, level))] forKey:@"level"];
+    [p setObject:[NSString stringWithFormat:@"%ld", (long)clockSeconds] forKey:@"clock.limit"];
+    [p setObject:[NSString stringWithFormat:@"%ld", (long)incrementSeconds] forKey:@"clock.increment"];
+    [p setObject:(color ? color : @"random") forKey:@"color"];
+
+    [self POST:@"/api/challenge/ai" parameters:p completion:^(NSDictionary *json, NSError *error) {
+        NSString *gid = [json isKindOfClass:[NSDictionary class]] ? json[@"id"] : nil;
+        if (gid.length) { completion(gid, nil); return; }
+        NSString *msg = [json isKindOfClass:[NSDictionary class]] ? json[@"error"] : nil;
+        if (!msg && [json isKindOfClass:[NSDictionary class]]) msg = @"Lichess refused the request (does the token have the challenge:write scope?)";
+        completion(nil, msg ? msg : @"Could not start the game - check connection");
+    }];
 }
 
 #pragma mark - Execute

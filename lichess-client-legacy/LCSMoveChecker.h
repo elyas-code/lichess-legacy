@@ -45,4 +45,10 @@
 - (BOOL)isCheckmate;    // side to move is mated
 - (BOOL)isStalemate;    // side to move is stalemated
 
+// SAN helpers (current position). sanForUCI returns nil if the move is illegal;
+// uciForSAN returns nil if the text does not name exactly one legal move.
+- (NSString *)sanForUCI:(NSString *)uci;
+- (NSString *)uciForSAN:(NSString *)san;
+- (NSString *)fen;
+
 @end

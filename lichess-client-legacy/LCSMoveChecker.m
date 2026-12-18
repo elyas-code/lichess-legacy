@@ -140,4 +140,26 @@
     return !lcs_in_check(&_pos, _pos.white) && !lcs_has_legal_move(&_pos);
 }
 
+- (NSString *)sanForUCI:(NSString *)uci {
+    LCSMove m;
+    if (!lcs_parse_uci(&_pos, [uci UTF8String], &m)) return nil;
+    char buf[16];
+    lcs_san(&_pos, m, buf);
+    return [NSString stringWithUTF8String:buf];
+}
+
+- (NSString *)uciForSAN:(NSString *)san {
+    LCSMove m;
+    if (!lcs_parse_san(&_pos, [san UTF8String], &m)) return nil;
+    char buf[8];
+    lcs_move_to_uci(m, buf);
+    return [NSString stringWithUTF8String:buf];
+}
+
+- (NSString *)fen {
+    char buf[100];
+    lcs_fen(&_pos, buf);
+    return [NSString stringWithUTF8String:buf];
+}
+
 @end
