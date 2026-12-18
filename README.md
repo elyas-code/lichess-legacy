@@ -19,7 +19,7 @@ The app connects directly to Lichess over TLS 1.2 using bundled [BearSSL](liches
 
 ## Sign in and play
 
-1. Create a [personal Lichess API token](https://lichess.org/account/oauth/token) with the [Play games with board API](https://lichess.org/page/eboards) permission (`board:play`). If the page won't load on the legacy device, use a newer browser.
+1. Create a [personal Lichess API token](https://lichess.org/account/oauth/token) with the [Play games with board API](https://lichess.org/page/eboards) permission (`board:play`).
 2. Open **Sign In**, paste the token into **Personal API Token**, and tap **Save Token**.
 3. Under **Quick Play**, tap **10+0**, **10+5**, **15+10**, or **30+0** to find a casual opponent. Tap the same time control again to cancel the search.
 
