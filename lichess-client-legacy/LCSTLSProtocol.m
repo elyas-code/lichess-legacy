@@ -219,6 +219,7 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
         NSString *existing = [fields objectForKey:name];
         [fields setObject:(existing ? [NSString stringWithFormat:@"%@, %@", existing, value] : value) forKey:name];
     }
+    NSLog(@"[TLS-DBG] %@ %d reqHeaders=%@ setCookie=%@", self.request.HTTPMethod, status, [[self.request allHTTPHeaderFields] allKeys], [[fields objectForKey:@"Set-Cookie"] substringToIndex:MIN(60u,(unsigned)[[fields objectForKey:@"Set-Cookie"] length])]);
     NSHTTPURLResponse *response = [[NSHTTPURLResponse alloc] initWithURL:self.request.URL
                                                               statusCode:status
                                                              HTTPVersion:@"HTTP/1.1"
@@ -257,7 +258,7 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
     // HTML pages for the web view (sign-in etc.): rewrite them so iOS 6's WebKit can show them.
     NSString *ctype = nil;
     for (NSString *k in fields) if ([[k lowercaseString] isEqualToString:@"content-type"]) ctype = [fields objectForKey:k];
-    if (handleCookies && status == 200 && [[ctype lowercaseString] rangeOfString:@"text/html"].location != NSNotFound) {
+    if (handleCookies && status >= 200 && status < 600 && [[ctype lowercaseString] rangeOfString:@"text/html"].location != NSNotFound) {
         _buffering = YES;
         _pageData = [NSMutableData data];
         _pageResponse = response;
@@ -288,7 +289,7 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
     [fields setObject:@"text/html; charset=utf-8" forKey:@"Content-Type"];
     [fields setObject:[NSString stringWithFormat:@"%lu", (unsigned long)[page length]] forKey:@"Content-Length"];
     NSHTTPURLResponse *response = [[NSHTTPURLResponse alloc] initWithURL:self.request.URL
-                                                              statusCode:200
+                                                              statusCode:(NSInteger)[_pageResponse statusCode]
                                                              HTTPVersion:@"HTTP/1.1"
                                                             headerFields:fields];
     [self onClientThread:^{
