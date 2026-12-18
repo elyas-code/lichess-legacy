@@ -11,6 +11,7 @@
     lcs_https_request _req;
     NSThread *_clientThread;
     volatile BOOL _stopped;
+    volatile BOOL _redirected;
 }
 - (int)workerGotStatus:(int)status headers:(const char *)raw length:(size_t)len;
 - (int)workerGotData:(const unsigned char *)data length:(size_t)len;
@@ -105,13 +106,24 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
         // Headers.
         NSMutableArray *headerData = [NSMutableArray array];     // keeps the C strings alive
         NSMutableArray *lines = [NSMutableArray array];
-        BOOL haveUA = NO;
+        BOOL haveUA = NO, haveCookie = NO, haveAuth = NO;
         for (NSString *name in request.allHTTPHeaderFields) {
             NSString *value = [request.allHTTPHeaderFields objectForKey:name];
-            if ([[name lowercaseString] isEqualToString:@"user-agent"]) haveUA = YES;
+            NSString *lname = [name lowercaseString];
+            if ([lname isEqualToString:@"accept-encoding"]) continue;      // bodies are not decompressed here
+            if ([lname isEqualToString:@"user-agent"]) haveUA = YES;
+            if ([lname isEqualToString:@"cookie"]) haveCookie = YES;
+            if ([lname isEqualToString:@"authorization"]) haveAuth = YES;
             [lines addObject:[NSString stringWithFormat:@"%@: %@", name, value]];
         }
         if (!haveUA) [lines addObject:@"User-Agent: lichess-client-legacy"];
+        [lines addObject:@"Accept-Encoding: identity"];
+        // Web pages (the sign-in web view) need the lichess session cookies; API calls use a Bearer token instead.
+        if (!haveCookie && !haveAuth && request.HTTPShouldHandleCookies) {
+            NSArray *cookies = [[NSHTTPCookieStorage sharedHTTPCookieStorage] cookiesForURL:url];
+            NSString *cookieHeader = [[NSHTTPCookie requestHeaderFieldsWithCookies:cookies] objectForKey:@"Cookie"];
+            if (cookieHeader.length) [lines addObject:[NSString stringWithFormat:@"Cookie: %@", cookieHeader]];
+        }
 
         const char **headerPtrs = calloc(lines.count + 1, sizeof(char *));
         for (NSUInteger i = 0; i < lines.count; i++) {
@@ -157,7 +169,7 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
         int rc = lcs_https_perform(&_req, &handler, err, sizeof err);
         free(headerPtrs);
 
-        if (_stopped || rc == LCS_HTTPS_CANCELLED) {
+        if (_stopped || _redirected || rc == LCS_HTTPS_CANCELLED) {
             return;       // cancelled by the client; nothing more to report
         }
         if (rc == LCS_HTTPS_OK) {
@@ -203,6 +215,37 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
                                                               statusCode:status
                                                              HTTPVersion:@"HTTP/1.1"
                                                             headerFields:fields];
+
+    BOOL handleCookies = self.request.HTTPShouldHandleCookies &&
+                         ![self.request valueForHTTPHeaderField:@"Authorization"];
+    if (handleCookies && [fields objectForKey:@"Set-Cookie"]) {
+        NSArray *cookies = [NSHTTPCookie cookiesWithResponseHeaderFields:fields forURL:self.request.URL];
+        [[NSHTTPCookieStorage sharedHTTPCookieStorage] setCookies:cookies forURL:self.request.URL
+                                                  mainDocumentURL:self.request.mainDocumentURL];
+    }
+
+    // Follow redirects the way NSURLConnection does: tell the client, which issues the new request.
+    NSString *location = nil;
+    for (NSString *k in fields) if ([[k lowercaseString] isEqualToString:@"location"]) location = [fields objectForKey:k];
+    if ((status == 301 || status == 302 || status == 303 || status == 307 || status == 308) && location.length) {
+        NSURL *target = [NSURL URLWithString:location relativeToURL:self.request.URL];
+        if (target) {
+            NSMutableURLRequest *next = [self.request mutableCopy];
+            [next setURL:[target absoluteURL]];
+            NSString *method = self.request.HTTPMethod;
+            if (status == 303 || ((status == 301 || status == 302) && [method isEqualToString:@"POST"])) {
+                [next setHTTPMethod:@"GET"];
+                [next setHTTPBody:nil];
+                [next setValue:nil forHTTPHeaderField:@"Content-Type"];
+                [next setValue:nil forHTTPHeaderField:@"Content-Length"];
+            }
+            _redirected = YES;
+            [self onClientThread:^{
+                [self.client URLProtocol:self wasRedirectedToRequest:next redirectResponse:response];
+            }];
+            return 1;      // stop reading this (redirect) response
+        }
+    }
     [self onClientThread:^{
         if (!_stopped) {
             [self.client URLProtocol:self didReceiveResponse:response

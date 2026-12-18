@@ -109,9 +109,7 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 
 - (void)loginChanged:(NSNotification *)notification
 {
-    _loggedIn = YES;
-
-    [_tableView reloadData];
+    [self checkAuthentication];
 }
 
 - (void)checkAuthentication {

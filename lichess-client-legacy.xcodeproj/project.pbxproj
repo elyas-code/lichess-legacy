@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		81C269B87E27631E22C4AC83 /* LCSWebLoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FD63DC1CD3EF237AC11B6BB5 /* LCSWebLoginViewController.m */; };
 		FEF07CF24165B0DAFF133FE7 /* stockfish/syzygy/tbprobe.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BE4CC9745FEC46B0F408258E /* stockfish/syzygy/tbprobe.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
 		78D38167CEFBD565BBFB3E2B /* stockfish/lcs_stockfish_main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 42FAD33172C6C1E722C9B3B9 /* stockfish/lcs_stockfish_main.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
 		54B8E0C9C6727E016212B979 /* stockfish/ucioption.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C579DC9013DBDC83F11274A1 /* stockfish/ucioption.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
@@ -396,6 +397,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		E3707441C180C93551F39F79 /* LCSWebLoginViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSWebLoginViewController.h"; path = "lichess-client-legacy/LCSWebLoginViewController.h"; sourceTree = SOURCE_ROOT; };
+		FD63DC1CD3EF237AC11B6BB5 /* LCSWebLoginViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSWebLoginViewController.m"; path = "lichess-client-legacy/LCSWebLoginViewController.m"; sourceTree = SOURCE_ROOT; };
 		BE4CC9745FEC46B0F408258E /* tbprobe.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "tbprobe.cpp"; path = "lichess-client-legacy/stockfish/syzygy/tbprobe.cpp"; sourceTree = SOURCE_ROOT; };
 		42FAD33172C6C1E722C9B3B9 /* lcs_stockfish_main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "lcs_stockfish_main.cpp"; path = "lichess-client-legacy/stockfish/lcs_stockfish_main.cpp"; sourceTree = SOURCE_ROOT; };
 		C579DC9013DBDC83F11274A1 /* ucioption.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "ucioption.cpp"; path = "lichess-client-legacy/stockfish/ucioption.cpp"; sourceTree = SOURCE_ROOT; };
@@ -1044,6 +1047,8 @@
 				24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */,
 				248DB4502FFF9AF400E32D03 /* LCSMoveChecker.h */,
 				248DB4512FFF9AF400E32D03 /* LCSMoveChecker.m */,
+				E3707441C180C93551F39F79 /* LCSWebLoginViewController.h */,
+				FD63DC1CD3EF237AC11B6BB5 /* LCSWebLoginViewController.m */,
 				BE4CC9745FEC46B0F408258E /* tbprobe.cpp */,
 				42FAD33172C6C1E722C9B3B9 /* lcs_stockfish_main.cpp */,
 				C579DC9013DBDC83F11274A1 /* ucioption.cpp */,
@@ -1865,6 +1870,7 @@
 				24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */,
 				24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */,
 				248DB4522FFF9AF400E32D03 /* LCSMoveChecker.m in Sources */,
+				81C269B87E27631E22C4AC83 /* LCSWebLoginViewController.m in Sources */,
 				FEF07CF24165B0DAFF133FE7 /* tbprobe.cpp in Sources */,
 				78D38167CEFBD565BBFB3E2B /* lcs_stockfish_main.cpp in Sources */,
 				54B8E0C9C6727E016212B979 /* ucioption.cpp in Sources */,

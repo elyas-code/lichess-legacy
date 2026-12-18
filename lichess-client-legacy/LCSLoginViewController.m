@@ -8,6 +8,7 @@
 
 #import "LCSLoginViewController.h"
 #import "LCSAPIClient.h"
+#import "LCSWebLoginViewController.h"
 
 @interface LCSLoginViewController () <UITableViewDelegate, UITableViewDataSource>
 
@@ -41,25 +42,27 @@
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
-    return 1;
+    return 2;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView
  numberOfRowsInSection:(NSInteger)section
 {
-    return 3;
+    return section == 0 ? 1 : 3;
 }
 
 - (NSString *)tableView:(UITableView *)tableView
 titleForHeaderInSection:(NSInteger)section
 {
-    return @"Lichess API Token";
+    return section == 0 ? @"Sign in on lichess.org" : @"Or use a personal API token";
 }
 
 - (NSString *)tableView:(UITableView *)tableView
 titleForFooterInSection:(NSInteger)section
 {
-    return @"Generate a Personal API Token on Lichess, then paste it here.";
+    return section == 0
+        ? @"Opens the Lichess login page inside the app and asks you to allow: play games with the board API, challenge the computer, and read puzzles."
+        : @"Create a token (with the same permissions), paste it here and tap Save. It is stored on this device only.";
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView
@@ -70,9 +73,15 @@ titleForFooterInSection:(NSInteger)section
             initWithStyle:UITableViewCellStyleDefault
           reuseIdentifier:nil];
 
-    if (indexPath.row == 0) {
+    if (indexPath.section == 0) {
 
-        cell.textLabel.text = @"Get API Token";
+        cell.textLabel.text = @"Sign in with Lichess";
+        cell.accessoryType =
+            UITableViewCellAccessoryDisclosureIndicator;
+
+    } else if (indexPath.row == 0) {
+
+        cell.textLabel.text = @"Create a token on lichess.org";
         cell.accessoryType =
             UITableViewCellAccessoryDisclosureIndicator;
 
@@ -82,7 +91,10 @@ titleForFooterInSection:(NSInteger)section
             [[UITextField alloc]
                 initWithFrame:CGRectMake(15, 8, 280, 30)];
 
-        self.tokenField.placeholder = @"Personal API Token";
+        self.tokenField.placeholder = @"Paste API token";
+        self.tokenField.secureTextEntry = YES;
+        self.tokenField.returnKeyType = UIReturnKeyDone;
+        self.tokenField.delegate = (id<UITextFieldDelegate>)self;
         self.tokenField.autocapitalizationType =
             UITextAutocapitalizationTypeNone;
         self.tokenField.autocorrectionType =
@@ -90,12 +102,9 @@ titleForFooterInSection:(NSInteger)section
         self.tokenField.clearButtonMode =
             UITextFieldViewModeWhileEditing;
 
-        NSString *savedToken =
-            [[NSUserDefaults standardUserDefaults]
-                objectForKey:@"lcs_access_token"];
-
-        if (savedToken) {
-            self.tokenField.text = savedToken;
+        // The saved token is never shown again.
+        if ([[NSUserDefaults standardUserDefaults] objectForKey:@"lcs_access_token"]) {
+            self.tokenField.placeholder = @"Token saved - paste to replace";
         }
 
         [cell.contentView addSubview:self.tokenField];
@@ -113,7 +122,11 @@ titleForFooterInSection:(NSInteger)section
 - (void)tableView:(UITableView *)tableView
 didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    if (indexPath.row == 0) {
+    if (indexPath.section == 0) {
+
+        [self.navigationController pushViewController:[[LCSWebLoginViewController alloc] initForOAuthLogin] animated:YES];
+
+    } else if (indexPath.row == 0) {
 
         [self openTokenPage];
 
@@ -130,17 +143,20 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 
 - (void)openTokenPage
 {
-    NSURL *baseURL = [[LCSAPIClient shared] baseURL];
-
+    // Prefilled "create personal token" form; the page loads in the app's own web view.
     NSString *urlString =
-        [NSString stringWithFormat:@"%@/account/oauth/token",
-            [baseURL absoluteString]];
-
+        @"https://lichess.org/account/oauth/token/create?scopes[]=board:play&scopes[]=challenge:write&scopes[]=puzzle:read&description=Legacy+iOS+client";
     NSURL *url = [NSURL URLWithString:urlString];
-
     if (url) {
-        [[UIApplication sharedApplication] openURL:url];
+        [self.navigationController pushViewController:
+            [[LCSWebLoginViewController alloc] initWithURL:url title:@"Create Token"] animated:YES];
     }
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+    [textField resignFirstResponder];
+    return YES;
 }
 
 - (void)saveToken
@@ -151,7 +167,9 @@ didSelectRowAtIndexPath:(NSIndexPath *)indexPath
                 [NSCharacterSet whitespaceAndNewlineCharacterSet]];
 
     if (token.length == 0) {
-        NSLog(@"No token entered.");
+        [[[UIAlertView alloc] initWithTitle:@"No token"
+                                    message:@"Paste your personal API token first."
+                                   delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
         return;
     }
 
