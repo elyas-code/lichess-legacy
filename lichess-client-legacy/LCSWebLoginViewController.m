@@ -143,11 +143,51 @@ static NSString *LCSEncode(NSString *s) {
     return YES;
 }
 
-- (void)webViewDidStartLoad:(UIWebView *)webView { [_spinner startAnimating]; }
-- (void)webViewDidFinishLoad:(UIWebView *)webView { [_spinner stopAnimating]; }
+// iOS 6's WebKit cannot parse lichess.org's modern CSS, so the page would render as an unstyled mess.
+// After each page loads, replace the site's stylesheets with a small readable mobile stylesheet
+// (the pages used here are simple forms: login, authorize, token creation).
+static NSString * const LCSReadableCSS =
+    @"html,body{margin:0;padding:0;background:#fff;color:#222;font:16px/1.45 Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}"
+    @"body{padding:14px}"
+    @"#top,header,footer,nav,#blind-mode,.blind-mode,.site-buttons,#friend_box,#clinput,.sub-nav,.auth-tabs .register,.cookie-notice,.noscript,.flair,.ads,#reconnecting{display:none!important}"
+    @"h1,h2{font-size:22px;margin:10px 0 14px;font-weight:bold}h3{font-size:18px}"
+    @"p,li,.form-help,small{font-size:15px;color:#444}"
+    @"form,.form3,.form-group{margin:0 0 14px}"
+    @"label,.form-label{display:block;font-weight:bold;margin:12px 0 5px}"
+    @"input[type=text],input[type=password],input[type=email],input[type=number],input[type=search],input:not([type]),textarea,select{display:block;width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:17px;padding:11px;border:1px solid #999;border-radius:7px;background:#fff;color:#000}"
+    @"button,.button,input[type=submit]{display:block;width:100%;-webkit-box-sizing:border-box;box-sizing:border-box;font-size:17px;font-weight:bold;text-align:center;text-decoration:none;padding:13px;margin:10px 0;border:0;border-radius:7px;background:#3893e8;color:#fff}"
+    @".button-red,.button-negative,.button-empty,button.button-empty{background:#e5e5e5;color:#333}"
+    @"a{color:#1a6fc4}img{max-width:100%}ul{padding-left:22px}table{width:100%}"
+    @".error,.form-group .error,.error-box{color:#b00;font-weight:bold}"
+    @"input[type=checkbox],input[type=radio]{display:inline-block;width:auto;margin-right:8px}";
+
+- (void)applyReadableStyle {
+    NSString *js = [NSString stringWithFormat:
+        @"(function(){try{"
+        @"var n=document.querySelectorAll('link[rel=stylesheet],style');"
+        @"for(var i=n.length-1;i>=0;i--){n[i].parentNode.removeChild(n[i]);}"
+        @"var m=document.querySelector('meta[name=viewport]');"
+        @"if(!m){m=document.createElement('meta');m.name='viewport';document.head.appendChild(m);}"
+        @"m.content='width=device-width,initial-scale=1,maximum-scale=1';"
+        @"var s=document.createElement('style');s.innerHTML='%@';document.head.appendChild(s);"
+        @"}catch(e){}})();", LCSReadableCSS];
+    [_web stringByEvaluatingJavaScriptFromString:js];
+}
+
+- (void)webViewDidStartLoad:(UIWebView *)webView {
+    [_spinner startAnimating];
+    _web.alpha = 0.0f;                  // hide the unstyled page until it has been restyled
+}
+
+- (void)webViewDidFinishLoad:(UIWebView *)webView {
+    [self applyReadableStyle];
+    [_spinner stopAnimating];
+    [UIView animateWithDuration:0.15 animations:^{ _web.alpha = 1.0f; }];
+}
 
 - (void)webView:(UIWebView *)webView didFailLoadWithError:(NSError *)error {
     [_spinner stopAnimating];
+    _web.alpha = 1.0f;
     if (error.code == NSURLErrorCancelled || error.code == 102) return;   // cancelled / frame load interrupted
     [self showMessage:[NSString stringWithFormat:@"Could not load the page: %@", error.localizedDescription]];
 }
