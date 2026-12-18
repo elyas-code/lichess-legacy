@@ -219,12 +219,6 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
         NSString *existing = [fields objectForKey:name];
         [fields setObject:(existing ? [NSString stringWithFormat:@"%@, %@", existing, value] : value) forKey:name];
     }
-    {
-        NSMutableArray *sent = [NSMutableArray array], *got = [NSMutableArray array];
-        for (NSHTTPCookie *c in [[NSHTTPCookieStorage sharedHTTPCookieStorage] cookiesForURL:self.request.URL]) [sent addObject:c.name];
-        for (NSHTTPCookie *c in [NSHTTPCookie cookiesWithResponseHeaderFields:fields forURL:self.request.URL]) [got addObject:[NSString stringWithFormat:@"%@(sec=%d,dom=%@,path=%@)", c.name, c.isSecure, c.domain, c.path]];
-        NSLog(@"[TLS-DBG] %@ %d jar=%@ setCookies=%@ origin=%@ referer=%@", self.request.HTTPMethod, status, [sent componentsJoinedByString:@","], [got componentsJoinedByString:@","], [self.request valueForHTTPHeaderField:@"Origin"], [self.request valueForHTTPHeaderField:@"Referer"]);
-    }
     NSHTTPURLResponse *response = [[NSHTTPURLResponse alloc] initWithURL:self.request.URL
                                                               statusCode:status
                                                              HTTPVersion:@"HTTP/1.1"
