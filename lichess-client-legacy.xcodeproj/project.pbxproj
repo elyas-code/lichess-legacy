@@ -7,6 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FEF07CF24165B0DAFF133FE7 /* stockfish/syzygy/tbprobe.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BE4CC9745FEC46B0F408258E /* stockfish/syzygy/tbprobe.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		78D38167CEFBD565BBFB3E2B /* stockfish/lcs_stockfish_main.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 42FAD33172C6C1E722C9B3B9 /* stockfish/lcs_stockfish_main.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		54B8E0C9C6727E016212B979 /* stockfish/ucioption.cpp in Sources */ = {isa = PBXBuildFile; fileRef = C579DC9013DBDC83F11274A1 /* stockfish/ucioption.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		EE58BDA2012FFE8FC92568C3 /* stockfish/uci.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 1D48360C95ED5694D9C94ECF /* stockfish/uci.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		856F94C5E783A310B87DE217 /* stockfish/tt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F9AF7DC4FDC86CAAE96F1B1A /* stockfish/tt.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		1D3D9F6AFB471D52538FED0B /* stockfish/timeman.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 209A808D61758A23AA002E2C /* stockfish/timeman.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		1559797777E0BE6A7E4FF377 /* stockfish/thread.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 41A269717088E5E0098E31EE /* stockfish/thread.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		5DFC000B5F2AA04611BC6D84 /* stockfish/search.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 62C62E0BE81173BA176D8CAE /* stockfish/search.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		A0F038A4D4226EE21371CE09 /* stockfish/psqt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B5F240D48970EFB83F3BB91F /* stockfish/psqt.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		98851BED636C72AB0A068766 /* stockfish/position.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4F1262479AA19DE93C516773 /* stockfish/position.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		72957487B6D94CB7D22EE8F2 /* stockfish/pawns.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E5200D31FEE091FA32394AC8 /* stockfish/pawns.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		97952C09E3F8C463197669EE /* stockfish/movepick.cpp in Sources */ = {isa = PBXBuildFile; fileRef = E517879ADF0D415C23855E29 /* stockfish/movepick.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		D35F89599F5B2E92A0FCF594 /* stockfish/movegen.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 641D6AE85ED07E823C0744F1 /* stockfish/movegen.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		B7FBE3D49C07B41EDF372AFA /* stockfish/misc.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 6779630A1453A9E08BBA176E /* stockfish/misc.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		40DDFDD0F0DADF9252BC5EF2 /* stockfish/material.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3CCCB649DFE02F20693F4AFB /* stockfish/material.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		DCCDA66DACEE4CF38669A27F /* stockfish/evaluate.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 4DFA5DDBD8D8CA48A1BE38DD /* stockfish/evaluate.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		3E3B1FAD55EFB60CFA03F58C /* stockfish/endgame.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 95403EC14DB5096A885D1685 /* stockfish/endgame.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		753F013B4388926E5D03B6D4 /* stockfish/bitboard.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 367E6522AB1E7FD284BF8807 /* stockfish/bitboard.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		558B22F782EB21C9BD7C3F21 /* stockfish/bitbase.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A35912C7954220653EC9EBDA /* stockfish/bitbase.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		244DA4A2E5FB61003FBE2152 /* stockfish/benchmark.cpp in Sources */ = {isa = PBXBuildFile; fileRef = DF5D830B232D6AD447CCD89A /* stockfish/benchmark.cpp */; settings = {COMPILER_FLAGS = "-O2 -DNDEBUG -DNO_PREFETCH"; }; };
+		4C57011E9DF5325FF7A6D934 /* LCSEngine.mm in Sources */ = {isa = PBXBuildFile; fileRef = F5D5B8BE4FF7DE7E1221337D /* LCSEngine.mm */; };
 		EAF91FB5E5F395A5061AEA7A /* LCSImportViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 6A449AF7DF6DFB1345E90F98 /* LCSImportViewController.m */; };
 		6003C667F7275BA63D812148 /* LCSStudyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = A76810DD7219FFC6C962B04F /* LCSStudyViewController.m */; };
 		72A28481DD7A4814B0FA6065 /* LCSPuzzleViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 06A799615C983B705576240C /* LCSPuzzleViewController.m */; };
@@ -375,6 +396,28 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		BE4CC9745FEC46B0F408258E /* tbprobe.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "tbprobe.cpp"; path = "lichess-client-legacy/stockfish/syzygy/tbprobe.cpp"; sourceTree = SOURCE_ROOT; };
+		42FAD33172C6C1E722C9B3B9 /* lcs_stockfish_main.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "lcs_stockfish_main.cpp"; path = "lichess-client-legacy/stockfish/lcs_stockfish_main.cpp"; sourceTree = SOURCE_ROOT; };
+		C579DC9013DBDC83F11274A1 /* ucioption.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "ucioption.cpp"; path = "lichess-client-legacy/stockfish/ucioption.cpp"; sourceTree = SOURCE_ROOT; };
+		1D48360C95ED5694D9C94ECF /* uci.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "uci.cpp"; path = "lichess-client-legacy/stockfish/uci.cpp"; sourceTree = SOURCE_ROOT; };
+		F9AF7DC4FDC86CAAE96F1B1A /* tt.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "tt.cpp"; path = "lichess-client-legacy/stockfish/tt.cpp"; sourceTree = SOURCE_ROOT; };
+		209A808D61758A23AA002E2C /* timeman.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "timeman.cpp"; path = "lichess-client-legacy/stockfish/timeman.cpp"; sourceTree = SOURCE_ROOT; };
+		41A269717088E5E0098E31EE /* thread.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "thread.cpp"; path = "lichess-client-legacy/stockfish/thread.cpp"; sourceTree = SOURCE_ROOT; };
+		62C62E0BE81173BA176D8CAE /* search.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "search.cpp"; path = "lichess-client-legacy/stockfish/search.cpp"; sourceTree = SOURCE_ROOT; };
+		B5F240D48970EFB83F3BB91F /* psqt.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "psqt.cpp"; path = "lichess-client-legacy/stockfish/psqt.cpp"; sourceTree = SOURCE_ROOT; };
+		4F1262479AA19DE93C516773 /* position.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "position.cpp"; path = "lichess-client-legacy/stockfish/position.cpp"; sourceTree = SOURCE_ROOT; };
+		E5200D31FEE091FA32394AC8 /* pawns.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "pawns.cpp"; path = "lichess-client-legacy/stockfish/pawns.cpp"; sourceTree = SOURCE_ROOT; };
+		E517879ADF0D415C23855E29 /* movepick.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "movepick.cpp"; path = "lichess-client-legacy/stockfish/movepick.cpp"; sourceTree = SOURCE_ROOT; };
+		641D6AE85ED07E823C0744F1 /* movegen.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "movegen.cpp"; path = "lichess-client-legacy/stockfish/movegen.cpp"; sourceTree = SOURCE_ROOT; };
+		6779630A1453A9E08BBA176E /* misc.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "misc.cpp"; path = "lichess-client-legacy/stockfish/misc.cpp"; sourceTree = SOURCE_ROOT; };
+		3CCCB649DFE02F20693F4AFB /* material.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "material.cpp"; path = "lichess-client-legacy/stockfish/material.cpp"; sourceTree = SOURCE_ROOT; };
+		4DFA5DDBD8D8CA48A1BE38DD /* evaluate.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "evaluate.cpp"; path = "lichess-client-legacy/stockfish/evaluate.cpp"; sourceTree = SOURCE_ROOT; };
+		95403EC14DB5096A885D1685 /* endgame.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "endgame.cpp"; path = "lichess-client-legacy/stockfish/endgame.cpp"; sourceTree = SOURCE_ROOT; };
+		367E6522AB1E7FD284BF8807 /* bitboard.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "bitboard.cpp"; path = "lichess-client-legacy/stockfish/bitboard.cpp"; sourceTree = SOURCE_ROOT; };
+		A35912C7954220653EC9EBDA /* bitbase.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "bitbase.cpp"; path = "lichess-client-legacy/stockfish/bitbase.cpp"; sourceTree = SOURCE_ROOT; };
+		DF5D830B232D6AD447CCD89A /* benchmark.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = "benchmark.cpp"; path = "lichess-client-legacy/stockfish/benchmark.cpp"; sourceTree = SOURCE_ROOT; };
+		407D4389976039B149A53A03 /* LCSEngine.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSEngine.h"; path = "lichess-client-legacy/LCSEngine.h"; sourceTree = SOURCE_ROOT; };
+		F5D5B8BE4FF7DE7E1221337D /* LCSEngine.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = "LCSEngine.mm"; path = "lichess-client-legacy/LCSEngine.mm"; sourceTree = SOURCE_ROOT; };
 		4076E4511E66D2ABE79EF29F /* LCSImportViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSImportViewController.h"; path = "lichess-client-legacy/LCSImportViewController.h"; sourceTree = SOURCE_ROOT; };
 		6A449AF7DF6DFB1345E90F98 /* LCSImportViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = "LCSImportViewController.m"; path = "lichess-client-legacy/LCSImportViewController.m"; sourceTree = SOURCE_ROOT; };
 		1A8DD46DF26098651151545E /* LCSStudyViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "LCSStudyViewController.h"; path = "lichess-client-legacy/LCSStudyViewController.h"; sourceTree = SOURCE_ROOT; };
@@ -1001,6 +1044,28 @@
 				24CE8EC12FFA8A9A004A4F69 /* LCSHelpers.m */,
 				248DB4502FFF9AF400E32D03 /* LCSMoveChecker.h */,
 				248DB4512FFF9AF400E32D03 /* LCSMoveChecker.m */,
+				BE4CC9745FEC46B0F408258E /* tbprobe.cpp */,
+				42FAD33172C6C1E722C9B3B9 /* lcs_stockfish_main.cpp */,
+				C579DC9013DBDC83F11274A1 /* ucioption.cpp */,
+				1D48360C95ED5694D9C94ECF /* uci.cpp */,
+				F9AF7DC4FDC86CAAE96F1B1A /* tt.cpp */,
+				209A808D61758A23AA002E2C /* timeman.cpp */,
+				41A269717088E5E0098E31EE /* thread.cpp */,
+				62C62E0BE81173BA176D8CAE /* search.cpp */,
+				B5F240D48970EFB83F3BB91F /* psqt.cpp */,
+				4F1262479AA19DE93C516773 /* position.cpp */,
+				E5200D31FEE091FA32394AC8 /* pawns.cpp */,
+				E517879ADF0D415C23855E29 /* movepick.cpp */,
+				641D6AE85ED07E823C0744F1 /* movegen.cpp */,
+				6779630A1453A9E08BBA176E /* misc.cpp */,
+				3CCCB649DFE02F20693F4AFB /* material.cpp */,
+				4DFA5DDBD8D8CA48A1BE38DD /* evaluate.cpp */,
+				95403EC14DB5096A885D1685 /* endgame.cpp */,
+				367E6522AB1E7FD284BF8807 /* bitboard.cpp */,
+				A35912C7954220653EC9EBDA /* bitbase.cpp */,
+				DF5D830B232D6AD447CCD89A /* benchmark.cpp */,
+				407D4389976039B149A53A03 /* LCSEngine.h */,
+				F5D5B8BE4FF7DE7E1221337D /* LCSEngine.mm */,
 				4076E4511E66D2ABE79EF29F /* LCSImportViewController.h */,
 				6A449AF7DF6DFB1345E90F98 /* LCSImportViewController.m */,
 				1A8DD46DF26098651151545E /* LCSStudyViewController.h */,
@@ -1800,6 +1865,27 @@
 				24CE8EBF2FFA8A8D004A4F69 /* LCSTheme.m in Sources */,
 				24CE8EC22FFA8A9A004A4F69 /* LCSHelpers.m in Sources */,
 				248DB4522FFF9AF400E32D03 /* LCSMoveChecker.m in Sources */,
+				FEF07CF24165B0DAFF133FE7 /* tbprobe.cpp in Sources */,
+				78D38167CEFBD565BBFB3E2B /* lcs_stockfish_main.cpp in Sources */,
+				54B8E0C9C6727E016212B979 /* ucioption.cpp in Sources */,
+				EE58BDA2012FFE8FC92568C3 /* uci.cpp in Sources */,
+				856F94C5E783A310B87DE217 /* tt.cpp in Sources */,
+				1D3D9F6AFB471D52538FED0B /* timeman.cpp in Sources */,
+				1559797777E0BE6A7E4FF377 /* thread.cpp in Sources */,
+				5DFC000B5F2AA04611BC6D84 /* search.cpp in Sources */,
+				A0F038A4D4226EE21371CE09 /* psqt.cpp in Sources */,
+				98851BED636C72AB0A068766 /* position.cpp in Sources */,
+				72957487B6D94CB7D22EE8F2 /* pawns.cpp in Sources */,
+				97952C09E3F8C463197669EE /* movepick.cpp in Sources */,
+				D35F89599F5B2E92A0FCF594 /* movegen.cpp in Sources */,
+				B7FBE3D49C07B41EDF372AFA /* misc.cpp in Sources */,
+				40DDFDD0F0DADF9252BC5EF2 /* material.cpp in Sources */,
+				DCCDA66DACEE4CF38669A27F /* evaluate.cpp in Sources */,
+				3E3B1FAD55EFB60CFA03F58C /* endgame.cpp in Sources */,
+				753F013B4388926E5D03B6D4 /* bitboard.cpp in Sources */,
+				558B22F782EB21C9BD7C3F21 /* bitbase.cpp in Sources */,
+				244DA4A2E5FB61003FBE2152 /* benchmark.cpp in Sources */,
+				4C57011E9DF5325FF7A6D934 /* LCSEngine.mm in Sources */,
 				EAF91FB5E5F395A5061AEA7A /* LCSImportViewController.m in Sources */,
 				6003C667F7275BA63D812148 /* LCSStudyViewController.m in Sources */,
 				72A28481DD7A4814B0FA6065 /* LCSPuzzleViewController.m in Sources */,

@@ -6,7 +6,7 @@
 #import "LCSStudyViewController.h"
 #import "LCSChessBoardView.h"
 #import "LCSMoveChecker.h"
-#import "LCSAPIClient.h"
+#import "LCSEngine.h"
 
 // Evaluation of one position, from White's point of view.
 @interface LCSEvalEntry : NSObject
@@ -14,9 +14,10 @@
 @property (nonatomic, assign) NSInteger mate;        // 0 = none, else moves to mate (sign = side)
 @property (nonatomic, assign) NSInteger depth;
 @property (nonatomic, copy) NSString *bestSAN;
+@property (nonatomic, copy) NSString *lineSAN;       // first moves of the best line
 @end
 @implementation LCSEvalEntry
-@synthesize cp, mate, depth, bestSAN;
+@synthesize cp, mate, depth, bestSAN, lineSAN;
 @end
 
 @interface LCSStudyViewController () {
@@ -44,7 +45,7 @@
     if (self) {
         _game = game;
         _evals = [NSMutableDictionary dictionary];
-        // FEN of every position, used for cloud-eval requests.
+        // FEN of every position, used for engine requests.
         _fens = [NSMutableArray array];
         LCSMoveChecker *c = [[LCSMoveChecker alloc] init];
         [_fens addObject:[c fen]];
@@ -80,7 +81,8 @@
     _evalLabel.backgroundColor = [UIColor clearColor];
     _evalLabel.font = [UIFont systemFontOfSize:14];
     _evalLabel.textAlignment = NSTextAlignmentCenter;
-    _evalLabel.adjustsFontSizeToFitWidth = YES;
+    _evalLabel.numberOfLines = 2;
+    _evalLabel.font = [UIFont systemFontOfSize:12];
 
     _movesScroll = [[UIScrollView alloc] init];
     _movesScroll.backgroundColor = [UIColor whiteColor];
@@ -118,13 +120,13 @@
 
 - (void)layoutStudy {
     CGFloat w = self.view.bounds.size.width, h = self.view.bounds.size.height;
-    CGFloat labelH = 22, tb = 44, minList = 56;
-    CGFloat board = MIN(w, h - 2 * labelH - tb - minList);
+    CGFloat labelH = 22, evalH = 34, tb = 44, minList = 56;
+    CGFloat board = MIN(w, h - labelH - evalH - tb - minList);
     CGFloat x = (w - board) / 2.0f;
     _titleLabel.frame = CGRectMake(6, 0, w - 12, labelH);
     _boardView.frame = CGRectMake(x, labelH, board, board);
-    _evalLabel.frame = CGRectMake(6, labelH + board, w - 12, labelH);
-    CGFloat listTop = labelH + board + labelH;
+    _evalLabel.frame = CGRectMake(6, labelH + board, w - 12, evalH);
+    CGFloat listTop = labelH + board + evalH;
     _movesScroll.frame = CGRectMake(0, listTop, w, MAX(0, h - tb - listTop));
     _toolbar.frame = CGRectMake(0, h - tb, w, tb);
     [self refreshMoveList];
@@ -135,6 +137,7 @@
     if ([self isMovingFromParentViewController]) {
         _analysisGeneration++;
         _analyzing = NO;
+        [[LCSEngine shared] cancelAll];
     }
 }
 
@@ -186,7 +189,7 @@
     _movesScroll.contentSize = CGSizeMake(_movesScroll.bounds.size.width, size.height + 8);
 }
 
-#pragma mark - Evaluation (Lichess cloud eval)
+#pragma mark - Evaluation (local Stockfish)
 
 - (LCSEvalEntry *)entryAtPly:(NSInteger)ply {
     id e = [_evals objectForKey:@(ply)];
@@ -201,40 +204,54 @@
 - (void)refreshEvalLabel {
     id e = [_evals objectForKey:@(_ply)];
     if (!e) { _evalLabel.text = @"Evaluating..."; return; }
-    if (![e isKindOfClass:[LCSEvalEntry class]]) { _evalLabel.text = @"No cloud evaluation for this position"; return; }
+    if (![e isKindOfClass:[LCSEvalEntry class]]) { _evalLabel.text = @"No evaluation available"; return; }
     LCSEvalEntry *entry = e;
-    NSString *best = entry.bestSAN.length ? [NSString stringWithFormat:@"   best: %@", entry.bestSAN] : @"";
-    _evalLabel.text = [NSString stringWithFormat:@"Eval %@  (depth %ld)%@", [self formatEval:entry], (long)entry.depth, best];
+    NSString *line = entry.lineSAN.length ? [NSString stringWithFormat:@"\n%@", entry.lineSAN] : @"";
+    _evalLabel.text = [NSString stringWithFormat:@"Stockfish %@  (depth %ld)%@", [self formatEval:entry], (long)entry.depth, line];
 }
 
 - (void)fetchEvalForPly:(NSInteger)ply thenContinue:(void (^)(void))next {
     if (ply < 0 || ply >= (NSInteger)_fens.count) { if (next) next(); return; }
     if ([_evals objectForKey:@(ply)]) { if (next) next(); return; }
     NSString *fen = [_fens objectAtIndex:ply];
+
+    // Finished games: no need to ask the engine.
+    LCSMoveChecker *c = [[LCSMoveChecker alloc] init];
+    if ([c loadFEN:fen] && ([c isCheckmate] || [c isStalemate])) {
+        LCSEvalEntry *e = [[LCSEvalEntry alloc] init];
+        e.cp = [c isStalemate] ? 0 : ([c isWhiteToMove] ? -10000 : 10000);
+        [_evals setObject:e forKey:@(ply)];
+        if (ply == _ply) [self refreshEvalLabel];
+        [self refreshMoveList];
+        if (next) next();
+        return;
+    }
+
     NSInteger gen = _analysisGeneration;
-    NSDictionary *params = [NSDictionary dictionaryWithObjectsAndKeys:fen, @"fen", @"1", @"multiPv", nil];
-    [[LCSAPIClient shared] GET:@"/api/cloud-eval" parameters:params completion:^(NSDictionary *json, NSError *error) {
+    [[LCSEngine shared] analyzeFEN:fen moveTimeMS:(_analyzing ? 400 : 700) completion:^(NSDictionary *info) {
         if (gen != _analysisGeneration && next) return;      // analysis was stopped
-        NSArray *pvs = [json isKindOfClass:[NSDictionary class]] ? json[@"pvs"] : nil;
-        if ([pvs isKindOfClass:[NSArray class]] && pvs.count > 0) {
-            NSDictionary *pv = [pvs objectAtIndex:0];
-            LCSEvalEntry *e = [[LCSEvalEntry alloc] init];
-            BOOL blackToMove = ([fen rangeOfString:@" b "].location != NSNotFound);
-            (void)blackToMove;   // cloud-eval scores are already from White's point of view
-            if (pv[@"mate"]) {
-                e.mate = [pv[@"mate"] integerValue];
-                e.cp = e.mate > 0 ? 10000 - e.mate : -10000 - e.mate;
-            } else {
-                e.cp = [pv[@"cp"] integerValue];
-            }
-            e.depth = [json[@"depth"] integerValue];
-            NSArray *mv = [pv[@"moves"] componentsSeparatedByString:@" "];
-            NSString *firstUCI = mv.count ? [mv objectAtIndex:0] : nil;
-            LCSMoveChecker *c = [[LCSMoveChecker alloc] init];
-            if (firstUCI.length && [c loadFEN:fen]) e.bestSAN = [c sanForUCI:firstUCI];
-            [_evals setObject:e forKey:@(ply)];
-        } else {
+        if (!info) {
             [_evals setObject:[NSNull null] forKey:@(ply)];
+        } else {
+            LCSEvalEntry *e = [[LCSEvalEntry alloc] init];
+            e.cp = [info[@"cp"] integerValue];
+            e.mate = [info[@"mate"] integerValue];
+            e.depth = [info[@"depth"] integerValue];
+            LCSMoveChecker *chk = [[LCSMoveChecker alloc] init];
+            NSMutableArray *sans = [NSMutableArray array];
+            if ([chk loadFEN:fen]) {
+                NSArray *pv = info[@"pv"];
+                for (NSUInteger i = 0; i < pv.count && i < 6; i++) {
+                    NSString *uci = [pv objectAtIndex:i];
+                    NSString *san = [chk sanForUCI:uci];
+                    if (!san) break;
+                    [sans addObject:san];
+                    [chk applyUCI:uci];
+                }
+            }
+            e.bestSAN = sans.count ? [sans objectAtIndex:0] : nil;
+            e.lineSAN = [sans componentsJoinedByString:@" "];
+            [_evals setObject:e forKey:@(ply)];
         }
         if (ply == _ply) [self refreshEvalLabel];
         [self refreshMoveList];
@@ -249,6 +266,7 @@
         _analyzing = NO;
         _analysisGeneration++;
         _analyzeItem.title = @"Analyze";
+        [[LCSEngine shared] cancelAll];
         return;
     }
     _analyzing = YES;
@@ -266,10 +284,7 @@
         return;
     }
     [self fetchEvalForPly:ply thenContinue:^{
-        // Small gap between requests keeps us well inside the cloud-eval rate limit.
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.25 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            [self analyzeFromPly:ply + 1 generation:gen];
-        });
+        [self analyzeFromPly:ply + 1 generation:gen];
     }];
 }
 
@@ -285,7 +300,7 @@
     NSString *msg = [NSString stringWithFormat:
         @"White: %ld inaccuracies, %ld mistakes, %ld blunders\nBlack: %ld inaccuracies, %ld mistakes, %ld blunders%@",
         (long)white[0], (long)white[1], (long)white[2], (long)black[0], (long)black[1], (long)black[2],
-        missing ? [NSString stringWithFormat:@"\n\n%ld positions had no cloud evaluation (rare positions are not in Lichess's cache), so moves around them are not rated.", (long)missing] : @""];
+        missing ? [NSString stringWithFormat:@"\n\n%ld positions could not be evaluated, so moves around them are not rated.", (long)missing] : @""];
     [[[UIAlertView alloc] initWithTitle:@"Analysis" message:msg delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil] show];
 }
 
