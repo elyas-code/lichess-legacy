@@ -5,6 +5,7 @@
 
 #import "LCSTLSProtocol.h"
 #import "LCSHTTPS.h"
+#import "LCSHTMLDowngrade.h"
 #import <sys/socket.h>
 
 @interface LCSTLSProtocol () {
@@ -12,11 +13,15 @@
     NSThread *_clientThread;
     volatile BOOL _stopped;
     volatile BOOL _redirected;
+    BOOL _buffering;                       // web page: collect it, rewrite for iOS 6, then deliver
+    NSMutableData *_pageData;
+    NSHTTPURLResponse *_pageResponse;
 }
 - (int)workerGotStatus:(int)status headers:(const char *)raw length:(size_t)len;
 - (int)workerGotData:(const unsigned char *)data length:(size_t)len;
 - (void)failWithCode:(NSInteger)code message:(NSString *)message;
 - (void)onClientThread:(void (^)(void))block;
+- (void)deliverRewrittenPage;
 @end
 
 @implementation LCSTLSProtocol
@@ -175,6 +180,7 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
             return;       // cancelled by the client; nothing more to report
         }
         if (rc == LCS_HTTPS_OK) {
+            if (_buffering) [self deliverRewrittenPage];
             [self onClientThread:^{
                 if (!_stopped) [self.client URLProtocolDidFinishLoading:self];
             }];
@@ -248,6 +254,15 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
             return 1;      // stop reading this (redirect) response
         }
     }
+    // HTML pages for the web view (sign-in etc.): rewrite them so iOS 6's WebKit can show them.
+    NSString *ctype = nil;
+    for (NSString *k in fields) if ([[k lowercaseString] isEqualToString:@"content-type"]) ctype = [fields objectForKey:k];
+    if (handleCookies && status == 200 && [[ctype lowercaseString] rangeOfString:@"text/html"].location != NSNotFound) {
+        _buffering = YES;
+        _pageData = [NSMutableData data];
+        _pageResponse = response;
+        return 0;
+    }
     [self onClientThread:^{
         if (!_stopped) {
             [self.client URLProtocol:self didReceiveResponse:response
@@ -257,8 +272,46 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
     return 0;
 }
 
+- (void)deliverRewrittenPage {
+    size_t outLen = 0;
+    char *out = lcs_html_downgrade([_pageData bytes], [_pageData length], &outLen);
+    NSData *page = [NSData dataWithBytesNoCopy:out length:outLen freeWhenDone:YES];
+
+    NSMutableDictionary *fields = [NSMutableDictionary dictionary];
+    for (NSString *k in [_pageResponse allHeaderFields]) {
+        NSString *lk = [k lowercaseString];
+        if ([lk isEqualToString:@"content-length"] || [lk isEqualToString:@"content-type"] ||
+            [lk hasPrefix:@"content-security-policy"] || [lk isEqualToString:@"x-webkit-csp"] ||
+            [lk isEqualToString:@"content-encoding"]) continue;
+        [fields setObject:[[_pageResponse allHeaderFields] objectForKey:k] forKey:k];
+    }
+    [fields setObject:@"text/html; charset=utf-8" forKey:@"Content-Type"];
+    [fields setObject:[NSString stringWithFormat:@"%lu", (unsigned long)[page length]] forKey:@"Content-Length"];
+    NSHTTPURLResponse *response = [[NSHTTPURLResponse alloc] initWithURL:self.request.URL
+                                                              statusCode:200
+                                                             HTTPVersion:@"HTTP/1.1"
+                                                            headerFields:fields];
+    if ([[NSFileManager defaultManager] fileExistsAtPath:@"/tmp/lcs_dump"]) {    // temporary debugging aid
+        NSString *base = [NSString stringWithFormat:@"/tmp/lcs_dump/%.0f", [[NSDate date] timeIntervalSince1970] * 1000];
+        [_pageData writeToFile:[base stringByAppendingString:@".raw.html"] atomically:NO];
+        [page writeToFile:[base stringByAppendingString:@".out.html"] atomically:NO];
+        [[self.request.URL absoluteString] writeToFile:[base stringByAppendingString:@".url"] atomically:NO
+                                              encoding:NSUTF8StringEncoding error:nil];
+    }
+    [self onClientThread:^{
+        if (_stopped) return;
+        [self.client URLProtocol:self didReceiveResponse:response cacheStoragePolicy:NSURLCacheStorageNotAllowed];
+        [self.client URLProtocol:self didLoadData:page];
+    }];
+    _pageData = nil;
+}
+
 - (int)workerGotData:(const unsigned char *)data length:(size_t)len {
     if (_stopped) return 1;
+    if (_buffering) {
+        [_pageData appendBytes:data length:len];
+        return 0;
+    }
     NSData *chunk = [NSData dataWithBytes:data length:len];
     [self onClientThread:^{
         if (!_stopped) [self.client URLProtocol:self didLoadData:chunk];
