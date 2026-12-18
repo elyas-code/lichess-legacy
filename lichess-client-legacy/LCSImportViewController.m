@@ -112,7 +112,10 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     self.title = @"Study a Game";
-    self.view.backgroundColor = [UIColor groupTableViewBackgroundColor];
+    self.view.backgroundColor = [UIColor colorWithWhite:0.93f alpha:1.0f];
+    UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(dismissKeyboard)];
+    tap.cancelsTouchesInView = NO;
+    [self.view addGestureRecognizer:tap];
     self.view.autoresizesSubviews = NO;
 
     UILabel *l1 = [[UILabel alloc] initWithFrame:CGRectMake(10, 6, 300, 20)];
@@ -169,6 +172,8 @@
     [self importFromLichess];
     return YES;
 }
+
+- (void)dismissKeyboard { [self.view endEditing:YES]; }
 
 - (void)clearPGN { _pgnView.text = @""; _status.text = nil; }
 
