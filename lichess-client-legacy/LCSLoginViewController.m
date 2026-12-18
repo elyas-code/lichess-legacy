@@ -36,6 +36,30 @@
         UIViewAutoresizingFlexibleHeight;
 
     [self.view addSubview:self.tableView];
+
+    // Keep every row reachable while the keyboard is up.
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardChanged:)
+                                                 name:UIKeyboardWillShowNotification object:nil];
+    [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardChanged:)
+                                                 name:UIKeyboardWillHideNotification object:nil];
+}
+
+- (void)dealloc
+{
+    [[NSNotificationCenter defaultCenter] removeObserver:self];
+}
+
+- (void)keyboardChanged:(NSNotification *)note
+{
+    CGFloat h = 0;
+    if ([note.name isEqualToString:UIKeyboardWillShowNotification]) {
+        CGRect kb = [[note.userInfo objectForKey:UIKeyboardFrameEndUserInfoKey] CGRectValue];
+        kb = [self.view convertRect:[self.view.window convertRect:kb fromWindow:nil] fromView:nil];
+        h = MAX(0, CGRectGetMaxY(self.view.bounds) - kb.origin.y);
+    }
+    UIEdgeInsets inset = UIEdgeInsetsMake(0, 0, h, 0);
+    self.tableView.contentInset = inset;
+    self.tableView.scrollIndicatorInsets = inset;
 }
 
 #pragma mark - Table
@@ -48,21 +72,21 @@
 - (NSInteger)tableView:(UITableView *)tableView
  numberOfRowsInSection:(NSInteger)section
 {
-    return section == 0 ? 1 : 3;
+    return section == 0 ? 3 : 1;
 }
 
 - (NSString *)tableView:(UITableView *)tableView
 titleForHeaderInSection:(NSInteger)section
 {
-    return section == 0 ? @"Sign in on lichess.org" : @"Or use a personal API token";
+    return section == 0 ? @"Personal API token" : @"Or sign in on lichess.org";
 }
 
 - (NSString *)tableView:(UITableView *)tableView
 titleForFooterInSection:(NSInteger)section
 {
     return section == 0
-        ? @"Opens the Lichess login page inside the app and asks you to allow: play games with the board API, challenge the computer, and read puzzles."
-        : @"Create a token (with the same permissions), paste it here and tap Save. It is stored on this device only.";
+        ? @"Create a token (board play, challenges, puzzles) on lichess.org, paste it here and tap Save. It is stored on this device only."
+        : @"Opens the Lichess login page inside the app. Lichess may block this on iOS 6 (bot check); use a token if it does.";
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView
@@ -73,19 +97,19 @@ titleForFooterInSection:(NSInteger)section
             initWithStyle:UITableViewCellStyleDefault
           reuseIdentifier:nil];
 
-    if (indexPath.section == 0) {
+    if (indexPath.section == 1) {
 
         cell.textLabel.text = @"Sign in with Lichess";
         cell.accessoryType =
             UITableViewCellAccessoryDisclosureIndicator;
 
-    } else if (indexPath.row == 0) {
+    } else if (indexPath.row == 2) {
 
         cell.textLabel.text = @"Create a token on lichess.org";
         cell.accessoryType =
             UITableViewCellAccessoryDisclosureIndicator;
 
-    } else if (indexPath.row == 1) {
+    } else if (indexPath.row == 0) {
 
         self.tokenField =
             [[UITextField alloc]
@@ -109,7 +133,7 @@ titleForFooterInSection:(NSInteger)section
 
         [cell.contentView addSubview:self.tokenField];
 
-    } else {
+    } else {   // row 1
 
         cell.textLabel.text = @"Save Token";
         cell.accessoryType =
@@ -122,15 +146,15 @@ titleForFooterInSection:(NSInteger)section
 - (void)tableView:(UITableView *)tableView
 didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    if (indexPath.section == 0) {
+    if (indexPath.section == 1) {
 
         [self.navigationController pushViewController:[[LCSWebLoginViewController alloc] initForOAuthLogin] animated:YES];
 
-    } else if (indexPath.row == 0) {
+    } else if (indexPath.row == 2) {
 
         [self openTokenPage];
 
-    } else if (indexPath.row == 2) {
+    } else if (indexPath.row == 1) {
 
         [self saveToken];
     }
