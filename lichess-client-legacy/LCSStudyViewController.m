@@ -249,7 +249,6 @@
                     [chk applyUCI:uci];
                 }
             }
-            NSLog(@"[SF-DEBUG] study ply %ld pv=%lu sans=%@ loaded=%d", (long)ply, (unsigned long)[info[@"pv"] count], sans, [chk loadFEN:fen]);
             e.bestSAN = sans.count ? [sans objectAtIndex:0] : nil;
             e.lineSAN = [sans componentsJoinedByString:@" "];
             [_evals setObject:e forKey:@(ply)];
