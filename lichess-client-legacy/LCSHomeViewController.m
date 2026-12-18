@@ -446,7 +446,9 @@ if (_loggedIn && indexPath.section == 1) {
 }];}
 
 - (void)gameStarted:(NSNotification *)notification {
-    
+
+    NSString *gameId = [notification.userInfo objectForKey:LCSAPIClientNotificationGameIdKey];
+
     dispatch_async(dispatch_get_main_queue(), ^{
 
         if (_gameFoundSound) {
@@ -457,9 +459,17 @@ if (_loggedIn && indexPath.section == 1) {
 
         _isSeeking = NO;
         _seekingIndexPath = nil;
-        
+
         [_tableView reloadData];
-        
+
+        // Open the game that was just matched (unless a game screen is already showing).
+        if (gameId.length > 0 &&
+            self.navigationController.topViewController == self) {
+
+            LCSGameViewController *vc =
+                [[LCSGameViewController alloc] initWithGameId:gameId];
+            [self.navigationController pushViewController:vc animated:YES];
+        }
     });
 }
 
