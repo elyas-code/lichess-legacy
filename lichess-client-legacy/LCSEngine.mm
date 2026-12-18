@@ -168,7 +168,10 @@ OutBuf gOut;
                 for (i = i + 1; i < t.count; i++) if ([[t objectAtIndex:i] length]) [pv addObject:[t objectAtIndex:i]];
             }
         }
-        if (haveScore && multipv == 1 && pv.count) {
+        // Skip partial results from aspiration-window fail-highs/lows (short, unreliable lines).
+        BOOL partial = ([line rangeOfString:@" lowerbound"].location != NSNotFound ||
+                        [line rangeOfString:@" upperbound"].location != NSNotFound);
+        if (haveScore && !partial && multipv == 1 && pv.count) {
             // UCI scores are from the side to move; report from White's point of view.
             BOOL black = ([[_current objectForKey:@"fen"] rangeOfString:@" b "].location != NSNotFound);
             _best = [NSMutableDictionary dictionaryWithObjectsAndKeys:
