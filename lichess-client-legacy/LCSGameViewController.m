@@ -183,13 +183,13 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     [super viewDidLoad];
 
     self.view.backgroundColor = [UIColor colorWithWhite:0.95f alpha:1.0f];
-    self.title = _localTestMode ? @"Board Test" : @"Game";
+    self.title = _localTestMode ? @"Offline Board" : @"Game";
 
     _topLabel = [self makeLabelWithSize:15 bold:YES];
     _bottomLabel = [self makeLabelWithSize:15 bold:YES];
     _statusLabel = [self makeLabelWithSize:14 bold:NO];
     _statusLabel.textAlignment = NSTextAlignmentCenter;
-    _statusLabel.text = _localTestMode ? @"Local board test (no server)" : @"Connecting...";
+    _statusLabel.text = _localTestMode ? @"Offline Board" : @"Connecting...";
 
     _boardView = [[LCSChessBoardView alloc] initWithFrame:CGRectMake(0, 0, 320, 320)];
     _boardView.delegate = self;
