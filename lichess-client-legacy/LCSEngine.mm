@@ -150,6 +150,7 @@ OutBuf gOut;
 #pragma mark - Engine output
 
 - (void)handleLine:(NSString *)line {
+    if ([line hasPrefix:@"info depth"] || [line hasPrefix:@"bestmove"]) NSLog(@"[SF-DEBUG] %@", [line length] > 260 ? [line substringToIndex:260] : line);
     if ([line hasPrefix:@"info "] && _current) {
         NSArray *t = [line componentsSeparatedByString:@" "];
         NSInteger depth = 0, multipv = 1, cp = 0, mate = 0;
