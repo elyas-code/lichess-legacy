@@ -24,6 +24,7 @@
     BOOL _loggedIn;
     BOOL _isSeeking;
     NSIndexPath *_seekingIndexPath;
+    NSIndexPath *_pendingRatedIndexPath;   // rated seek waiting for confirmation
     AVAudioPlayer *_gameFoundSound;
 }
 @end
@@ -266,13 +267,48 @@ titleForHeaderInSection:(NSInteger)section {
     if (_loggedIn) {
         if (section == 0) return @"Quick Play";
         if (section == 1) return @"Active Games";
-        if (section == 2) return @"Lobby";
+        if (section == 2) return @"Offline";
     } else {
         if (section == 0) return @"Quick Play";
-        if (section == 1) return @"Lobby";
+        if (section == 1) return @"Offline";
     }
 
     return nil;
+}
+
+// Casual / Rated switch, shown in the Quick Play header (casual is the default).
+- (BOOL)ratedSeeks {
+    return [[NSUserDefaults standardUserDefaults] boolForKey:@"lcs_rated_seeks"];
+}
+
+- (void)ratedSwitchChanged:(UISegmentedControl *)sender {
+    [[NSUserDefaults standardUserDefaults] setBool:(sender.selectedSegmentIndex == 1) forKey:@"lcs_rated_seeks"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+}
+
+- (UIView *)tableView:(UITableView *)tableView viewForHeaderInSection:(NSInteger)section {
+    if (section != 0 || !_loggedIn || [self extraKindForSection:section]) return nil;
+    UIView *header = [[UIView alloc] initWithFrame:CGRectMake(0, 0, tableView.bounds.size.width, 44)];
+    UILabel *label = [[UILabel alloc] initWithFrame:CGRectMake(20, 10, 150, 24)];
+    label.text = @"Quick Play";
+    label.backgroundColor = [UIColor clearColor];
+    label.font = [UIFont boldSystemFontOfSize:17];
+    label.textColor = [UIColor colorWithRed:0.30 green:0.34 blue:0.42 alpha:1];
+    label.shadowColor = [UIColor whiteColor];
+    label.shadowOffset = CGSizeMake(0, 1);
+    [header addSubview:label];
+    UISegmentedControl *seg = [[UISegmentedControl alloc] initWithItems:@[@"Casual", @"Rated"]];
+    seg.frame = CGRectMake(tableView.bounds.size.width - 20 - 150, 8, 150, 28);
+    seg.autoresizingMask = UIViewAutoresizingFlexibleLeftMargin;
+    seg.selectedSegmentIndex = [self ratedSeeks] ? 1 : 0;
+    [seg addTarget:self action:@selector(ratedSwitchChanged:) forControlEvents:UIControlEventValueChanged];
+    [header addSubview:seg];
+    return header;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForHeaderInSection:(NSInteger)section {
+    if (section == 0 && _loggedIn && ![self extraKindForSection:section]) return 44;
+    return 30;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
@@ -315,13 +351,13 @@ titleForHeaderInSection:(NSInteger)section {
                            game[@"black"][@"name"]];
     }
     else if (!_loggedIn && indexPath.section == 1) {
-        cell.textLabel.text = @"Browse Lobby";
+        cell.textLabel.text = @"Open Offline Board";
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     }
     
     if (indexPath.section == 2) {
         // cell.textLabel.text = @"Browse Lobby";
-        cell.textLabel.text = @"Open Test Chess Board"; // temporary label for testing
+        cell.textLabel.text = @"Open Offline Board";
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
     
     }
@@ -375,17 +411,19 @@ if (indexPath.section == 0) {
         return;
     }
     
-    NSString *tc = _quickTimes[indexPath.row];
-    
-    _isSeeking = YES;
-    _seekingIndexPath = indexPath;
-    
-    [_tableView reloadData];
-    
-    [self createSeek:tc];
-    
+    if (_loggedIn && [self ratedSeeks]) {
+        _pendingRatedIndexPath = indexPath;
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Rated game"
+                                                        message:@"This game will change your rating. Start a rated game?"
+                                                       delegate:self
+                                              cancelButtonTitle:@"Cancel"
+                                              otherButtonTitles:@"Play Rated", nil];
+        alert.tag = 88;
+        [alert show];
+        return;
+    }
+    [self startSeekAtIndexPath:indexPath];
     return;
-
 }
 
 // Active games (only when logged in)
@@ -418,6 +456,28 @@ if (_loggedIn && indexPath.section == 1) {
         
         return;
     }
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex {
+    if (alertView.tag == 88) {
+        NSIndexPath *ip = _pendingRatedIndexPath;
+        _pendingRatedIndexPath = nil;
+        if (buttonIndex != alertView.cancelButtonIndex && ip) [self startSeekAtIndexPath:ip];
+    }
+}
+
+- (void)startSeekAtIndexPath:(NSIndexPath *)indexPath {
+    NSString *tc = _quickTimes[indexPath.row];
+    
+    _isSeeking = YES;
+    _seekingIndexPath = indexPath;
+    
+    [_tableView reloadData];
+    
+    [self createSeek:tc];
+    
+    return;
+
 }
 
 - (void)signOut {
@@ -479,7 +539,7 @@ if (_loggedIn && indexPath.section == 1) {
     NSInteger incrementSeconds = increment;
 
     NSDictionary *params = @{
-                             @"rated": @"false",
+                             @"rated": [self ratedSeeks] ? @"true" : @"false",
                              @"time": [NSString stringWithFormat:@"%ld", (long)timeMinutes],
                              @"increment": [NSString stringWithFormat:@"%ld", (long)incrementSeconds]
                              };
@@ -491,7 +551,7 @@ if (_loggedIn && indexPath.section == 1) {
     // Prefer using -seekGameWithClock:... in LCSAPIClient for full real-time behavior.
     [[LCSAPIClient shared] seekGameWithClock:minutes
                                    increment:incrementSeconds
-                                       rated:NO
+                                       rated:[self ratedSeeks]
                                   completion:^(NSError *error) {
                                       
                                       dispatch_async(dispatch_get_main_queue(), ^{

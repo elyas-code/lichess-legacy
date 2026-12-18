@@ -740,9 +740,6 @@ if (connection == self.seekConnection) {
 {
     [self refreshBaseURLFromProxySettings];
 
-    if (rated) {
-        NSLog(@"[SEEK] rated seek requested - forcing casual (rated=false)");
-    }
     NSInteger timeMinutes = clock;
 
     self.isSeeking = YES;
@@ -774,7 +771,7 @@ if (connection == self.seekConnection) {
 NSString *bodyString =
     [NSString stringWithFormat:
         @"rated=%@&variant=standard&ratingRange=&time=%ld&increment=%ld&color=random",
-        @"false",   // casual only: this client never creates rated games
+        rated ? @"true" : @"false",
         (long)timeMinutes,
         (long)increment];
     request.HTTPBody = [bodyString dataUsingEncoding:NSUTF8StringEncoding];
