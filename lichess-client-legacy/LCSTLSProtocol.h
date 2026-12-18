@@ -2,7 +2,7 @@
 //  LCSTLSProtocol.h
 //  lichess-client-legacy
 //
-//  NSURLProtocol that serves https://lichess.org (and subdomains) through the
+//  NSURLProtocol that serves https://lichess.org, lichess1.org (assets) and subdomains through the
 //  bundled BearSSL TLS 1.2 client, so the app talks to the official servers
 //  directly even though iOS 6 / OS X 10.8 only speak TLS 1.0 and lack modern
 //  root certificates. Everything that uses NSURLConnection keeps working.

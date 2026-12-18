@@ -29,7 +29,9 @@
     NSURL *url = request.URL;
     if (![[url.scheme lowercaseString] isEqualToString:@"https"]) return NO;
     NSString *host = [url.host lowercaseString];
-    return [host isEqualToString:@"lichess.org"] || [host hasSuffix:@".lichess.org"];
+    // lichess1.org serves the site's CSS, scripts and images.
+    return [host isEqualToString:@"lichess.org"] || [host hasSuffix:@".lichess.org"] ||
+           [host isEqualToString:@"lichess1.org"] || [host hasSuffix:@".lichess1.org"];
 }
 
 + (NSURLRequest *)canonicalRequestForRequest:(NSURLRequest *)request {
