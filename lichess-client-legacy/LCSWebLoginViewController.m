@@ -104,6 +104,12 @@ static NSString *LCSEncode(NSString *s) {
     _message.hidden = YES;
     [self.view addSubview:_message];
 
+    // Start every web sign-in from a clean session: a stale lichess session cookie makes the login POST fail.
+    NSHTTPCookieStorage *jar = [NSHTTPCookieStorage sharedHTTPCookieStorage];
+    for (NSHTTPCookie *c in [jar cookies]) {
+        if ([c.domain hasSuffix:@"lichess.org"]) [jar deleteCookie:c];
+    }
+
     NSURL *url = _startURL;
     if (_oauth) {
         _verifier = LCSRandomToken(32);
