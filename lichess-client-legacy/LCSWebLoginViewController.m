@@ -8,7 +8,7 @@
 #import <CommonCrypto/CommonDigest.h>
 
 static NSString * const LCSOAuthClientId = @"lichess-client-legacy";
-static NSString * const LCSOAuthRedirect = @"lichess-client-legacy://oauth";
+static NSString * const LCSOAuthRedirect = @"com.elyasrahimi.lichess-client-legacy://oauth";
 static NSString * const LCSOAuthScopes = @"board:play challenge:write puzzle:read";
 
 @interface LCSWebLoginViewController () <UIWebViewDelegate> {
@@ -136,7 +136,7 @@ static NSString *LCSEncode(NSString *s) {
 
 - (BOOL)webView:(UIWebView *)webView shouldStartLoadWithRequest:(NSURLRequest *)request navigationType:(UIWebViewNavigationType)navigationType {
     NSURL *url = request.URL;
-    if (_oauth && [[url.scheme lowercaseString] isEqualToString:@"lichess-client-legacy"]) {
+    if (_oauth && [[url.scheme lowercaseString] isEqualToString:@"com.elyasrahimi.lichess-client-legacy"]) {
         [self handleRedirect:url];
         return NO;
     }
