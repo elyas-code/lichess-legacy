@@ -18,7 +18,7 @@
     "html,body{margin:0;padding:0;background:#fff;color:#222;font:16px/1.45 Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}" \
     "body{padding:14px}" \
     "#top,header,footer,nav,#blind-mode,.blind-mode,.site-buttons,#friend_box,#clinput,.sub-nav,.auth-tabs .register,.password-reveal,.toggle-password,.cookie-notice,.noscript,.flair,.ads,#reconnecting,.none,.auth-tabs,.auth__brand,.cf-turnstile,.cf-turnstile-error,.button__verifying,.text-clear,#network-status,.hbg,.fullscreen-toggle,.fullscreen-mask{display:none!important}" \
-    ".or-separator{text-align:center;color:#777;margin:8px 0}.form-check__input{display:inline-block}" \
+    ".or-separator{text-align:center;color:#777;margin:8px 0}.form-check__container{display:block;margin:12px 0}.form-check__input,.form-check__container label.form-label{display:inline-block;vertical-align:middle;margin:0 6px 0 0}.form-check__label{display:none!important}" \
     "h1,h2{font-size:22px;margin:10px 0 14px;font-weight:bold}h3{font-size:18px}" \
     "p,li,.form-help,small{font-size:15px;color:#444}" \
     "form,.form3,.form-group{margin:0 0 14px}" \

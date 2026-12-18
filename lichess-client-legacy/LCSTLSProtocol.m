@@ -291,13 +291,6 @@ static int LCSTLSOnData(void *ctx, const unsigned char *data, size_t len) {
                                                               statusCode:200
                                                              HTTPVersion:@"HTTP/1.1"
                                                             headerFields:fields];
-    if ([[NSFileManager defaultManager] fileExistsAtPath:@"/tmp/lcs_dump"]) {    // temporary debugging aid
-        NSString *base = [NSString stringWithFormat:@"/tmp/lcs_dump/%.0f", [[NSDate date] timeIntervalSince1970] * 1000];
-        [_pageData writeToFile:[base stringByAppendingString:@".raw.html"] atomically:NO];
-        [page writeToFile:[base stringByAppendingString:@".out.html"] atomically:NO];
-        [[self.request.URL absoluteString] writeToFile:[base stringByAppendingString:@".url"] atomically:NO
-                                              encoding:NSUTF8StringEncoding error:nil];
-    }
     [self onClientThread:^{
         if (_stopped) return;
         [self.client URLProtocol:self didReceiveResponse:response cacheStoragePolicy:NSURLCacheStorageNotAllowed];
