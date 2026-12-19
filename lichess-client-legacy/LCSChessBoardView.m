@@ -19,6 +19,9 @@
 
     // Move waiting for a promotion choice.
     NSInteger _pendingFromRow, _pendingFromCol, _pendingToRow, _pendingToCol;
+
+    // Stored premove as square indexes (row * 8 + col), -1 = none.
+    NSInteger _premoveFrom, _premoveTo;
 }
 @end
 
@@ -28,6 +31,7 @@
 @synthesize flipped = _flipped;
 @synthesize playerIsWhite = _playerIsWhite;
 @synthesize interactive = _interactive;
+@synthesize premovesEnabled = _premovesEnabled;
 
 - (id)initWithFrame:(CGRect)frame {
     self = [super initWithFrame:frame];
@@ -35,6 +39,8 @@
         _moveChecker = [[LCSMoveChecker alloc] init];
         _playerIsWhite = YES;
         _interactive = YES;
+        _premoveFrom = -1;
+        _premoveTo = -1;
         self.backgroundColor = [UIColor clearColor];
         self.multipleTouchEnabled = NO;
         [self clearSelection];
@@ -69,11 +75,114 @@
     [self setNeedsDisplay];
 }
 
+#pragma mark - Premoves
+
+- (BOOL)hasPremove { return _premoveFrom >= 0; }
+
+- (void)clearPremove {
+    if (_premoveFrom < 0) return;
+    _premoveFrom = -1;
+    _premoveTo = -1;
+    [self setNeedsDisplay];
+}
+
+- (void)setPremovesEnabled:(BOOL)enabled {
+    _premovesEnabled = enabled;
+    if (!enabled) [self clearPremove];
+}
+
+// Squares a piece could reach if the position were different: blockers are ignored
+// and only own pieces on the destination are excluded (same idea as lichess).
+- (NSArray *)premoveTargetsFromRow:(NSInteger)row col:(NSInteger)col {
+    char p = [_moveChecker pieceAtRow:row col:col];
+    if (p == '.') return @[];
+    BOOL white = (p >= 'A' && p <= 'Z');
+    char t = white ? p : (char)(p - ('a' - 'A'));
+    NSMutableArray *out = [NSMutableArray array];
+
+    #define LCS_ADD(r, c) do { \
+        NSInteger _r = (r), _c = (c); \
+        if (_r >= 0 && _r < 8 && _c >= 0 && _c < 8) { \
+            char _q = [_moveChecker pieceAtRow:_r col:_c]; \
+            BOOL _own = (_q != '.') && ((_q >= 'A' && _q <= 'Z') == white); \
+            if (!_own) [out addObject:[NSNumber numberWithInteger:_r * 8 + _c]]; \
+        } } while (0)
+
+    if (t == 'P') {
+        NSInteger dir = white ? -1 : 1;
+        NSInteger startRow = white ? 6 : 1;
+        LCS_ADD(row + dir, col);
+        if (row == startRow) LCS_ADD(row + 2 * dir, col);
+        LCS_ADD(row + dir, col - 1);
+        LCS_ADD(row + dir, col + 1);
+    } else if (t == 'N') {
+        static const int dr[8] = { -2, -2, -1, -1, 1, 1, 2, 2 };
+        static const int dc[8] = { -1, 1, -2, 2, -2, 2, -1, 1 };
+        for (int i = 0; i < 8; i++) LCS_ADD(row + dr[i], col + dc[i]);
+    } else if (t == 'K') {
+        for (int dr = -1; dr <= 1; dr++)
+            for (int dc = -1; dc <= 1; dc++)
+                if (dr || dc) LCS_ADD(row + dr, col + dc);
+        if (col == 4 && row == (white ? 7 : 0)) {
+            LCS_ADD(row, 2);
+            LCS_ADD(row, 6);
+        }
+    } else {
+        BOOL diag = (t == 'B' || t == 'Q'), straight = (t == 'R' || t == 'Q');
+        for (int dr = -1; dr <= 1; dr++) {
+            for (int dc = -1; dc <= 1; dc++) {
+                if (!dr && !dc) continue;
+                BOOL isDiag = (dr && dc);
+                if ((isDiag && !diag) || (!isDiag && !straight)) continue;
+                for (NSInteger r = row + dr, c = col + dc; r >= 0 && r < 8 && c >= 0 && c < 8; r += dr, c += dc) {
+                    LCS_ADD(r, c);
+                }
+            }
+        }
+    }
+    #undef LCS_ADD
+    return out;
+}
+
+- (void)handlePremoveTapRow:(NSInteger)row col:(NSInteger)col {
+    NSNumber *sq = [NSNumber numberWithInteger:row * 8 + col];
+    if (_selectedRow >= 0 && [_legalTargets containsObject:sq]) {
+        _premoveFrom = _selectedRow * 8 + _selectedCol;
+        _premoveTo = row * 8 + col;
+        [self clearSelection];
+    } else if (row == _selectedRow && col == _selectedCol) {
+        [self clearSelection];
+    } else if ([self isMyPieceAtRow:row col:col]) {
+        _selectedRow = row;
+        _selectedCol = col;
+        _legalTargets = [self premoveTargetsFromRow:row col:col];
+    } else {
+        [self clearSelection];
+        _premoveFrom = -1;
+        _premoveTo = -1;
+    }
+    [self setNeedsDisplay];
+}
+
+- (BOOL)playPremove {
+    if (_premoveFrom < 0 || ![self isMyTurn]) return NO;
+    NSInteger fr = _premoveFrom / 8, fc = _premoveFrom % 8;
+    NSInteger tr = _premoveTo / 8, tc = _premoveTo % 8;
+    _premoveFrom = -1;
+    _premoveTo = -1;
+    [self setNeedsDisplay];
+    if (![_moveChecker isLegalMoveFromRow:fr col:fc toRow:tr col:tc]) return NO;
+    char promo = [_moveChecker isPromotionFromRow:fr col:fc toRow:tr col:tc] ? 'q' : 0;
+    [self commitMoveFromRow:fr col:fc toRow:tr col:tc promotion:promo];
+    return YES;
+}
+
 - (void)setFlipped:(BOOL)flipped {
     _flipped = flipped;
     [self setNeedsDisplay];
 }
 
+- (NSString *)fen { return [_moveChecker fen]; }
 - (BOOL)isWhiteToMove { return [_moveChecker isWhiteToMove]; }
 - (BOOL)isCheckmate { return [_moveChecker isCheckmate]; }
 - (BOOL)isStalemate { return [_moveChecker isStalemate]; }
@@ -128,6 +237,11 @@
             if (sq == lastFrom || sq == lastTo) {
                 CGContextSetFillColorWithColor(ctx,
                     [UIColor colorWithRed:1.0f green:0.9f blue:0.2f alpha:0.45f].CGColor);
+                CGContextFillRect(ctx, square);
+            }
+            if (_premoveFrom >= 0 && (sq == _premoveFrom || sq == _premoveTo)) {
+                CGContextSetFillColorWithColor(ctx,
+                    [UIColor colorWithRed:0.1f green:0.3f blue:0.9f alpha:0.5f].CGColor);
                 CGContextFillRect(ctx, square);
             }
             if (sq == checkedKing) {
@@ -204,8 +318,10 @@
     NSInteger col = [self boardColForViewCol:vc];
 
     if (![self isMyTurn]) {
+        if (_premovesEnabled) [self handlePremoveTapRow:row col:col];
         return;
     }
+    [self clearPremove];
 
     // Second tap on a highlighted target: try to move.
     if (_selectedRow >= 0 &&

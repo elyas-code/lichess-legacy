@@ -38,6 +38,13 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
         if (buttonIndex != actionSheet.cancelButtonIndex) [self startStockfishGameAtLevel:buttonIndex + 1];
         return;
     }
+    if (actionSheet.tag == 78) {
+        if (buttonIndex != actionSheet.cancelButtonIndex) {
+            [self.navigationController pushViewController:
+                [[LCSGameViewController alloc] initWithEngineLevel:buttonIndex + 1] animated:YES];
+        }
+        return;
+    }
 
     if (_loggedIn) {
         
@@ -221,25 +228,27 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
 
 #pragma mark - Table
 
-// Extra sections after the original ones: Puzzles, Play Stockfish (signed in only), Study.
+// Extra sections after the original ones: Puzzles, Play Stockfish (online when signed in, offline always), Study.
 - (NSInteger)extraBase { return _loggedIn ? 3 : 2; }
 
 - (NSString *)extraKindForSection:(NSInteger)section {
     NSInteger i = section - [self extraBase];
     if (i < 0) return nil;
     if (i == 0) return @"puzzles";
-    if (_loggedIn) return i == 1 ? @"stockfish" : (i == 2 ? @"study" : nil);
-    return i == 1 ? @"study" : nil;
+    return i == 1 ? @"stockfish" : (i == 2 ? @"study" : nil);
 }
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return [self extraBase] + (_loggedIn ? 3 : 2);
+    return [self extraBase] + 3;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section {
 
     NSString *extra = [self extraKindForSection:section];
-    if (extra) return [extra isEqualToString:@"puzzles"] ? 2 : 1;
+    if (extra) {
+        if ([extra isEqualToString:@"stockfish"]) return _loggedIn ? 2 : 1;   // online + offline
+        return [extra isEqualToString:@"puzzles"] ? 2 : 1;
+    }
 
     if (section == 0)
         return _quickTimes.count;
@@ -324,7 +333,7 @@ titleForHeaderInSection:(NSInteger)section {
     if (extra) {
         cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
         if ([extra isEqualToString:@"puzzles"]) cell.textLabel.text = indexPath.row == 0 ? @"Daily Puzzle" : @"Puzzle Trainer";
-        else if ([extra isEqualToString:@"stockfish"]) cell.textLabel.text = @"Play Stockfish (10+0, casual)";
+        else if ([extra isEqualToString:@"stockfish"]) cell.textLabel.text = (_loggedIn && indexPath.row == 0) ? @"Play Stockfish (10+0, casual)" : @"Play Stockfish Offline";
         else cell.textLabel.text = @"Analyze a Game";
         return cell;
     }
@@ -376,6 +385,7 @@ titleForHeaderInSection:(NSInteger)section {
         if ([extra isEqualToString:@"puzzles"]) {
             [self.navigationController pushViewController:[[LCSPuzzleViewController alloc] initWithDaily:indexPath.row == 0] animated:YES];
         } else if ([extra isEqualToString:@"stockfish"]) {
+            BOOL offline = !(_loggedIn && indexPath.row == 0);
             UIActionSheet *sheet = [[UIActionSheet alloc] initWithTitle:@"Stockfish level (1 = easiest, 8 = hardest)"
                                                                delegate:self
                                                       cancelButtonTitle:nil
@@ -383,7 +393,7 @@ titleForHeaderInSection:(NSInteger)section {
                                                       otherButtonTitles:@"Level 1", @"Level 2", @"Level 3", @"Level 4",
                                                                         @"Level 5", @"Level 6", @"Level 7", @"Level 8", nil];
             sheet.cancelButtonIndex = [sheet addButtonWithTitle:@"Cancel"];
-            sheet.tag = 77;
+            sheet.tag = offline ? 78 : 77;
             [sheet showInView:self.view];
         } else {
             [self.navigationController pushViewController:[[LCSImportViewController alloc] init] animated:YES];

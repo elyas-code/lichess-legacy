@@ -12,5 +12,8 @@
 
 - (id)initWithGameId:(NSString *)gameId;
 
+// Offline game against the bundled Stockfish (no network, no account). level 1...8.
+- (id)initWithEngineLevel:(NSInteger)level;
+
 
 @end

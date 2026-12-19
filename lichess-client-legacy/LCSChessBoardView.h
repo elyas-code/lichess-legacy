@@ -34,6 +34,18 @@
 - (void)setFEN:(NSString *)fen;
 - (void)resetBoard;
 
+// Premoves: while it is the opponent's turn the user may pick one of their own
+// pieces and a destination; the move is stored (shown in blue) and the owner calls
+// -playPremove once it is the user's turn. Off by default.
+@property (nonatomic, assign) BOOL premovesEnabled;
+- (void)clearPremove;
+// Plays the stored premove if it is the user's turn and the move is legal now
+// (promotions become queens). Always clears the premove. Returns YES if a move was
+// made; the delegate is told as for a normal move.
+- (BOOL)playPremove;
+- (BOOL)hasPremove;
+
+- (NSString *)fen;
 - (BOOL)isWhiteToMove;
 - (BOOL)isCheckmate;
 - (BOOL)isStalemate;

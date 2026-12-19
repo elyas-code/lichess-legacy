@@ -17,6 +17,7 @@
 #import "LCSGameViewController.h"
 #import "LCSChessBoardView.h"
 #import "LCSAPIClient.h"
+#import "LCSEngine.h"
 
 static NSString * const LCSLocalTestGameId = @"test-game";
 
@@ -123,6 +124,11 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     NSString *_gameId;
     BOOL _localTestMode;
 
+    BOOL _engineMode;         // offline game against the bundled Stockfish
+    NSInteger _engineLevel;   // 1...8
+    NSMutableString *_localMoves;
+    BOOL _engineThinking;
+
     UILabel *_topLabel;       // opponent
     UILabel *_bottomLabel;    // me
     UILabel *_statusLabel;
@@ -162,6 +168,17 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     return self;
 }
 
+- (id)initWithEngineLevel:(NSInteger)level {
+    self = [self initWithGameId:@"engine-game"];
+    if (self) {
+        _engineMode = YES;
+        _engineLevel = MAX(1, MIN(8, level));
+        _localMoves = [NSMutableString string];
+        _status = @"started";
+    }
+    return self;
+}
+
 - (void)dealloc {
     [_clockTimer invalidate];
     [_stream cancel];
@@ -183,7 +200,7 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     [super viewDidLoad];
 
     self.view.backgroundColor = [UIColor colorWithWhite:0.95f alpha:1.0f];
-    self.title = _localTestMode ? @"Offline Board" : @"Game";
+    self.title = _localTestMode ? @"Offline Board" : (_engineMode ? @"Stockfish" : @"Game");
 
     _topLabel = [self makeLabelWithSize:15 bold:YES];
     _bottomLabel = [self makeLabelWithSize:15 bold:YES];
@@ -201,6 +218,7 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     [self.view addSubview:_statusLabel];
 
     if (!_localTestMode) {
+        _boardView.premovesEnabled = YES;
         self.navigationItem.rightBarButtonItem =
             [[UIBarButtonItem alloc] initWithTitle:@"Menu"
                                              style:UIBarButtonItemStyleBordered
@@ -215,6 +233,8 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         _boardView.playerIsWhite = YES;
         _topLabel.text = @"Black";
         _bottomLabel.text = @"White";
+    } else if (_engineMode) {
+        [self startEngineGame];
     } else {
         [self loadAccountThenStream];
     }
@@ -252,6 +272,10 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     _clockTimer = nil;
     [_stream cancel];
     _stream = nil;
+    if (_engineMode) {
+        [[LCSEngine shared] cancelAll];
+        _engineThinking = NO;
+    }
 }
 
 #pragma mark - Loading
@@ -381,6 +405,8 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         [self gameEnded];
     } else {
         [self updateStatusMyTurn:myTurn];
+        // If the user queued a premove it is sent as soon as the opponent has moved.
+        if (myTurn) [_boardView playPremove];
     }
 }
 
@@ -459,6 +485,10 @@ static NSString * const LCSLocalTestGameId = @"test-game";
 #pragma mark - Board delegate (user moves)
 
 - (void)boardView:(LCSChessBoardView *)boardView didMakeMove:(NSString *)uci {
+    if (_engineMode) {
+        [self engineGameUserMoved:uci];
+        return;
+    }
     if (_localTestMode) {
         // Hot-seat testing: the side that just moved hands over to the other.
         boardView.playerIsWhite = [boardView isWhiteToMove];
@@ -481,11 +511,99 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         if (error || serverError) {
             NSLog(@"[Game] move %@ rejected: %@ %@", uci, error, serverError);
             // Roll the board back to the last position the server confirmed.
+            [_boardView clearPremove];
             [_boardView setMoves:_serverMoves ? _serverMoves : @""];
             _statusLabel.text = serverError ? [NSString stringWithFormat:@"Move rejected: %@", serverError]
                                             : @"Move failed - check connection";
         }
         // On success the confirming gameState arrives on the stream.
+    }];
+}
+
+#pragma mark - Offline game against Stockfish
+
+- (void)startEngineGame {
+    _iAmWhite = (arc4random() % 2) == 0;
+    _knowsColor = YES;
+    NSString *me = @"You";
+    NSString *sf = [NSString stringWithFormat:@"Stockfish (level %ld)", (long)_engineLevel];
+    _whiteName = _iAmWhite ? me : sf;
+    _blackName = _iAmWhite ? sf : me;
+    _boardView.playerIsWhite = _iAmWhite;
+    _boardView.flipped = !_iAmWhite;
+    [_boardView resetBoard];
+    _boardView.interactive = YES;
+    [self updateNameLabels];
+    _moveCount = 0;
+    if (_iAmWhite) {
+        _statusLabel.text = @"Your move";
+    } else {
+        [self requestEngineMove];
+    }
+}
+
+- (void)finishEngineGameWithStatus:(NSString *)status winner:(NSString *)winner {
+    if ([self isFinishedStatus:_status]) return;
+    _status = status;
+    _winner = winner;
+    [[LCSEngine shared] cancelAll];
+    _engineThinking = NO;
+    [self gameEnded];
+}
+
+// Checks for mate/stalemate after any move. Returns YES if the game is over.
+- (BOOL)checkEngineGameOver {
+    if ([_boardView isCheckmate]) {
+        // The side to move is mated.
+        [self finishEngineGameWithStatus:@"mate" winner:[_boardView isWhiteToMove] ? @"black" : @"white"];
+        return YES;
+    }
+    if ([_boardView isStalemate]) {
+        [self finishEngineGameWithStatus:@"stalemate" winner:nil];
+        return YES;
+    }
+    return NO;
+}
+
+- (void)engineGameUserMoved:(NSString *)uci {
+    if (_localMoves.length) [_localMoves appendString:@" "];
+    [_localMoves appendString:uci];
+    _moveCount = [_localMoves componentsSeparatedByString:@" "].count;
+    if ([self checkEngineGameOver]) return;
+    [self requestEngineMove];
+}
+
+- (void)requestEngineMove {
+    if (_engineThinking) return;
+    _engineThinking = YES;
+    _statusLabel.text = @"Stockfish is thinking...";
+    // Level 1...8 -> Skill Level and thinking time.
+    static const int skill[8] = { 0, 3, 5, 8, 11, 14, 17, 20 };
+    static const int millis[8] = { 150, 200, 300, 400, 600, 800, 1000, 1500 };
+    NSInteger i = _engineLevel - 1;
+    [[LCSEngine shared] bestMoveForFEN:[_boardView fen]
+                            moveTimeMS:millis[i]
+                            skillLevel:skill[i]
+                            completion:^(NSString *uci) {
+        _engineThinking = NO;
+        if ([self isFinishedStatus:_status]) return;
+        if (!uci) {
+            _statusLabel.text = @"Stockfish found no move";
+            return;
+        }
+        NSMutableString *next = [_localMoves mutableCopy];
+        if (next.length) [next appendString:@" "];
+        [next appendString:uci];
+        if (![_boardView setMoves:next]) {
+            _statusLabel.text = @"Stockfish played an illegal move";
+            [_boardView setMoves:_localMoves];
+            return;
+        }
+        _localMoves = next;
+        _moveCount = [_localMoves componentsSeparatedByString:@" "].count;
+        if ([self checkEngineGameOver]) return;
+        _statusLabel.text = @"Your move";
+        [_boardView playPremove];
     }];
 }
 
@@ -509,7 +627,9 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         [sheet addButtonWithTitle:@"Resign"];
         [actions addObject:@"resign"];
         BOOL oppOffer = _iAmWhite ? _blackOffersDraw : _whiteOffersDraw;
-        if (oppOffer) {
+        if (_engineMode) {
+            // Stockfish does not take part in draw offers.
+        } else if (oppOffer) {
             [sheet addButtonWithTitle:@"Accept draw"];
             [actions addObject:@"draw/yes"];
             [sheet addButtonWithTitle:@"Decline draw"];
@@ -532,6 +652,12 @@ static NSString * const LCSLocalTestGameId = @"test-game";
 }
 
 - (void)sendGameAction:(NSString *)action {
+    if (_engineMode) {
+        BOOL abort = [action isEqualToString:@"abort"];
+        [self finishEngineGameWithStatus:abort ? @"aborted" : @"resign"
+                                  winner:abort ? nil : (_iAmWhite ? @"black" : @"white")];
+        return;
+    }
     NSString *endpoint = [NSString stringWithFormat:@"/api/board/game/%@/%@", _gameId, action];
     [[LCSAPIClient shared] POST:endpoint
                      parameters:nil
@@ -562,6 +688,7 @@ static NSString * const LCSLocalTestGameId = @"test-game";
 
 - (void)gameEnded {
     _boardView.interactive = NO;
+    [_boardView clearPremove];
     _statusLabel.text = [[self resultText] stringByReplacingOccurrencesOfString:@"\n" withString:@" - "];
     if (_gameOverShown) return;
     _gameOverShown = YES;

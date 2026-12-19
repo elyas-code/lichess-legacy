@@ -130,11 +130,28 @@ OutBuf gOut;
     [self startNext];
 }
 
+- (void)bestMoveForFEN:(NSString *)fen moveTimeMS:(NSInteger)ms skillLevel:(NSInteger)skill
+           completion:(void (^)(NSString *))completion {
+    [self startIfNeeded];
+    NSMutableDictionary *req = [NSMutableDictionary dictionary];
+    [req setObject:fen forKey:@"fen"];
+    [req setObject:[NSNumber numberWithInteger:ms] forKey:@"ms"];
+    [req setObject:[NSNumber numberWithInteger:MAX(0, MIN(20, skill))] forKey:@"skill"];
+    [req setObject:[^(NSDictionary *info) {
+        NSString *m = [info objectForKey:@"bestmove"];
+        if (completion) completion(m);
+    } copy] forKey:@"done"];
+    [_queue addObject:req];
+    [self startNext];
+}
+
 - (void)startNext {
     if (_current || _queue.count == 0) return;
     _current = [_queue objectAtIndex:0];
     [_queue removeObjectAtIndex:0];
     _best = nil;
+    NSNumber *skill = [_current objectForKey:@"skill"];
+    [self send:[NSString stringWithFormat:@"setoption name Skill Level value %ld", (long)(skill ? [skill integerValue] : 20)]];
     [self send:[NSString stringWithFormat:@"position fen %@", [_current objectForKey:@"fen"]]];
     [self send:[NSString stringWithFormat:@"go movetime %ld", (long)[[_current objectForKey:@"ms"] integerValue]]];
 }
@@ -182,7 +199,14 @@ OutBuf gOut;
         }
     } else if ([line hasPrefix:@"bestmove"] && _current) {
         NSDictionary *req = _current;
-        NSDictionary *result = _best;
+        NSMutableDictionary *result = _best;
+        NSArray *bt = [line componentsSeparatedByString:@" "];
+        NSString *move = bt.count > 1 ? [bt objectAtIndex:1] : nil;
+        if (move.length < 4 || [move isEqualToString:@"(none)"]) move = nil;
+        if ([req objectForKey:@"skill"]) {
+            // Move requests only need the move that the engine chose (it may differ from the PV at low skill).
+            result = move ? [NSMutableDictionary dictionaryWithObject:move forKey:@"bestmove"] : nil;
+        }
         _current = nil;
         _best = nil;
         void (^done)(NSDictionary *) = [req objectForKey:@"done"];
