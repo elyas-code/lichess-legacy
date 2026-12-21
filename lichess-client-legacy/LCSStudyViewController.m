@@ -14,6 +14,7 @@
 #import "LCSMoveChecker.h"
 #import "LCSAPIClient.h"
 #import "LCSEngine.h"
+#import "LCSSound.h"
 
 // Evaluation of one position, from White's point of view.
 @interface LCSEvalEntry : NSObject
@@ -183,7 +184,12 @@
 
 - (void)showPly:(NSInteger)ply {
     NSInteger count = (NSInteger)_line.count;
+    NSInteger previous = _ply;
     _ply = MAX(0, MIN(count, ply));
+    // Stepping one move forward (or playing a move) sounds that move.
+    if (_ply == previous + 1) {
+        [LCSSound playForChangeFromFEN:[_fens objectAtIndex:previous] toFEN:[_fens objectAtIndex:_ply]];
+    }
     NSArray *slice = [_line subarrayWithRange:NSMakeRange(0, (NSUInteger)_ply)];
     [_boardView setMoves:[slice componentsJoinedByString:@" "]];
     // The board is playable: whoever is to move may move, which starts or continues a variation.

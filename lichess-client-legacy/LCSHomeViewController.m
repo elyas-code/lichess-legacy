@@ -14,7 +14,7 @@
 #import "LCSLoginViewController.h"
 #import "LCSPuzzleViewController.h"
 #import "LCSImportViewController.h"
-#import <AVFoundation/AVFoundation.h>
+#import "LCSSound.h"
 
 @interface LCSHomeViewController () {
     UITableView *_tableView;
@@ -25,7 +25,6 @@
     BOOL _isSeeking;
     NSIndexPath *_seekingIndexPath;
     NSIndexPath *_pendingRatedIndexPath;   // rated seek waiting for confirmation
-    AVAudioPlayer *_gameFoundSound;
 }
 @end
 
@@ -99,17 +98,6 @@ clickedButtonAtIndex:(NSInteger)buttonIndex {
     _quickTimes = @[@"10+0", @"10+5", @"15+10", @"30+0"];
     _activeGames = @[];
     
-    NSString *soundPath = [[NSBundle mainBundle] pathForResource:@"bong"
-                                                          ofType:@"mp3"];
-    
-    if (soundPath) {
-        NSURL *soundURL = [NSURL fileURLWithPath:soundPath];
-        
-        _gameFoundSound = [[AVAudioPlayer alloc] initWithContentsOfURL:soundURL
-                                                                 error:nil];
-        [_gameFoundSound prepareToPlay];
-    }
-
     [self setupTable];
     [self checkAuthentication];
     [self setupNavigationBarItems];
@@ -590,11 +578,7 @@ if (_loggedIn && indexPath.section == 1) {
 
     dispatch_async(dispatch_get_main_queue(), ^{
 
-        if (_gameFoundSound) {
-            [_gameFoundSound stop];
-            _gameFoundSound.currentTime = 0;
-            [_gameFoundSound play];
-        }
+        [LCSSound playDong];   // game found / started
 
         _isSeeking = NO;
         _seekingIndexPath = nil;

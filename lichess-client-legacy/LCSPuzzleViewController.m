@@ -8,6 +8,7 @@
 #import "LCSMoveChecker.h"
 #import "LCSPGN.h"
 #import "LCSAPIClient.h"
+#import "LCSSound.h"
 
 @interface LCSPuzzleViewController () <LCSChessBoardViewDelegate> {
     BOOL _daily;
@@ -26,6 +27,7 @@
     BOOL _failed;
     BOOL _showedSolution;
     NSInteger _generation;      // invalidates delayed callbacks after a new puzzle loads
+    NSString *_soundFen;        // position the last move sound was played for
 }
 @end
 
@@ -101,6 +103,15 @@
     _generation++;
 }
 
+#pragma mark - Sounds
+
+// Move/capture sound for whatever changed on the board since the last call.
+- (void)soundForBoardChange {
+    NSString *fen = [_boardView fen];
+    [LCSSound playForChangeFromFEN:_soundFen toFEN:fen];
+    _soundFen = fen;
+}
+
 #pragma mark - Loading
 
 - (void)loadNextTrainerPuzzle {
@@ -159,6 +170,7 @@
     _boardView.flipped = !_solverIsWhite;
     _boardView.playerIsWhite = _solverIsWhite;
     [_boardView setMoves:[_played componentsJoinedByString:@" "]];
+    _soundFen = [_boardView fen];
     _boardView.interactive = YES;
 
     NSArray *themes = puzzle[@"themes"];
@@ -187,18 +199,21 @@
     if (!correct) {
         _failed = YES;
         _statusLabel.text = @"That's not it. Try again.";
+        [LCSSound playError];
         _boardView.interactive = NO;
         NSInteger gen = _generation;
         double delay = 0.8;
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(delay * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
             if (gen != _generation) return;
             [_boardView setMoves:[_played componentsJoinedByString:@" "]];
+            _soundFen = [_boardView fen];    // taking the wrong move back is silent
             _boardView.interactive = YES;
             _statusLabel.text = @"Your move";
         });
         return;
     }
 
+    [self soundForBoardChange];      // only correct moves get the move sound
     [_played addObject:uci];
     _next++;
     if (_next >= _solution.count || [self positionIsMate]) {
@@ -224,6 +239,7 @@
         [_played addObject:[_solution objectAtIndex:_next]];
         _next++;
         [_boardView setMoves:[_played componentsJoinedByString:@" "]];
+        [self soundForBoardChange];
         if (_next >= _solution.count) {
             [self puzzleSolved];
         } else {
@@ -237,8 +253,10 @@
     _solved = YES;
     _boardView.interactive = NO;
     [_boardView setMoves:[_played componentsJoinedByString:@" "]];
+    _soundFen = [_boardView fen];
     if (_showedSolution) _statusLabel.text = @"Solution shown";
     else _statusLabel.text = _failed ? @"Solved (with mistakes)" : @"Puzzle solved!";
+    if (!_showedSolution) [LCSSound playDong];
 }
 
 #pragma mark - Hint / solution
@@ -279,6 +297,7 @@
         [_played addObject:[_solution objectAtIndex:_next]];
         _next++;
         [_boardView setMoves:[_played componentsJoinedByString:@" "]];
+        [self soundForBoardChange];
         if (_next >= _solution.count) [self puzzleSolved];
         else [self playSolutionStep];
     });

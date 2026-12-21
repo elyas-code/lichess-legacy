@@ -18,6 +18,7 @@
 #import "LCSChessBoardView.h"
 #import "LCSAPIClient.h"
 #import "LCSEngine.h"
+#import "LCSSound.h"
 
 static NSString * const LCSLocalTestGameId = @"test-game";
 
@@ -153,6 +154,13 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     NSTimeInterval _clockStamp;
     NSInteger _moveCount;
     NSArray *_menuActions;    // action for each button of the open game menu
+
+    // Sounds
+    NSString *_soundFen;      // position the last move/capture sound was played for
+    BOOL _sawRunning;         // the game was in progress while this screen was open
+    NSInteger _initialMs;     // clock.initial from gameFull (0 = unknown)
+    BOOL _lowTimePlayed;      // low-time warning already given for the current low phase
+    NSInteger _lastTickSecond;// last whole second a clock tick was played for
 }
 @end
 
@@ -233,6 +241,7 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         _boardView.playerIsWhite = YES;
         _topLabel.text = @"Black";
         _bottomLabel.text = @"White";
+        [self syncSoundPosition];
     } else if (_engineMode) {
         [self startEngineGame];
     } else {
@@ -275,6 +284,48 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     if (_engineMode) {
         [[LCSEngine shared] cancelAll];
         _engineThinking = NO;
+    }
+}
+
+#pragma mark - Sounds
+
+// Plays the move/capture sound if the board shows a new position, then remembers it.
+// The server confirming a move that is already on the board plays nothing.
+- (void)soundForBoardChange {
+    NSString *fen = [_boardView fen];
+    [LCSSound playForChangeFromFEN:_soundFen toFEN:fen];
+    _soundFen = fen;
+}
+
+// Remembers the current position without playing a sound (first load, rollback).
+- (void)syncSoundPosition {
+    _soundFen = [_boardView fen];
+}
+
+// The low-time warning threshold, as on lichess: 1/8 of the initial time,
+// at least 10 and at most 60 seconds; 20 seconds if the time control is unknown.
+- (NSInteger)lowTimeThresholdMs {
+    if (_initialMs <= 0) return 20000;
+    return MAX(10000, MIN(60000, _initialMs / 8));
+}
+
+// Called on every clock refresh with the user's remaining time while their clock runs.
+- (void)soundForMyClock:(NSInteger)ms running:(BOOL)running {
+    if (ms > [self lowTimeThresholdMs]) {
+        _lowTimePlayed = NO;          // increment brought the clock back up
+    } else if (running && !_lowTimePlayed && ms > 0) {
+        _lowTimePlayed = YES;
+        [LCSSound playLowTime];
+    }
+    // Ticks for the last 10 seconds, once per whole second, only while it runs.
+    if (running && ms > 0 && ms <= 10000) {
+        NSInteger second = (ms + 999) / 1000;
+        if (second != _lastTickSecond) {
+            _lastTickSecond = second;
+            if (second < 10) [LCSSound playClockTick];
+        }
+    } else {
+        _lastTickSecond = 0;
     }
 }
 
@@ -341,6 +392,11 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         _boardView.flipped = _knowsColor && !_iAmWhite;
         [self updateNameLabels];
 
+        NSDictionary *clock = [obj[@"clock"] isKindOfClass:[NSDictionary class]] ? obj[@"clock"] : nil;
+        if ([clock[@"initial"] respondsToSelector:@selector(longLongValue)]) {
+            _initialMs = (NSInteger)[clock[@"initial"] longLongValue];
+        }
+
         // Casual-only safety net: this client only ever starts casual games.
         if ([obj[@"rated"] boolValue]) {
             NSLog(@"[Game] WARNING: game %@ is rated", _gameId);
@@ -394,6 +450,10 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     }
 
     BOOL finished = [self isFinishedStatus:_status];
+    // The first state only sets up the board; later ones sound the new move.
+    if (_soundFen) [self soundForBoardChange];
+    else [self syncSoundPosition];
+    if (!finished) _sawRunning = YES;
     BOOL myTurn = ([_boardView isWhiteToMove] == _iAmWhite);
     _boardView.interactive = (_knowsColor && !finished);
     _boardView.playerIsWhite = _iAmWhite;
@@ -456,6 +516,10 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         NSInteger elapsed = (NSInteger)(([NSDate timeIntervalSinceReferenceDate] - _clockStamp) * 1000.0);
         if ([_boardView isWhiteToMove]) w -= elapsed; else b -= elapsed;
     }
+    if (_knowsColor) {
+        BOOL myClockRunning = running && ([_boardView isWhiteToMove] == _iAmWhite);
+        [self soundForMyClock:(_iAmWhite ? w : b) running:myClockRunning];
+    }
     BOOL bottomWhite = !_boardView.flipped;
     NSString *wn = _whiteName ? _whiteName : @"White";
     NSString *bn = _blackName ? _blackName : @"Black";
@@ -485,6 +549,8 @@ static NSString * const LCSLocalTestGameId = @"test-game";
 #pragma mark - Board delegate (user moves)
 
 - (void)boardView:(LCSChessBoardView *)boardView didMakeMove:(NSString *)uci {
+    // The board has already applied the move.
+    [self soundForBoardChange];
     if (_engineMode) {
         [self engineGameUserMoved:uci];
         return;
@@ -494,8 +560,10 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         boardView.playerIsWhite = [boardView isWhiteToMove];
         if ([boardView isCheckmate]) {
             _statusLabel.text = [boardView isWhiteToMove] ? @"Checkmate - black wins" : @"Checkmate - white wins";
+            [LCSSound playDong];
         } else if ([boardView isStalemate]) {
             _statusLabel.text = @"Stalemate";
+            [LCSSound playDong];
         } else {
             _statusLabel.text = [boardView isWhiteToMove] ? @"White to move" : @"Black to move";
         }
@@ -513,6 +581,8 @@ static NSString * const LCSLocalTestGameId = @"test-game";
             // Roll the board back to the last position the server confirmed.
             [_boardView clearPremove];
             [_boardView setMoves:_serverMoves ? _serverMoves : @""];
+            [self syncSoundPosition];
+            [LCSSound playError];
             _statusLabel.text = serverError ? [NSString stringWithFormat:@"Move rejected: %@", serverError]
                                             : @"Move failed - check connection";
         }
@@ -535,6 +605,9 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     _boardView.interactive = YES;
     [self updateNameLabels];
     _moveCount = 0;
+    [self syncSoundPosition];
+    _sawRunning = YES;
+    [LCSSound playDong];
     if (_iAmWhite) {
         _statusLabel.text = @"Your move";
     } else {
@@ -597,9 +670,11 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         if (![_boardView setMoves:next]) {
             _statusLabel.text = @"Stockfish played an illegal move";
             [_boardView setMoves:_localMoves];
+            [self syncSoundPosition];
             return;
         }
         _localMoves = next;
+        [self soundForBoardChange];
         _moveCount = [_localMoves componentsSeparatedByString:@" "].count;
         if ([self checkEngineGameOver]) return;
         _statusLabel.text = @"Your move";
@@ -665,6 +740,7 @@ static NSString * const LCSLocalTestGameId = @"test-game";
         NSString *serverError = [json isKindOfClass:[NSDictionary class]] ? json[@"error"] : nil;
         if (error || serverError) {
             _statusLabel.text = serverError ? serverError : @"Action failed";
+            [LCSSound playError];
         }
     }];
 }
@@ -692,6 +768,8 @@ static NSString * const LCSLocalTestGameId = @"test-game";
     _statusLabel.text = [[self resultText] stringByReplacingOccurrencesOfString:@"\n" withString:@" - "];
     if (_gameOverShown) return;
     _gameOverShown = YES;
+    // Only for games that ended while watching, not when opening a finished one.
+    if (_sawRunning) [LCSSound playDong];
     UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Game Over"
                                                     message:[self resultText]
                                                    delegate:self

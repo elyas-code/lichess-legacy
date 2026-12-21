@@ -7,6 +7,7 @@
 //
 
 #import "LCSSettingsViewController.h"
+#import "LCSSound.h"
 #import "LCSAPIClient.h"
 
 static NSString * const LCSProxyEnabledDefaultsKey = @"lcs_proxy_enabled";
@@ -17,6 +18,7 @@ UITableViewDataSource,
 UITableViewDelegate,
 UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 @property (nonatomic, strong) UISwitch *proxySwitch;
+@property (nonatomic, strong) UISwitch *soundSwitch;
 @property (nonatomic, strong) UITextField *proxyURLField;
 @property (nonatomic, strong) UILabel *proxyValidationLabel;
 @property (nonatomic, assign) BOOL proxyEnabled;
@@ -33,6 +35,10 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 
     self.proxySwitch = [[UISwitch alloc] init];
     [self.proxySwitch addTarget:self action:@selector(proxySwitchChanged:) forControlEvents:UIControlEventValueChanged];
+
+    self.soundSwitch = [[UISwitch alloc] init];
+    self.soundSwitch.on = [LCSSound isEnabled];
+    [self.soundSwitch addTarget:self action:@selector(soundSwitchChanged:) forControlEvents:UIControlEventValueChanged];
 
     self.proxyURLField = [[UITextField alloc] initWithFrame:CGRectZero];
     self.proxyURLField.borderStyle = UITextBorderStyleNone;
@@ -146,8 +152,22 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 
 #pragma mark - UITableView
 
+- (void)soundSwitchChanged:(UISwitch *)sw {
+    [LCSSound setEnabled:sw.on];
+    if (sw.on) [LCSSound playMove];   // a short sample
+}
+
+// Section 2 holds the sound switch, below the proxy settings.
+static const NSInteger LCSSettingsSoundSection = 2;
+
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView {
-    return 2;
+    return 3;
+}
+
+- (NSString *)tableView:(UITableView *)tableView titleForFooterInSection:(NSInteger)section {
+    if (section == LCSSettingsSoundSection)
+        return @"Moves, captures, game start and end, low time. Follows the ring/silent switch.";
+    return nil;
 }
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
@@ -158,6 +178,9 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
     if (section == 1)
         return self.proxyValidationLabel.text.length ? 1 : 0;
 
+    if (section == LCSSettingsSoundSection)
+        return 1;
+
     return 0;
 }
 
@@ -167,6 +190,19 @@ UITextFieldDelegate>@property (nonatomic, strong) UITableView *tableView;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath {
+    if (indexPath.section == LCSSettingsSoundSection) {
+        static NSString *soundCellId = @"SoundToggleCell";
+        UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:soundCellId];
+        if (!cell) {
+            cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:soundCellId];
+        }
+        cell.textLabel.text = @"Sounds";
+        cell.selectionStyle = UITableViewCellSelectionStyleNone;
+        self.soundSwitch.frame = CGRectMake(0, 0, 51, 31);
+        cell.accessoryView = self.soundSwitch;
+        return cell;
+    }
+
     if (indexPath.section == 0 && indexPath.row == 0) {
         static NSString *cellId = @"ProxyToggleCell";
         UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:cellId];
