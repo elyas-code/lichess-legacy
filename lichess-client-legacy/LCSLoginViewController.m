@@ -85,8 +85,8 @@ titleForHeaderInSection:(NSInteger)section
 titleForFooterInSection:(NSInteger)section
 {
     return section == 0
-        ? @"Create a token (board play, challenges, puzzles) on lichess.org, paste it here and tap Save. It is stored on this device only."
-        : @"Opens the Lichess login page inside the app. Lichess may block this on iOS 6 (bot check); use a token if it does.";
+        ? @"Your token is stored on this device only."
+        : @"Lichess may block this on iOS 6 (bot check); This option only exists in the case a tweak that patches webkit comes into existence.";
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView
@@ -128,7 +128,7 @@ titleForFooterInSection:(NSInteger)section
 
         // The saved token is never shown again.
         if ([[NSUserDefaults standardUserDefaults] objectForKey:@"lcs_access_token"]) {
-            self.tokenField.placeholder = @"Token saved - paste to replace";
+            self.tokenField.placeholder = @"Token saved, paste to replace";
         }
 
         [cell.contentView addSubview:self.tokenField];
