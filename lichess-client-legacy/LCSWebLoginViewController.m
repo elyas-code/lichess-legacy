@@ -16,6 +16,7 @@ static NSString * const LCSOAuthScopes = @"board:play challenge:write puzzle:rea
     UIActivityIndicatorView *_spinner;
     UILabel *_message;
     NSURL *_startURL;
+    NSURL *_oauthURL;
     BOOL _oauth;
     NSString *_verifier;
     NSString *_state;
@@ -104,6 +105,14 @@ static NSString *LCSEncode(NSString *s) {
     _message.hidden = YES;
     [self.view addSubview:_message];
 
+    if (_oauth) {
+        self.navigationItem.rightBarButtonItem =
+            [[UIBarButtonItem alloc] initWithTitle:@"Copy Link"
+                                             style:UIBarButtonItemStyleBordered
+                                            target:self
+                                            action:@selector(copyOAuthLink)];
+    }
+
     // Start every web sign-in from a clean session: a stale lichess session cookie makes the login POST fail.
     NSHTTPCookieStorage *jar = [NSHTTPCookieStorage sharedHTTPCookieStorage];
     for (NSHTTPCookie *c in [jar cookies]) {
@@ -125,8 +134,20 @@ static NSString *LCSEncode(NSString *s) {
             LCSEncode(LCSOAuthClientId), LCSEncode(LCSOAuthRedirect), LCSEncode(LCSOAuthScopes),
             LCSBase64URL(hash), LCSEncode(_state)];
         url = [NSURL URLWithString:s];
+        _oauthURL = url;
     }
     [_web loadRequest:[NSURLRequest requestWithURL:url]];
+}
+
+- (void)copyOAuthLink {
+    if (!_oauthURL) return;
+    [[UIPasteboard generalPasteboard] setString:[_oauthURL absoluteString]];
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Link copied"
+                                                    message:@"Open it in another browser to continue signing in. Return to this app after approving access."
+                                                   delegate:nil
+                                          cancelButtonTitle:@"OK"
+                                          otherButtonTitles:nil];
+    [alert show];
 }
 
 - (void)dealloc {
