@@ -1,6 +1,8 @@
 # Lichess Legacy
 
-An unofficial Lichess client for iPhone and iPad with for iOS 6.1 and above. It uses Objective-C and UIKit for the interface and C for chess rules and HTTPS.
+An unofficial Lichess client for iPhone and iPad with for iOS 6.1 and above. It uses Objective-C and UIKit for the interface and C for chess rules and the HTTPS handler.
+
+I do wish I made this run on even older iOS versions, but I am not really experienced with Objective-C, and I didn't really know what I was getting myself into. I do regret not trying to learn, but when I started this project I barely had any time. I even had to take a longass break since I was getting drained by this, and with my return, I did decide to use some AI assistance to finish some stupid bug that was getting to me. Alas, the project is finally complete; however, I won't be discontinuing it, I wish to maintain it so any bugs, issues, suggestions, I will be open to. If you wish to contribute, I can't say anything but go ahead, this is why the project is open source in the first place. Happy chessing!
 
 ## Screenshots
 
@@ -13,19 +15,22 @@ An unofficial Lichess client for iPhone and iPad with for iOS 6.1 and above. It 
 1. On a Mac, use an Xcode installation with an iOS SDK and toolchain that support the iOS 6.1 deployment target.
 2. Open [lichess-client-legacy.xcodeproj](lichess-client-legacy.xcodeproj) and select the `lichess-client-legacy` app target.
 3. Choose a compatible simulator or device. For a physical device, configure code signing and provisioning first.
-4. Choose **Product → Run**.
+4. Choose **Product -> Run**.
 
-The app connects directly to Lichess over TLS 1.2 using bundled [BearSSL](lichess-client-legacy/bearssl/README-LCS.txt) sources and a [CA certificate bundle](lichess-client-legacy/cacert.pem). No proxy or separate dependency installation is required (however, a proxy or a custom lila server may be provided in settings).
+The app connects directly to Lichess over TLS 1.2 using bundled [BearSSL](lichess-client-legacy/bearssl/README-LCS.txt) sources and a [CA certificate bundle](lichess-client-legacy/cacert.pem). No proxy or separate dependency installation is required. You can, however, provide a custom [lila](https://github.com/lichess-org/lila) instance or a proxy for whatever purpose it may be
+
+## Installation
+If you do not wish to build this project, you may also just install it, provided on this repo is the compiled IPA file under the releases tab.
+You may also install this directly from my Cydia repo, there is only one mirror of this which is under:  
+
+- [cydia.themsovietbois.com](https://cydia.themsovietbois.com)
 
 ## Sign in and play
 
 1. Create a [personal Lichess API token](https://lichess.org/account/oauth/token) with the [Play games with board API](https://lichess.org/page/eboards) permission (`board:play`).
 2. Open **Sign In**, paste the token into **Personal API Token**, and tap **Save Token**.
-3. Under **Quick Play**, tap **10+0**, **10+5**, **15+10**, or **30+0** to find a casual opponent. Tap the same time control again to cancel the search.
 
-The board opens when a match starts. You can also resume a game from the active games list. The app highlights legal moves, lets you choose a promotion piece, and updates moves and clocks from the Lichess game stream.
-
-**Token security** — The app saves your token in `NSUserDefaults` and displays it in the sign-in field. Use a dedicated token with limited permissions and revoke it on Lichess if you lose the device.
+**Security:**  The app saves your token in `NSUserDefaults` and displays it in the sign-in field. Use a dedicated token with limited permissions and revoke it on Lichess if you lose the device (Not like anyone is going to steal your lichess account for anything).
 
 ## Run the C tests
 
